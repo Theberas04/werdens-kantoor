@@ -7,7 +7,7 @@
 use std::cmp::Ordering;
 use std::collections::BTreeMap;
 
-use artcraft_launcher_core::protocol::LatestRelease;
+use werdenskantoor_core::protocol::LatestRelease;
 
 use crate::model::AppEntry;
 use crate::settings::SortKey;
@@ -58,7 +58,7 @@ pub(crate) fn order(entries: &mut [&AppEntry], (key, descending): (SortKey, bool
 
 #[cfg(test)]
 mod tests {
-    use artcraft_launcher_core::{CraftApp, Release};
+    use werdenskantoor_core::{CraftApp, Release};
 
     use super::*;
 

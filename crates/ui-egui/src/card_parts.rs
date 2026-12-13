@@ -7,7 +7,7 @@
 //! nothing is drawn that has no content; dates come from `views::date_text`; colours come only
 //! from the theme tokens.
 
-use artcraft_launcher_core::status::AppStatus;
+use werdenskantoor_core::status::AppStatus;
 use egui::{Color32, FontId, Ui};
 
 use crate::i18n::fmt;
@@ -127,8 +127,8 @@ mod count_tests {
 
 #[cfg(test)]
 mod tests {
-    use artcraft_launcher_core::protocol::LatestRelease;
-    use artcraft_launcher_core::{CraftApp, InstallSource, Installed, Release, version};
+    use werdenskantoor_core::protocol::LatestRelease;
+    use werdenskantoor_core::{CraftApp, InstallSource, Installed, Release, version};
 
     use super::*;
 

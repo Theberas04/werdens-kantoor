@@ -1,7 +1,7 @@
 # Signed hosted catalog
 
 The launcher bundles `crates/core/catalog.toml`, containing the website's
-`launcher-catalog.toml` data from storytold/artcraft-services#205 with the latest
+`launcher-catalog.toml` data from storytold/werdensmedia-services#205 with the latest
 compiled display order. The signed website fixture is kept separately under
 `crates/core/tests/fixtures/` with byte-preserving Git attributes for Windows. The core build script
 generates the existing static app/details types from it, keeping first launch
@@ -9,8 +9,8 @@ and offline operation independent of the website.
 
 On the first release check of each process, desktop and web fetch:
 
-- `https://getartcraft.com/launcher-catalog.toml`
-- `https://getartcraft.com/launcher-catalog.toml.sig`
+- `https://github.com/Theberas04/werdens-kantoor/blob/main/crates/core/assets/werdens-catalog.toml`
+- `https://github.com/Theberas04/werdens-kantoor/blob/main/crates/core/assets/werdens-catalog.toml.sig`
 
 The signature is base64 encoding of a 64-byte Ed25519 signature over the exact
 TOML bytes, with optional surrounding whitespace. Verification uses the SPKI
@@ -21,7 +21,7 @@ launcher. The checked-in signature fixture is public test data, not a secret.
 
 Desktop stores the TOML and signature together in an atomic
 `launcher-catalog.json` beside the release-feed cache. Web uses the browser's
-local storage (`artcraft-launcher.signed-catalog.v1`). Every cache read verifies
+local storage (`werdenskantoor.signed-catalog.v1`). Every cache read verifies
 the signature again. Network failures, missing signatures, invalid signatures,
 invalid documents or unavailable storage preserve the verified cache, then the
 bundled list. The bundled list is visible while the background check runs.
@@ -36,7 +36,7 @@ The signed file updates app copy, colors, details, desktop categories, window
 class, icons and display order. Invalid rows are skipped, unknown fields ignored,
 and a document with no valid rows is rejected. New official apps can be added
 without a launcher release, within the existing source policy: a lowercase safe
-ID, its matching `storytold/<id>` repository, ArtCraft publisher/team, default
+ID, its matching `storytold/<id>` repository, Werdens Media publisher/team, default
 bundle ID and no legacy aliases. Existing app names, aliases, bundle IDs,
 repositories, publishers and macOS signing teams stay pinned to the bundled
 entry. A signature cannot add an unapproved community app or change an existing
@@ -70,7 +70,7 @@ To validate the published catalog through the desktop HTTP/cache/activation path
 without installing any app:
 
 ```sh
-cargo test -p artcraft-launcher-native live_catalog_is_verified_cached_and_activated -- --ignored
+cargo test -p werdenskantoor-native live_catalog_is_verified_cached_and_activated -- --ignored
 ```
 
 This opt-in network test uses temporary storage and checks the pinned signature,
@@ -81,13 +81,13 @@ Announcements and alerts use the same key and checks from their own signed file:
 
 ## Developer Builds
 
-Developer Builds list the signed ArtCraft catalog, including a reverified disk snapshot before
+Developer Builds list the signed Werdens Media catalog, including a reverified disk snapshot before
 network refresh. Opening the page, scheduled checks and Refresh never ask GitHub for releases,
 release pages or isolation descriptors. Missing, stale, invalid or offline catalog answers do not
 fall back to GitHub. Stale cached listings remain visible but cannot start an install. When a
 listing's signed freshness ends, the next scheduled check revalidates it rather than waiting for
 the app's usual cadence (never sooner than a minute after the last check); a catalog request the
-ArtCraft throttle holds back costs no app its turn, and the page asks again when the hold ends.
+Werdens Media throttle holds back costs no app its turn, and the page asks again when the hold ends.
 
 A listing is not an installation token. A card's Install and Update name the exact release it
 shows (`Command::InstallOffer`); if the current offer differs in any way, the click is refused

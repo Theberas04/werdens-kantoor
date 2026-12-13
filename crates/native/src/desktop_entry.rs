@@ -2,7 +2,7 @@
 //!
 //! An AppImage installs nothing by itself, so without an entry the app is missing from the
 //! desktop's menu and, on Wayland, the dock can't match the window's app id to an icon. The
-//! launcher writes `<data>/applications/ai.storyteller.<app>.desktop` (the id each app's window
+//! launcher writes `<data>/applications/nl.werdensmedia.<app>.desktop` (the id each app's window
 //! reports) and marks it as its own, so it only ever replaces or removes entries it wrote.
 //!
 //! The text is built by pure functions, tested on every platform; only Linux writes the files.
@@ -11,7 +11,7 @@
 
 use std::path::Path;
 
-use artcraft_launcher_core::CraftApp;
+use werdenskantoor_core::CraftApp;
 
 /// Held by whoever reads a menu entry and then writes or removes it: an install, an update or a
 /// move writing a new `Exec=`, and the icon setting writing a new `Icon=`. Without it, text one
@@ -22,15 +22,15 @@ pub(crate) fn writing() -> std::sync::MutexGuard<'static, ()> {
 }
 
 /// The key that marks an entry as written by the launcher.
-pub const MARKER: &str = "X-ArtCraft-Launcher=true";
+pub const MARKER: &str = "X-Werdens Media-Launcher=true";
 
 /// The menu categories and the window class each app's own `.desktop` file declares.
 pub fn meta(app: &CraftApp) -> (&'static str, Option<&'static str>) {
-    if let Some(meta) = artcraft_launcher_core::hosted_catalog::metadata(app.id) {
+    if let Some(meta) = werdenskantoor_core::hosted_catalog::metadata(app.id) {
         return (meta.desktop_categories.as_str(), Some(meta.startup_wm_class.as_str()));
     }
     match app.id {
-        "artcraft" => ("Graphics;AudioVideo;2DGraphics;", Some("artcraft")),
+        "werdensmedia" => ("Graphics;AudioVideo;2DGraphics;", Some("werdensmedia")),
         "photocraft" => ("Graphics;2DGraphics;RasterGraphics;Photography;", Some("photocraft")),
         "pdfcraft" => ("Office;Viewer;", Some("pdfcraft")),
         "lightcraft" => ("Graphics;2DGraphics;RasterGraphics;Photography;", None),
@@ -163,15 +163,15 @@ mod tests {
         let expected = format!(
             "[Desktop Entry]\nType=Application\nName=PhotoCraft\nComment={}\n\
              Exec=\"/home/ana/Applications/photocraft-0.6.0-linux-x86_64.AppImage\" %F\n\
-             Icon=ai.storyteller.photocraft\nTerminal=false\nCategories=Graphics;2DGraphics;RasterGraphics;Photography;\n\
-             StartupWMClass=photocraft\nX-ArtCraft-Launcher=true\n",
+             Icon=nl.werdensmedia.photocraft\nTerminal=false\nCategories=Graphics;2DGraphics;RasterGraphics;Photography;\n\
+             StartupWMClass=photocraft\nX-Werdens Media-Launcher=true\n",
             app("photocraft").tagline
         );
         assert_eq!(text, expected);
         assert!(is_ours(&text));
         let no_icon = render(app("wordcraft"), Path::new("/x/w.AppImage"), false).unwrap();
         assert!(!no_icon.contains("Icon="));
-        assert!(no_icon.contains("StartupWMClass=ai.storyteller.wordcraft\n"));
+        assert!(no_icon.contains("StartupWMClass=nl.werdensmedia.wordcraft\n"));
         assert!(no_icon.contains("Categories=Office;WordProcessor;\n"));
     }
 
@@ -182,7 +182,7 @@ mod tests {
         assert_eq!(exec_quote(Path::new(r"/a\b/100%.AppImage")).unwrap(), r#""/a\\\\b/100%%.AppImage""#);
         assert_eq!(exec_quote(Path::new("/a/line\nbreak.AppImage")), None);
         // The spec forbids `=` in the executable name or path, even quoted.
-        assert_eq!(exec_quote(Path::new("/opt/artcraft=beta/app")), None);
+        assert_eq!(exec_quote(Path::new("/opt/werdensmedia=beta/app")), None);
         assert!(render(app("photocraft"), Path::new("/a/line\nbreak.AppImage"), true).is_none());
     }
 

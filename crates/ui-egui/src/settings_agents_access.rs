@@ -5,8 +5,8 @@
 //! `McpSetAccess`; Cancel, Escape or a click outside drops the draft. The list is the installed
 //! apps the backend says agents can work with, never the whole catalog.
 
-use artcraft_launcher_core::CraftApp;
-use artcraft_launcher_core::protocol::Command;
+use werdenskantoor_core::CraftApp;
+use werdenskantoor_core::protocol::Command;
 use egui::{RichText, Ui, vec2};
 
 use crate::app::LauncherUi;

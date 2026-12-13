@@ -2,9 +2,9 @@
 //! download switch, preview settings and sources in Settings. The page runs against the bundled Google Fonts
 //! index, a font folder made per test (the launcher's own Inter, Archivo and Geist Mono, and
 //! egui's Ubuntu Light, as installed fonts) and a fake font store.
-//! `ARTCRAFT_LAUNCHER_SNAPSHOTS=<dir>` also saves screenshots; `ARTCRAFT_LAUNCHER_SNAPSHOT_FONTS=<dir>`
+//! `WERDENSKANTOOR_SNAPSHOTS=<dir>` also saves screenshots; `WERDENSKANTOOR_SNAPSHOT_FONTS=<dir>`
 //! adds the fonts in that folder to the installed ones, and
-//! `ARTCRAFT_LAUNCHER_SNAPSHOT_GOOGLE_FONTS=<google/fonts checkout>` has the fake store "download"
+//! `WERDENSKANTOOR_SNAPSHOT_GOOGLE_FONTS=<google/fonts checkout>` has the fake store "download"
 //! real files from it.
 #![cfg(not(target_arch = "wasm32"))]
 
@@ -12,9 +12,9 @@ use std::collections::HashMap;
 use std::path::{Path, PathBuf};
 use std::sync::Arc;
 
-use artcraft_launcher_core::protocol::{Backend, Capabilities, Command, Event};
-use artcraft_launcher_core::{Os, Platform};
-use artcraft_launcher_ui_egui::{Host, LauncherUi, Page, Settings};
+use werdenskantoor_core::protocol::{Backend, Capabilities, Command, Event};
+use werdenskantoor_core::{Os, Platform};
+use werdenskantoor_ui_egui::{Host, LauncherUi, Page, Settings};
 use craft_font_manager::craft_font_catalog::Os as FontOs;
 use craft_font_manager::index::Index;
 use craft_font_manager::store::{FakeStore, PreviewStore};
@@ -34,7 +34,7 @@ impl Backend for Quiet {
         Capabilities { manage_apps: true, reveal_label: "Show in file manager", self_update: false, desktop_shortcuts: false }
     }
     fn platform(&self) -> Option<Platform> {
-        Some(Platform { os: Os::Linux, arch: artcraft_launcher_core::Arch::X64 })
+        Some(Platform { os: Os::Linux, arch: werdenskantoor_core::Arch::X64 })
     }
     fn now(&self) -> i64 {
         1_760_000_000
@@ -45,7 +45,7 @@ struct NoHost;
 impl Host for NoHost {}
 
 /// Fonts on "the system": the launcher's own faces, egui's Ubuntu Light, and any in
-/// `ARTCRAFT_LAUNCHER_SNAPSHOT_FONTS`.
+/// `WERDENSKANTOOR_SNAPSHOT_FONTS`.
 fn system_fonts(dir: &Path) {
     std::fs::create_dir_all(dir).unwrap();
     let assets = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../assets/fonts");
@@ -53,7 +53,7 @@ fn system_fonts(dir: &Path) {
         std::fs::copy(assets.join(name), dir.join(name)).unwrap();
     }
     std::fs::write(dir.join("Ubuntu-Light.ttf"), epaint_default_fonts::UBUNTU_LIGHT).unwrap();
-    if let Some(extra) = std::env::var_os("ARTCRAFT_LAUNCHER_SNAPSHOT_FONTS") {
+    if let Some(extra) = std::env::var_os("WERDENSKANTOOR_SNAPSHOT_FONTS") {
         for entry in std::fs::read_dir(extra).into_iter().flatten().flatten() {
             let _ = std::fs::copy(entry.path(), dir.join(entry.file_name()));
         }
@@ -78,9 +78,9 @@ fn user_index() -> Vec<u8> {
 }
 
 /// A store that "downloads" every file of Abel as egui's Ubuntu Light, and with
-/// `ARTCRAFT_LAUNCHER_SNAPSHOT_GOOGLE_FONTS` any file of the index.
+/// `WERDENSKANTOOR_SNAPSHOT_GOOGLE_FONTS` any file of the index.
 fn store(dir: &Path, index: &Index) -> Arc<FakeStore> {
-    if let Some(checkout) = std::env::var_os("ARTCRAFT_LAUNCHER_SNAPSHOT_GOOGLE_FONTS") {
+    if let Some(checkout) = std::env::var_os("WERDENSKANTOOR_SNAPSHOT_GOOGLE_FONTS") {
         return Arc::new(FakeStore::new(dir, HashMap::new()).serving(checkout).serving_index(USER_INDEX, user_index()));
     }
     let mut files = HashMap::new();
@@ -103,10 +103,10 @@ fn launcher(name: &str, language: &str) -> (Harness<'static, Option<LauncherUi>>
     let store = store(&store_dir, &index);
     let index = craft_font_manager::store::Installer::indexes(&*store).map_err(|e| e.0);
     let mut options = Some(Options::new(catalog, store.clone(), index));
-    artcraft_launcher_ui_egui::i18n::set_test_lang(artcraft_launcher_ui_egui::i18n::Lang::EN);
+    werdenskantoor_ui_egui::i18n::set_test_lang(werdenskantoor_ui_egui::i18n::Lang::EN);
     let settings = Settings { notify: false, language: language.into(), ..Settings::default() };
     let harness = Harness::builder()
-        .with_context_setup(artcraft_launcher_ui_egui::framework::install_headless)
+        .with_context_setup(werdenskantoor_ui_egui::framework::install_headless)
         .with_size(egui::vec2(1120.0, 760.0))
         .with_theme(egui::Theme::Dark)
         // The index's samples cover every script (Korean, Thai…), and the cards draw them before
@@ -116,7 +116,7 @@ fn launcher(name: &str, language: &str) -> (Harness<'static, Option<LauncherUi>>
             move |ui, state: &mut Option<LauncherUi>| {
                 if state.is_none() {
                     let mut s = settings.clone();
-                    s.theme = artcraft_launcher_ui_egui::theme::ThemeChoice::Dark;
+                    s.theme = werdenskantoor_ui_egui::theme::ThemeChoice::Dark;
                     let mut launcher = LauncherUi::new(ui.ctx(), Box::new(Quiet), s);
                     if let Some(options) = options.take() {
                         launcher.use_font_options(options);
@@ -402,7 +402,7 @@ fn snapshot(h: &mut Harness<'_, Option<LauncherUi>>, dir: &std::ffi::OsStr, name
 
 #[test]
 fn screenshots() {
-    let Some(dir) = std::env::var_os("ARTCRAFT_LAUNCHER_SNAPSHOTS") else { return };
+    let Some(dir) = std::env::var_os("WERDENSKANTOOR_SNAPSHOTS") else { return };
     let shot = |name: &str, language: &str, f: &dyn Fn(&mut Harness<'_, Option<LauncherUi>>, &FakeStore)| {
         let (mut h, store) = launcher(&format!("shot-{name}"), language);
         // The panel reads the setting when it first shows.
@@ -455,7 +455,7 @@ fn screenshots() {
         h.run_steps(20);
     });
     // Without a Japanese face the launcher stays in English and the Japanese labels don't exist.
-    if artcraft_launcher_ui_egui::theme::cjk_font_available(artcraft_launcher_ui_egui::i18n::Lang::JA) {
+    if werdenskantoor_ui_egui::theme::cjk_font_available(werdenskantoor_ui_egui::i18n::Lang::JA) {
         shot("fonts-japanese", "ja", &|h, _| {
             h.run_steps(40);
         });

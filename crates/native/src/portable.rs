@@ -5,7 +5,7 @@ use std::path::{Component, Path, PathBuf};
 
 use crate::manifest::Record;
 use crate::paths::Paths;
-use artcraft_launcher_core::{Arch, CraftApp, Os, PackageKind, Platform};
+use werdenskantoor_core::{Arch, CraftApp, Os, PackageKind, Platform};
 
 const MAX_FILES: usize = 10_000;
 const MAX_BYTES: u64 = 4 * 1024 * 1024 * 1024;
@@ -561,10 +561,10 @@ pub(crate) mod tests {
     #[cfg(windows)]
     #[test]
     fn verbatim_paths_match_their_plain_form() {
-        assert!(same_windows_path(Path::new(r"C:\Apps\ArtCraft"), Path::new(r"\\?\C:\apps\artcraft\")));
-        assert!(same_windows_path(Path::new(r"\\server\share\Apps\ArtCraft"), Path::new(r"\\?\UNC\server\share\Apps\ArtCraft")));
-        assert!(same_windows_path(Path::new(r"\\?\unc\server\share\Apps\ArtCraft"), Path::new(r"\\Server\Share\Apps\ArtCraft")));
-        assert!(!same_windows_path(Path::new(r"C:\Apps\ArtCraft"), Path::new(r"\\?\D:\Apps\ArtCraft")));
+        assert!(same_windows_path(Path::new(r"C:\Apps\Werdens Media"), Path::new(r"\\?\C:\apps\werdensmedia\")));
+        assert!(same_windows_path(Path::new(r"\\server\share\Apps\Werdens Media"), Path::new(r"\\?\UNC\server\share\Apps\Werdens Media")));
+        assert!(same_windows_path(Path::new(r"\\?\unc\server\share\Apps\Werdens Media"), Path::new(r"\\Server\Share\Apps\Werdens Media")));
+        assert!(!same_windows_path(Path::new(r"C:\Apps\Werdens Media"), Path::new(r"\\?\D:\Apps\Werdens Media")));
     }
 
     /// Previous files left in the staging folder by a failed update are never cleared by the next one.
@@ -573,14 +573,14 @@ pub(crate) mod tests {
         let dir = tempfile::tempdir().unwrap();
         let staging = dir.path().join("launcher-update");
         std::fs::create_dir_all(staging.join("backup")).unwrap();
-        std::fs::write(staging.join("backup").join("artcraft-launcher.exe"), "0.1.0").unwrap();
-        let zip = archive(dir.path(), "update.zip", &[("artcraft-launcher.exe", b"0.2.0")]);
-        let folder = dir.path().join("ArtCraft Launcher");
+        std::fs::write(staging.join("backup").join("werdenskantoor.exe"), "0.1.0").unwrap();
+        let zip = archive(dir.path(), "update.zip", &[("werdenskantoor.exe", b"0.2.0")]);
+        let folder = dir.path().join("Werdens Kantoor");
         std::fs::create_dir_all(&folder).unwrap();
-        let error = unpack_over(&zip, &staging, &folder, std::ffi::OsStr::new("artcraft-launcher.exe"), &|_| Ok(())).unwrap_err();
+        let error = unpack_over(&zip, &staging, &folder, std::ffi::OsStr::new("werdenskantoor.exe"), &|_| Ok(())).unwrap_err();
         assert!(error.contains("previous files"), "{error}");
-        assert_eq!(std::fs::read_to_string(staging.join("backup").join("artcraft-launcher.exe")).unwrap(), "0.1.0");
-        assert!(!folder.join("artcraft-launcher.exe").exists());
+        assert_eq!(std::fs::read_to_string(staging.join("backup").join("werdenskantoor.exe")).unwrap(), "0.1.0");
+        assert!(!folder.join("werdenskantoor.exe").exists());
     }
 
     /// Validation of the installed copy is part of the transaction, while a backup still exists.
@@ -588,13 +588,13 @@ pub(crate) mod tests {
     fn a_self_update_that_fails_validation_puts_the_previous_files_back() {
         let dir = tempfile::tempdir().unwrap();
         let staging = dir.path().join("launcher-update");
-        let folder = dir.path().join("ArtCraft Launcher");
+        let folder = dir.path().join("Werdens Kantoor");
         std::fs::create_dir_all(&folder).unwrap();
-        let exe = folder.join("artcraft-launcher.exe");
+        let exe = folder.join("werdenskantoor.exe");
         std::fs::write(&exe, "old launcher").unwrap();
-        let zip = archive(dir.path(), "update.zip", &[("launcher/artcraft-launcher.exe", b"new launcher"), ("launcher/README.md", b"new readme")]);
+        let zip = archive(dir.path(), "update.zip", &[("launcher/werdenskantoor.exe", b"new launcher"), ("launcher/README.md", b"new readme")]);
         let checked = std::cell::Cell::new(false);
-        let error = unpack_over(&zip, &staging, &folder, std::ffi::OsStr::new("artcraft-launcher.exe"), &|file| {
+        let error = unpack_over(&zip, &staging, &folder, std::ffi::OsStr::new("werdenskantoor.exe"), &|file| {
             if file == exe {
                 assert_eq!(std::fs::read(file).unwrap(), b"new launcher");
                 assert!(folder.join("README.md").is_file());
@@ -615,7 +615,7 @@ pub(crate) mod tests {
     #[test]
     fn refused_nightly_authentication_never_moves_old_files_or_commits_records() {
         let dir = tempfile::tempdir().unwrap();
-        let paths = Paths::under(&dir.path().canonicalize().unwrap()).for_channel(artcraft_launcher_core::nightly::InstallChannel::Nightly);
+        let paths = Paths::under(&dir.path().canonicalize().unwrap()).for_channel(werdenskantoor_core::nightly::InstallChannel::Nightly);
         let app = CraftApp::by_id("photocraft").unwrap();
         let adapter = crate::nightly_profile::Adapter::PhotoCraftWindowsV1;
         let file = archive(dir.path(), "signed-successor.zip", &[("photocraft.exe", b"old program"), ("LICENSE-MIT", b"notice")]);
@@ -675,7 +675,7 @@ pub(crate) mod tests {
     fn failed_fresh_nightly_commit_removes_its_empty_program_folder_and_allows_retry() {
         let dir = tempfile::tempdir().unwrap();
         let stable = Paths::under(&dir.path().canonicalize().unwrap());
-        let paths = stable.clone().for_channel(artcraft_launcher_core::nightly::InstallChannel::Nightly);
+        let paths = stable.clone().for_channel(werdenskantoor_core::nightly::InstallChannel::Nightly);
         let app = CraftApp::by_id("photocraft").unwrap();
         let adapter = crate::nightly_profile::Adapter::PhotoCraftWindowsV1;
         let profile = adapter.profile_root(&paths).unwrap();
@@ -966,7 +966,7 @@ pub(crate) mod tests {
             manifest.save(&paths.manifest()).unwrap();
             let restored = crate::manifest::Manifest::load(&paths.manifest());
             let detected = crate::detect::detect(app, &restored, &crate::detect::Snapshot::take()).unwrap();
-            assert_eq!(detected.version, artcraft_launcher_core::version::parse(version));
+            assert_eq!(detected.version, werdenskantoor_core::version::parse(version));
             assert_eq!(detected.location, record.path.to_string_lossy());
         }
         remove(app, &record).unwrap();

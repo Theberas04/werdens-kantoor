@@ -37,7 +37,7 @@ function Receive-PinnedArchive($Pin, [string] $OutputPath) {
   $client = [Net.Http.HttpClient]::new(); $cancel = [Threading.CancellationTokenSource]::new([TimeSpan]::FromMinutes(5))
   $response = $null; $stream = $null
   try {
-    $client.DefaultRequestHeaders.UserAgent.ParseAdd('ArtCraft-Launcher-CI/1')
+    $client.DefaultRequestHeaders.UserAgent.ParseAdd('Werdens Media-Launcher-CI/1')
     $response = $client.GetAsync($uri, [Net.Http.HttpCompletionOption]::ResponseHeadersRead, $cancel.Token).GetAwaiter().GetResult()
     if ($response.StatusCode -ne [Net.HttpStatusCode]::OK -or $response.RequestMessage.RequestUri.Scheme -cne 'https') {
       throw 'The official fixture download did not return a complete HTTPS response.'
@@ -111,7 +111,7 @@ function New-PinnedSignedFixture([string] $OutputDirectory) {
 if ($MyInvocation.InvocationName -ne '.') {
   if (-not $Destination) {
     if (-not $env:RUNNER_TEMP) { throw 'RUNNER_TEMP or an explicit destination is required.' }
-    $Destination = Join-Path $env:RUNNER_TEMP 'craft-launcher-signed-fixture'
+    $Destination = Join-Path $env:RUNNER_TEMP 'werdens-kantoor-signed-fixture'
   }
   New-PinnedSignedFixture $Destination
 }

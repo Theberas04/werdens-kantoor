@@ -1,6 +1,6 @@
 //! The order the Extensions page lists in: the catalog's own, by name, or by rating. The Filters
 //! popover chooses it, as on the Fonts page.
-use artcraft_launcher_core::extensions::Listing;
+use werdenskantoor_core::extensions::Listing;
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub(super) enum Order {

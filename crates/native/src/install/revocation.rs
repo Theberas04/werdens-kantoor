@@ -159,13 +159,13 @@ mod tests {
         assert_eq!(classify(Some(0x8009_6010_u32.cast_signed())), Status::Failed(0x8009_6010_u32.cast_signed()));
     }
 
-    /// A real signed package, when given (`ARTCRAFT_REVOCATION_REAL_MSI`): online, Windows must
+    /// A real signed package, when given (`WERDENSMEDIA_REVOCATION_REAL_MSI`): online, Windows must
     /// answer (not merely fail to); its cache must then hold a successful answer too.
     #[cfg(windows)]
     #[test]
-    #[ignore = "needs a real signed package and the network: set ARTCRAFT_REVOCATION_REAL_MSI"]
+    #[ignore = "needs a real signed package and the network: set WERDENSMEDIA_REVOCATION_REAL_MSI"]
     fn a_real_package_is_not_revoked() {
-        let file = std::path::PathBuf::from(std::env::var_os("ARTCRAFT_REVOCATION_REAL_MSI").unwrap_or_default());
+        let file = std::path::PathBuf::from(std::env::var_os("WERDENSMEDIA_REVOCATION_REAL_MSI").unwrap_or_default());
         assert_eq!(status(&file, true), Ok(Status::Good));
         assert_eq!(status(&file, false), Ok(Status::Good));
         assert_eq!(check(&file), Ok(()));

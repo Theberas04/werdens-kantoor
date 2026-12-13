@@ -3,12 +3,12 @@
 use std::cell::Cell;
 use std::rc::Rc;
 
-use artcraft_launcher_core::protocol::{Backend, Capabilities, Command, Event, JobPhase, LatestRelease, Origin, Source};
-use artcraft_launcher_core::release::{Asset, Release};
-use artcraft_launcher_core::status::InstallSource;
-use artcraft_launcher_core::{Arch, Installed, Os, Platform, SUITE, version};
-use artcraft_launcher_ui_egui::settings::ViewMode;
-use artcraft_launcher_ui_egui::{Host, LauncherUi, Settings};
+use werdenskantoor_core::protocol::{Backend, Capabilities, Command, Event, JobPhase, LatestRelease, Origin, Source};
+use werdenskantoor_core::release::{Asset, Release};
+use werdenskantoor_core::status::InstallSource;
+use werdenskantoor_core::{Arch, Installed, Os, Platform, SUITE, version};
+use werdenskantoor_ui_egui::settings::ViewMode;
+use werdenskantoor_ui_egui::{Host, LauncherUi, Settings};
 use egui_kittest::Harness;
 use egui_kittest::kittest::Queryable;
 
@@ -61,7 +61,7 @@ fn events() -> Vec<Event> {
     let mut ev = Vec::new();
     for (i, app) in SUITE.iter().enumerate() {
         let latest = LatestRelease::Found(release(app.id, "0.5.0", NOW - 40 * 86_400 - i as i64 * 600));
-        ev.push(Event::Latest { app: app.id.into(), latest, from: Origin::ArtCraftApi });
+        ev.push(Event::Latest { app: app.id.into(), latest, from: Origin::WerdensmediaApi });
         let installed = matches!(app.id, "photocraft" | "lightcraft").then(|| Installed {
             version: version::parse(if app.id == "photocraft" { "0.4.1" } else { "0.5.0" }),
             source: InstallSource::Msi,
@@ -80,12 +80,12 @@ fn events() -> Vec<Event> {
 }
 
 fn harness(view: ViewMode) -> Harness<'static, Option<LauncherUi>> {
-    artcraft_launcher_ui_egui::i18n::set_test_lang(artcraft_launcher_ui_egui::i18n::Lang::EN);
+    werdenskantoor_ui_egui::i18n::set_test_lang(werdenskantoor_ui_egui::i18n::Lang::EN);
     let mut backend = Some(Fake { events: events(), clock: Rc::new(Cell::new(NOW)) });
     let settings =
-        Settings { view, notify: false, language: "pt-BR".into(), theme: artcraft_launcher_ui_egui::theme::ThemeChoice::Dark, ..Settings::default() };
+        Settings { view, notify: false, language: "pt-BR".into(), theme: werdenskantoor_ui_egui::theme::ThemeChoice::Dark, ..Settings::default() };
     Harness::builder()
-        .with_context_setup(artcraft_launcher_ui_egui::framework::install_headless)
+        .with_context_setup(werdenskantoor_ui_egui::framework::install_headless)
         .with_size(egui::vec2(1180.0, 900.0))
         .with_theme(egui::Theme::Dark)
         .build_ui_state(
@@ -109,7 +109,7 @@ fn portuguese_ui_translates_labels_dates_and_messages() {
     let mut h = harness(ViewMode::Grid);
     h.run_steps(8);
     assert!(h.query_by_label("Launcher").is_none());
-    assert!(h.query_all_by_label("ArtCraft").count() >= 1);
+    assert!(h.query_all_by_label("Werdens Media").count() >= 1);
     h.get_by_label("Edição de imagens");
     h.get_by_label("Atualizar para 0.5.0");
     h.get_by_label_contains("Conferindo a soma de verificação…");

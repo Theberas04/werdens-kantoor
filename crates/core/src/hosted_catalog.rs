@@ -12,11 +12,11 @@ use ed25519_dalek::{Signature, VerifyingKey, pkcs8::DecodePublicKey};
 use serde::Deserialize;
 use sha2::{Digest, Sha256};
 
-use crate::catalog::{ARTCRAFT_TEAM_ID, AppKind, CraftApp, SUITE};
+use crate::catalog::{WERDENSMEDIA_TEAM_ID, AppKind, CraftApp, SUITE};
 use crate::details::{AppDetails, Feature, Shot};
 
-pub const CATALOG_URL: &str = "https://getartcraft.com/launcher-catalog.toml";
-pub const SIGNATURE_URL: &str = "https://getartcraft.com/launcher-catalog.toml.sig";
+pub const CATALOG_URL: &str = "https://github.com/Theberas04/werdens-kantoor/blob/main/crates/core/assets/werdens-catalog.toml";
+pub const SIGNATURE_URL: &str = "https://github.com/Theberas04/werdens-kantoor/blob/main/crates/core/assets/werdens-catalog.toml.sig";
 pub const PUBLIC_KEY_PEM: &str = include_str!("../assets/launcher-catalog-public-key.pem");
 /// Signed catalog bytes fetched and verified at build time from [`CATALOG_URL`].
 pub const BUILD_CATALOG_TOML: &[u8] = include_bytes!(concat!(env!("OUT_DIR"), "/catalog.toml"));
@@ -301,7 +301,7 @@ pub(crate) fn check_signature(bytes: &[u8], signature: &[u8], max_bytes: usize, 
 fn valid_record(r: &Record) -> bool {
     if !identifier(&r.id)
         || r.id.as_bytes().first().is_none_or(|c| !c.is_ascii_lowercase())
-        || r.id == "artcraft-launcher"
+        || r.id == "werdenskantoor"
         || r.name.is_empty()
         || r.name.len() > 128
         || r.name.chars().any(char::is_control)
@@ -311,7 +311,7 @@ fn valid_record(r: &Record) -> bool {
     {
         return false;
     }
-    let bundle = r.bundle.clone().unwrap_or_else(|| format!("ai.storyteller.{}", r.id));
+    let bundle = r.bundle.clone().unwrap_or_else(|| format!("nl.werdensmedia.{}", r.id));
     if !bundle.chars().all(|c| c.is_ascii_alphanumeric() || matches!(c, '.' | '-' | '_')) || bundle.is_empty() {
         return false;
     }
@@ -335,10 +335,10 @@ fn valid_record(r: &Record) -> bool {
         }
     } else if r.kind != "official"
         || r.repo != format!("storytold/{}", r.id)
-        || r.publisher != "ArtCraft"
+        || r.publisher != "Werdens Media"
         || r.msi_publisher.is_some()
         || r.bundle.is_some()
-        || r.mac_team.as_deref() != Some(ARTCRAFT_TEAM_ID)
+        || r.mac_team.as_deref() != Some(WERDENSMEDIA_TEAM_ID)
         || !r.former_ids.is_empty()
         || !r.former_names.is_empty()
         || !r.former_bundles.is_empty()
@@ -358,7 +358,7 @@ fn valid_record(r: &Record) -> bool {
     }
     if r.icon_sha256.len() != 64
         || !r.icon_sha256.bytes().all(|c| c.is_ascii_hexdigit())
-        || r.icon_url != format!("https://getartcraft.com/launcher-app-icons/{}-{}.png", r.id, r.icon_sha256)
+        || r.icon_url != format!("https://github.com/Theberas04/werdens-kantoor/launcher-app-icons/{}-{}.png", r.id, r.icon_sha256)
     {
         return false;
     }
@@ -367,7 +367,7 @@ fn valid_record(r: &Record) -> bool {
         (Some(url), Some(sha))
             if sha.len() == 64
                 && sha.bytes().all(|c| matches!(c, b'0'..=b'9' | b'a'..=b'f'))
-                && url == format!("https://getartcraft.com/launcher-nightly-icons/{}-{sha}.png", r.id) => {}
+                && url == format!("https://github.com/Theberas04/werdens-kantoor/launcher-nightly-icons/{}-{sha}.png", r.id) => {}
         _ => return false,
     }
     r.details.as_ref().is_none_or(|p| {
@@ -487,8 +487,8 @@ mod tests {
         r.name = "ExampleCraft".into();
         r.repo = "storytold/examplecraft".into();
         r.mac_bundle_name = Some(r.name.clone());
-        r.startup_wm_class = "ai.storyteller.examplecraft".into();
-        r.icon_url = format!("https://getartcraft.com/launcher-app-icons/{}-{}.png", r.id, r.icon_sha256);
+        r.startup_wm_class = "nl.werdensmedia.examplecraft".into();
+        r.icon_url = format!("https://github.com/Theberas04/werdens-kantoor/launcher-app-icons/{}-{}.png", r.id, r.icon_sha256);
         r.nightly_icon_url = None;
         r.nightly_icon_sha256 = None;
         r.details = None;
@@ -504,20 +504,20 @@ mod tests {
         r = future_app();
         r.id = "-option".into();
         r.repo = "storytold/-option".into();
-        r.icon_url = format!("https://getartcraft.com/launcher-app-icons/{}-{}.png", r.id, r.icon_sha256);
+        r.icon_url = format!("https://github.com/Theberas04/werdens-kantoor/launcher-app-icons/{}-{}.png", r.id, r.icon_sha256);
         assert!(!valid_record(&r));
         r = future_app();
         r.icon_url = "https://other.example/icon.png".into();
         assert!(!valid_record(&r));
         r = future_app();
         let sha = "a".repeat(64);
-        r.nightly_icon_url = Some(format!("https://getartcraft.com/launcher-nightly-icons/examplecraft-{sha}.png"));
+        r.nightly_icon_url = Some(format!("https://github.com/Theberas04/werdens-kantoor/launcher-nightly-icons/examplecraft-{sha}.png"));
         assert!(!valid_record(&r));
         r.nightly_icon_sha256 = Some(sha.to_ascii_uppercase());
         assert!(!valid_record(&r));
         r.nightly_icon_sha256 = Some(sha.clone());
         assert!(valid_record(&r));
-        r.nightly_icon_url = Some(format!("https://getartcraft.com/launcher-nightly-icons/other-{sha}.png"));
+        r.nightly_icon_url = Some(format!("https://github.com/Theberas04/werdens-kantoor/launcher-nightly-icons/other-{sha}.png"));
         assert!(!valid_record(&r));
         r = future_app();
         r.startup_wm_class = "example\nExec=other".into();
@@ -553,7 +553,7 @@ mod tests {
         });
         let icon = crate::catalog::app_icon_png("photocraft").unwrap().to_vec();
         let nightly_digest = format!("{:x}", Sha256::digest(&icon));
-        let expected_url = format!("https://getartcraft.com/launcher-nightly-icons/examplecraft-{nightly_digest}.png");
+        let expected_url = format!("https://github.com/Theberas04/werdens-kantoor/launcher-nightly-icons/examplecraft-{nightly_digest}.png");
         record.nightly_icon_url = Some(expected_url.clone());
         record.nightly_icon_sha256 = Some(nightly_digest.clone());
         assert!(valid_record(&record));
@@ -566,7 +566,7 @@ mod tests {
         assert_eq!(snapshot.apps[0].id, "examplecraft");
         assert_eq!(snapshot.apps[0].repo, "storytold/examplecraft");
         assert_eq!(snapshot.details[0].headline, "New app");
-        assert_eq!(snapshot.metadata["examplecraft"].startup_wm_class, "ai.storyteller.examplecraft");
+        assert_eq!(snapshot.metadata["examplecraft"].startup_wm_class, "nl.werdensmedia.examplecraft");
         assert_eq!(snapshot.metadata["examplecraft"].nightly_icon_sha256.as_deref(), Some(nightly_digest.as_str()));
         assert_eq!(snapshot.icons["examplecraft"], icon);
         assert_eq!(snapshot.nightly_icons["examplecraft"], icon);

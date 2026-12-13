@@ -16,7 +16,7 @@ const MAX_TAG: usize = 32;
 /// Who stands behind a listing, as craft.ing marks it.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Trust {
-    /// ArtCraft's own.
+    /// Werdens Media's own.
     Official,
     /// A publisher craft.ing checked and vouches for. It comes before `Community`: a partner is
     /// never shown as a community publisher.
@@ -122,7 +122,7 @@ mod tests {
         assert_eq!(saved.items[0].links().len(), 3);
     }
 
-    /// ArtCraft's own comes first, then a partner; only a publisher that is neither is community.
+    /// Werdens Media's own comes first, then a partner; only a publisher that is neither is community.
     #[test]
     fn a_partner_is_never_a_community_publisher() {
         let mut page = page(&[bare("a")]);

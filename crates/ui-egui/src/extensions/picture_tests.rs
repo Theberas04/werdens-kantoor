@@ -2,8 +2,8 @@
 use std::sync::Mutex;
 use std::sync::mpsc::Sender;
 
-use artcraft_launcher_core::extensions::Listing;
-use artcraft_launcher_core::protocol::{Backend, Capabilities, Command, Event};
+use werdenskantoor_core::extensions::Listing;
+use werdenskantoor_core::protocol::{Backend, Capabilities, Command, Event};
 
 use super::tests::listing;
 use super::thumbs::Thumbs;
@@ -46,13 +46,13 @@ impl Backend for Pictures {
     fn capabilities(&self) -> Capabilities {
         Capabilities { manage_apps: false, reveal_label: "Show", self_update: false, desktop_shortcuts: false }
     }
-    fn platform(&self) -> Option<artcraft_launcher_core::Platform> {
+    fn platform(&self) -> Option<werdenskantoor_core::Platform> {
         None
     }
     fn now(&self) -> i64 {
         0
     }
-    fn extension_thumbnails(&self, urls: Vec<String>) -> Option<artcraft_launcher_core::extensions::ThumbnailReply> {
+    fn extension_thumbnails(&self, urls: Vec<String>) -> Option<werdenskantoor_core::extensions::ThumbnailReply> {
         let (tx, rx) = std::sync::mpsc::channel();
         match &self.bytes {
             Some(bytes) => {

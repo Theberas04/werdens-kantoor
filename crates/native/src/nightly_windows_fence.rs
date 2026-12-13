@@ -14,7 +14,7 @@ use crate::nightly_profile::Adapter;
 use crate::paths::Paths;
 
 /// The per-user programs folder a stable portable install defaults to, under `%LOCALAPPDATA%`.
-const PORTABLE_FOLDER: [&str; 2] = ["Programs", "ArtCraft"];
+const PORTABLE_FOLDER: [&str; 2] = ["Programs", "Werdens Media"];
 
 /// The folders the stable app's copy and data use on Windows, by every name it is stored under:
 /// its display name (`PhotoCraft`) and its catalog id (`photocraft`). The local app data folder
@@ -153,13 +153,13 @@ mod tests {
     use super::*;
 
     fn adapter(app: &str) -> Adapter {
-        let app = artcraft_launcher_core::CraftApp::by_id(app).unwrap();
-        let platform = artcraft_launcher_core::Platform { os: artcraft_launcher_core::Os::Windows, arch: artcraft_launcher_core::Arch::X64 };
+        let app = werdenskantoor_core::CraftApp::by_id(app).unwrap();
+        let platform = werdenskantoor_core::Platform { os: werdenskantoor_core::Os::Windows, arch: werdenskantoor_core::Arch::X64 };
         crate::nightly_profile::for_app(app, platform).unwrap()
     }
 
     fn nightly_paths(root: &Path) -> Paths {
-        Paths::under(root).for_channel(artcraft_launcher_core::nightly::InstallChannel::Nightly)
+        Paths::under(root).for_channel(werdenskantoor_core::nightly::InstallChannel::Nightly)
     }
 
     /// The stable folders by both names, in both roots, and the portable default under local data.
@@ -173,7 +173,7 @@ mod tests {
             appdata.join("photocraft"),
             local.join("PhotoCraft"),
             local.join("photocraft"),
-            local.join("Programs").join("ArtCraft").join("PhotoCraft"),
+            local.join("Programs").join("Werdens Media").join("PhotoCraft"),
         ] {
             assert!(photo.contains(&expected), "{}", expected.display());
         }
@@ -181,7 +181,7 @@ mod tests {
         // Another app is fenced by its own names, never PhotoCraft's.
         let cad = windows_stable_paths(adapter("cadcraft"), appdata, local);
         for expected in
-            [appdata.join("CADCraft"), appdata.join("cadcraft"), local.join("CADCraft"), local.join("Programs").join("ArtCraft").join("CADCraft")]
+            [appdata.join("CADCraft"), appdata.join("cadcraft"), local.join("CADCraft"), local.join("Programs").join("Werdens Media").join("CADCraft")]
         {
             assert!(cad.contains(&expected), "{}", expected.display());
         }
@@ -202,13 +202,13 @@ mod tests {
             appdata.join("cadcraft").join("pre-release"),
             appdata.join("cadcraft"),
             appdata.join("CADCraft").join("pre-release"),
-            local.join("Programs").join("ArtCraft").join("CADCraft").join("program"),
+            local.join("Programs").join("Werdens Media").join("CADCraft").join("program"),
             appdata.clone(),
         ] {
             assert!(disjoint(std::slice::from_ref(&nightly), &protected, true).is_err(), "{}", nightly.display());
         }
         for nightly in
-            [appdata.join("CADCraft Nightly"), local.join("ArtCraft").join("cadcraft-nightly"), local.join("Programs").join("ArtCraft Nightly")]
+            [appdata.join("CADCraft Nightly"), local.join("Werdens Media").join("cadcraft-nightly"), local.join("Programs").join("Werdens Media Nightly")]
         {
             assert!(disjoint(std::slice::from_ref(&nightly), &protected, true).is_ok(), "{}", nightly.display());
         }
@@ -249,7 +249,7 @@ mod tests {
             "photocraft".into(),
             crate::manifest::Record {
                 version: "0.5.0".into(),
-                kind: artcraft_launcher_core::PackageKind::PortableZip,
+                kind: werdenskantoor_core::PackageKind::PortableZip,
                 path: install.join("photocraft.exe"),
                 installed_at: 1,
                 files: vec![install.join("photocraft.exe")],

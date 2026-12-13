@@ -1,8 +1,8 @@
-//! The header's bell: ArtCraft's announcements from the release feed, out of the way until the
+//! The header's bell: Werdens Media's announcements from the release feed, out of the way until the
 //! user looks. A mark on the bell says some are unread; opening it marks them all read.
 //! Nothing here opens by itself, makes a sound or raises a system notification.
 
-use artcraft_launcher_core::notices::Notice;
+use werdenskantoor_core::notices::Notice;
 use egui::{CornerRadius, Rect, RichText, Ui, vec2};
 
 use crate::app::LauncherUi;

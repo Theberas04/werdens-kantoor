@@ -15,11 +15,11 @@ pub(crate) struct LinuxSigner<'a> {
     pub primary_fingerprint: &'a str,
 }
 
-/// The ArtCraft Linux Release Signing Key, the same key that signs stable Linux releases' `.asc`
-/// files (craft-common-actions' shared release workflow, `sign-linux.sh`) and the ArtCraft OCI
+/// The Werdens Media Linux Release Signing Key, the same key that signs stable Linux releases' `.asc`
+/// files (craft-common-actions' shared release workflow, `sign-linux.sh`) and the Werdens Media OCI
 /// Flatpak images. Provenance: Infra, who hold the key, handed over the public key and the
-/// primary fingerprint below on 2026-11-23, and the same key is the `GPGKey` in getartcraft.com's
-/// artcraft-oci.flatpakrepo, published independently of any release. (A copy also ships with
+/// primary fingerprint below on 2026-11-23, and the same key is the `GPGKey` in github.com/Theberas04/werdens-kantoor's
+/// werdensmedia-oci.flatpakrepo, published independently of any release. (A copy also ships with
 /// PhotoCraft releases, but that copy is vouched for only by its own signature, so it is not
 /// evidence.) Signatures come from its signing subkey 568DC1F68F8FAECC797F3C7B006DAF6BB0EF334E;
 /// the pin is the primary, as `VALIDSIG` reports it.
@@ -66,14 +66,14 @@ pub(crate) const CODE_SIGNING_EKU: &str = "1.3.6.1.5.5.7.3.3";
 /// Whether new Nightly payloads for `os` can be authenticated here: its reviewed trust input is
 /// set. On macOS that is the Nightly team pin alone; each app's stable team is checked when its
 /// own row is admitted.
-pub(crate) fn configured_for(os: artcraft_launcher_core::Os) -> bool {
+pub(crate) fn configured_for(os: werdenskantoor_core::Os) -> bool {
     match os {
         #[cfg(windows)]
-        artcraft_launcher_core::Os::Windows => WINDOWS_PUBLISHER.is_some(),
+        werdenskantoor_core::Os::Windows => WINDOWS_PUBLISHER.is_some(),
         #[cfg(target_os = "linux")]
-        artcraft_launcher_core::Os::Linux => LINUX_SIGNER.is_some(),
+        werdenskantoor_core::Os::Linux => LINUX_SIGNER.is_some(),
         #[cfg(target_os = "macos")]
-        artcraft_launcher_core::Os::MacOs => MAC_TEAM.is_some(),
+        werdenskantoor_core::Os::MacOs => MAC_TEAM.is_some(),
         _ => false,
     }
 }

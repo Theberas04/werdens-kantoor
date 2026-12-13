@@ -1,7 +1,7 @@
 //! Synthetic fixtures generated here, not copied from an app or an external archive.
 use super::*;
-use artcraft_launcher_core::nightly::InstallChannel;
-use artcraft_launcher_core::{Arch, CraftApp, Platform};
+use werdenskantoor_core::nightly::InstallChannel;
+use werdenskantoor_core::{Arch, CraftApp, Platform};
 
 fn adapter(app: &str, os: Os, arch: Arch) -> Adapter {
     crate::nightly_profile::for_app(CraftApp::by_id(app).unwrap(), Platform { os, arch }).unwrap()
@@ -451,7 +451,7 @@ fn app_specific_stable_roots_refuse_ancestors_descendants_and_aliases_but_allow_
     for candidate in [&stable, &stable.join("nested"), &shared] {
         assert!(disjoint(std::slice::from_ref(candidate), std::slice::from_ref(&stable)).is_err());
     }
-    assert!(disjoint(&[shared.join("artcraft-launcher/pre-release/v1")], std::slice::from_ref(&stable)).is_ok());
+    assert!(disjoint(&[shared.join("werdenskantoor/pre-release/v1")], std::slice::from_ref(&stable)).is_ok());
     let alias = root.join("alias");
     std::os::unix::fs::symlink(&stable, &alias).unwrap();
     assert!(disjoint(&[alias.join("nightly")], std::slice::from_ref(&stable)).is_err());
@@ -489,7 +489,7 @@ fn a_custom_stable_install_record_is_a_read_only_fence_before_nightly_extraction
         "photocraft".into(),
         Record {
             version: "1.0.0".into(),
-            kind: artcraft_launcher_core::PackageKind::AppImage,
+            kind: werdenskantoor_core::PackageKind::AppImage,
             path: paths.data.join("custom-stable.AppImage"),
             installed_at: 1,
             files: vec![],
@@ -590,8 +590,8 @@ fn mac_nightly_requires_the_pinned_team_its_own_identifier_and_notarization() {
     .unwrap();
     let identity = calls.iter().flatten().find(|arg| arg.contains("subject.OU")).unwrap();
     assert!(identity.contains(crate::nightly_trust::MAC_TEAM.unwrap()));
-    assert!(identity.contains("identifier \"ai.storyteller.photocraft.nightly\""));
-    assert!(!identity.contains("identifier \"ai.storyteller.photocraft\""), "the stable identifier cannot stand in for the Nightly");
+    assert!(identity.contains("identifier \"nl.werdensmedia.photocraft.nightly\""));
+    assert!(!identity.contains("identifier \"nl.werdensmedia.photocraft\""), "the stable identifier cannot stand in for the Nightly");
     assert!(calls.iter().any(|args| args.iter().any(|arg| arg == "--check-notarization")));
     assert!(calls.iter().any(|args| args.iter().any(|arg| arg == "--assess")));
     let refused = verify_mac_signature(Adapter::PhotoCraftMacV1, bundle, |_, args, _| {
@@ -729,13 +729,13 @@ fn linux_stable_fence_uses_the_rows_app_and_refuses_overlapping_nightly_data() {
     let inside = config.join("cadcraft/nightly");
     std::fs::create_dir_all(&inside).unwrap();
     assert!(disjoint(std::slice::from_ref(&inside), &protected).is_err());
-    let elsewhere = home.join(".local/share/artcraft-launcher/pre-release/v1/data");
+    let elsewhere = home.join(".local/share/werdenskantoor/pre-release/v1/data");
     std::fs::create_dir_all(&elsewhere).unwrap();
     assert!(disjoint(&[elsewhere], &protected).is_ok());
 }
 
 /// The macOS fence keeps every path main already protected for PhotoCraft, and another app's
-/// names come from its own row (`CADCraft`, `Cadcraft`, `ai.storyteller.cadcraft`), never borrowed.
+/// names come from its own row (`CADCraft`, `Cadcraft`, `nl.werdensmedia.cadcraft`), never borrowed.
 #[test]
 fn mac_stable_fence_keeps_photo_crafts_old_list_and_uses_each_apps_own_names() {
     let home = Path::new("/Users/someone");
@@ -744,29 +744,29 @@ fn mac_stable_fence_keeps_photo_crafts_old_list_and_uses_each_apps_own_names() {
         "Library/Application Support/Photocraft",
         "Library/Application Support/PhotoCraft",
         "Library/Caches/Photocraft",
-        "Library/Caches/ai.storyteller.photocraft",
+        "Library/Caches/nl.werdensmedia.photocraft",
         "Library/Caches/PhotoCraft",
         "Library/Preferences/Photocraft",
-        "Library/Preferences/ai.storyteller.photocraft.plist",
-        "Library/Saved Application State/ai.storyteller.photocraft.savedState",
-        "Library/WebKit/ai.storyteller.photocraft",
-        "Library/HTTPStorages/ai.storyteller.photocraft",
+        "Library/Preferences/nl.werdensmedia.photocraft.plist",
+        "Library/Saved Application State/nl.werdensmedia.photocraft.savedState",
+        "Library/WebKit/nl.werdensmedia.photocraft",
+        "Library/HTTPStorages/nl.werdensmedia.photocraft",
         "Applications/PhotoCraft.app",
     ] {
         assert!(photo.contains(&home.join(old)), "{old}");
     }
     assert!(photo.contains(&PathBuf::from("/Applications/PhotoCraft.app")));
-    let cadcraft = mac_stable_paths_for("cadcraft", "CADCraft", "ai.storyteller.cadcraft", home);
+    let cadcraft = mac_stable_paths_for("cadcraft", "CADCraft", "nl.werdensmedia.cadcraft", home);
     for expected in [
         "Library/Application Support/CADCraft",
         "Library/Application Support/Cadcraft",
         "Library/Caches/Cadcraft",
-        "Library/Caches/ai.storyteller.cadcraft",
+        "Library/Caches/nl.werdensmedia.cadcraft",
         "Library/Preferences/Cadcraft",
-        "Library/Preferences/ai.storyteller.cadcraft.plist",
-        "Library/Saved Application State/ai.storyteller.cadcraft.savedState",
-        "Library/WebKit/ai.storyteller.cadcraft",
-        "Library/HTTPStorages/ai.storyteller.cadcraft",
+        "Library/Preferences/nl.werdensmedia.cadcraft.plist",
+        "Library/Saved Application State/nl.werdensmedia.cadcraft.savedState",
+        "Library/WebKit/nl.werdensmedia.cadcraft",
+        "Library/HTTPStorages/nl.werdensmedia.cadcraft",
         "Applications/CADCraft.app",
     ] {
         assert!(cadcraft.contains(&home.join(expected)), "{expected}");
@@ -776,7 +776,7 @@ fn mac_stable_fence_keeps_photo_crafts_old_list_and_uses_each_apps_own_names() {
     // Its own row admits it on macOS, under its own bundle and display name, and the plist key
     // stays derived from that name rather than guessed per app.
     let cad = crate::nightly_profile::for_app(CraftApp::by_id("cadcraft").unwrap(), Platform { os: Os::MacOs, arch: Arch::Arm64 }).unwrap();
-    assert_eq!(cad.bundle(), Some(("CADCraft Nightly.app".into(), "ai.storyteller.cadcraft.nightly".into())));
+    assert_eq!(cad.bundle(), Some(("CADCraft Nightly.app".into(), "nl.werdensmedia.cadcraft.nightly".into())));
     assert_eq!(mac_version_key("PhotoCraft"), "PhotoCraftVersion");
     assert_eq!(mac_version_key("CADCraft"), "CADCraftVersion");
 }
@@ -795,7 +795,7 @@ fn xdg_roots_use_the_home_default_for_unset_empty_and_relative_values() {
 fn nightly_appimage_install_update_validate_approve_and_remove_transact_cleanly() {
     let temp = tempfile::tempdir().unwrap();
     let root = temp.path().canonicalize().unwrap();
-    let paths = Paths::under(&root).for_channel(artcraft_launcher_core::nightly::InstallChannel::Nightly);
+    let paths = Paths::under(&root).for_channel(werdenskantoor_core::nightly::InstallChannel::Nightly);
     let adapter = Adapter::PhotoCraftLinuxV1;
     let v1 = "1.0.0-nightly.20261120.10.1.gabcdefabcdef";
     let v2 = "1.0.0-nightly.20261121.20.1.gabcdefabcdef";
@@ -820,16 +820,16 @@ fn nightly_appimage_install_update_validate_approve_and_remove_transact_cleanly(
         &mut |rec| lease.publish(None, Some(rec)).map(|_| ()),
     )
     .unwrap();
-    assert_eq!(rec_v1.kind, artcraft_launcher_core::PackageKind::AppImage);
+    assert_eq!(rec_v1.kind, werdenskantoor_core::PackageKind::AppImage);
     assert_eq!(rec_v1.path, paths.apps().join("photocraft/photocraft-nightly.AppImage"));
     assert_eq!(rec_v1.files, vec![rec_v1.path.clone()]);
     assert_eq!(std::fs::read(&rec_v1.path).unwrap(), elf_v1);
     assert!(validate_record(adapter, &paths, &rec_v1).is_ok());
     assert!(approve(adapter, &paths, &rec_v1).is_ok());
     assert!(
-        validate_layout_for_kind(adapter, artcraft_launcher_core::PackageKind::AppImage, &[PathBuf::from("photocraft-nightly.AppImage")]).is_ok()
+        validate_layout_for_kind(adapter, werdenskantoor_core::PackageKind::AppImage, &[PathBuf::from("photocraft-nightly.AppImage")]).is_ok()
     );
-    assert!(validate_layout_for_kind(adapter, artcraft_launcher_core::PackageKind::AppImage, &[PathBuf::from("other.AppImage")]).is_err());
+    assert!(validate_layout_for_kind(adapter, werdenskantoor_core::PackageKind::AppImage, &[PathBuf::from("other.AppImage")]).is_err());
 
     // Update replaces the AppImage in place using the existing record.
     let rec_v2 = install_appimage(

@@ -11,8 +11,8 @@
 //! - Uninstall is last, set apart, and marked by more than colour (its own place and the "…"
 //!   that says it asks first).
 
-use artcraft_launcher_core::protocol::{Command, VersionTrack};
-use artcraft_launcher_core::status::AppStatus;
+use werdenskantoor_core::protocol::{Command, VersionTrack};
+use werdenskantoor_core::status::AppStatus;
 use egui::{RichText, Ui};
 
 use crate::app::{Dialog, LauncherUi};

@@ -4,7 +4,7 @@
 //! put back on failure), and asking for permission at each step proved fragile: a refused later
 //! prompt can leave no app at all (see [`msi_downgrade`](super::msi_downgrade)). So the launcher
 //! starts its signed installer helper ([`HELPER`], beside the launcher) elevated, once: Windows'
-//! prompt names ArtCraft Launcher and its publisher. No script, interpreter or encoded command is
+//! prompt names Werdens Kantoor and its publisher. No script, interpreter or encoded command is
 //! involved; every program that runs elevated is ours or `msiexec`, called directly. The helper is
 //! a separate small program rather than the launcher started again, so that what runs elevated
 //! loads no DLL from its folder, which the person's programs can write (see its `main.rs`).
@@ -13,7 +13,7 @@
 //! change once the prompt is up. Nothing it acts on is read from a file the person's account can
 //! write. The helper ([`finish`]) then trusts only what it checks itself:
 //! - each package is opened so nobody can change, move or delete it, hashed, and copied only when
-//!   it has the checksum on the command line, into a new folder under `Program Files\ArtCraft`
+//!   it has the checksum on the command line, into a new folder under `Program Files\Werdens Media`
 //!   ([`runs_base`]), where ordinary accounts can read but neither add, change nor delete files;
 //! - each copy must carry the same Authenticode publisher as the helper, chain to the pinned
 //!   root, and be a package of the app it replaces ([`identity`](super::identity));
@@ -34,7 +34,7 @@ use std::ffi::OsString;
 use std::io::{Read, Seek, Write};
 use std::path::{Path, PathBuf};
 
-use artcraft_launcher_core::catalog::{AppKind, CraftApp};
+use werdenskantoor_core::catalog::{AppKind, CraftApp};
 use sha2::{Digest, Sha256};
 
 use super::msi_downgrade::Failed;
@@ -42,12 +42,12 @@ use super::msi_downgrade::Failed;
 /// The first argument of the helper, followed by the job ([`parameters`]).
 pub const FLAG: &str = "--elevated-windows-installer";
 /// The installer helper's file name, in the launcher's own folder.
-pub const HELPER: &str = "artcraft-launcher-helper.exe";
+pub const HELPER: &str = "werdenskantoor-helper.exe";
 
-/// The folder in `Program Files\ArtCraft` that holds each run's folder.
+/// The folder in `Program Files\Werdens Media` that holds each run's folder.
 const RUNS: &str = "Launcher installer runs";
 /// Each run's folder is this followed by the run id.
-const RUN_PREFIX: &str = "artcraft-launcher-elevated-";
+const RUN_PREFIX: &str = "werdenskantoor-elevated-";
 /// Held without sharing while the helper works.
 const LOCK: &str = "running";
 /// The serialized downgrade result, written before the lock is released.
@@ -56,7 +56,7 @@ const RESULT: &str = "result";
 const CHOSEN: &str = "chosen.msi";
 const PREVIOUS: &str = "previous.msi";
 /// The helper's own log, so a run stopped part way (by antivirus, say) still says how far it got.
-pub const LOG: &str = "artcraft-launcher.log";
+pub const LOG: &str = "werdenskantoor.log";
 /// Every name a run folder can hold, so an old one is cleared file by file, never recursively.
 const RUN_FILES: [&str; 7] = [LOCK, RESULT, CHOSEN, PREVIOUS, "chosen.log", "previous.log", LOG];
 
@@ -349,12 +349,12 @@ fn same_publisher(ours: &Signer, theirs: &Signer) -> bool {
 #[cfg(windows)]
 pub(super) fn signed_like(reference: &Path, file: &Path) -> Result<(), String> {
     let signer = |path: &Path| verifysign::verify_file(path).map(|s| Signer { subject: s.subject_name(), issuer: s.issuer_name() });
-    let ours = signer(reference).map_err(|e| format!("this copy of ArtCraft Launcher isn't signed ({e}), so it can't install for all users"))?;
+    let ours = signer(reference).map_err(|e| format!("this copy of Werdens Kantoor isn't signed ({e}), so it can't install for all users"))?;
     let theirs = signer(file).map_err(|e| format!("{} isn't signed ({e})", file.display()))?;
-    if same_publisher(&ours, &theirs) { Ok(()) } else { Err(format!("{} isn't signed by ArtCraft Launcher's publisher", file.display())) }
+    if same_publisher(&ours, &theirs) { Ok(()) } else { Err(format!("{} isn't signed by Werdens Kantoor's publisher", file.display())) }
 }
 
-/// `Program Files\ArtCraft\Launcher installer runs`, with Program Files from Windows rather than
+/// `Program Files\Werdens Media\Launcher installer runs`, with Program Files from Windows rather than
 /// the environment. Not ProgramData: ordinary accounts may add files to any folder there, even one
 /// an administrator made, so they could plant a run's log or result before the helper writes it.
 /// Program Files lets them only read, and its folders hold nothing a run doesn't write.
@@ -364,7 +364,7 @@ fn runs_base() -> Result<PathBuf, String> {
     let path = SHGetKnownFolderPath(&co::KNOWNFOLDERID::ProgramFiles, co::KF::DEFAULT, None)
         .map(PathBuf::from)
         .map_err(|e| format!("couldn't find the Program Files folder ({e})"))?;
-    if path.is_absolute() { Ok(path.join("ArtCraft").join(RUNS)) } else { Err("couldn't find the Program Files folder".into()) }
+    if path.is_absolute() { Ok(path.join("Werdens Media").join(RUNS)) } else { Err("couldn't find the Program Files folder".into()) }
 }
 
 /// Why an all-users downgrade of `app` can't go through the helper, said before any prompt rather
@@ -374,7 +374,7 @@ fn runs_base() -> Result<PathBuf, String> {
 pub(super) fn refusal(app: &CraftApp) -> Option<String> {
     (app.kind != AppKind::Official).then(|| {
         format!(
-            "ArtCraft Launcher can't install an older version of {} for all users, because {}'s packages aren't signed by ArtCraft Launcher's publisher. Nothing was changed. Use the version's installer from {}'s release page instead.",
+            "Werdens Kantoor can't install an older version of {} for all users, because {}'s packages aren't signed by Werdens Kantoor's publisher. Nothing was changed. Use the version's installer from {}'s release page instead.",
             app.name, app.name, app.name
         )
     })
@@ -387,7 +387,7 @@ fn helper_beside(launcher: &Path) -> Result<PathBuf, String> {
     if helper.is_file() {
         Ok(helper)
     } else {
-        Err(format!("the installer helper ({HELPER}) is missing beside ArtCraft Launcher, so nothing was changed. Reinstall ArtCraft Launcher."))
+        Err(format!("the installer helper ({HELPER}) is missing beside Werdens Kantoor, so nothing was changed. Reinstall Werdens Kantoor."))
     }
 }
 
@@ -403,7 +403,7 @@ fn helper_beside(launcher: &Path) -> Result<PathBuf, String> {
 fn checked_helper(launcher: &Path, helper: &Path) -> Result<(PathBuf, std::fs::File), String> {
     let refused = |e: String| format!("{e}. Nothing was changed.");
     let resolved =
-        dunce::canonicalize(helper).map_err(|e| refused(format!("couldn't find the installer helper ({e}). Reinstall ArtCraft Launcher")))?;
+        dunce::canonicalize(helper).map_err(|e| refused(format!("couldn't find the installer helper ({e}). Reinstall Werdens Kantoor")))?;
     let held = open_unchangeable(&resolved).map_err(|e| refused(format!("couldn't read the installer helper ({e})")))?;
     signed_like(launcher, &resolved).map_err(refused)?;
     // The publisher alone admits any program we ever signed, such as an older launcher renamed
@@ -451,10 +451,10 @@ fn wait(lock: &Path, start: std::time::Duration) -> Result<(), String> {
 
 /// Runs `job` for `app` (its name, for messages) in the installer helper, elevated behind one
 /// permission prompt, and waits for it. A refused prompt is
-/// [`CANCELLED`](artcraft_launcher_core::protocol::CANCELLED) and changes nothing.
+/// [`CANCELLED`](werdenskantoor_core::protocol::CANCELLED) and changes nothing.
 #[cfg(windows)]
 pub(super) fn run(job: &Job, app: &str) -> Result<(), Failed> {
-    use artcraft_launcher_core::protocol::CANCELLED;
+    use werdenskantoor_core::protocol::CANCELLED;
     use winsafe::{SHELLEXECUTEINFO, ShellExecuteEx, co};
 
     let run = new_run()?;
@@ -539,7 +539,7 @@ pub fn finish(args: &[OsString], facts: &dyn super::identity::PackageFacts, log_
 fn downgrade(dir: &Path, job: &Job, facts: &dyn super::identity::PackageFacts) -> Result<(), Failed> {
     use super::{MsiScope, identity, msi_downgrade, windows};
 
-    let app = artcraft_launcher_core::catalog::CraftApp::by_id(&job.app).ok_or_else(|| format!("{} isn't a Craft app", job.app))?;
+    let app = werdenskantoor_core::catalog::CraftApp::by_id(&job.app).ok_or_else(|| format!("{} isn't a Craft app", job.app))?;
     let installs: Vec<_> = crate::detect::windows::msi_installs(app).into_iter().filter(|m| m.scope == MsiScope::PerMachine).collect();
     // The products the removal step takes away: both packages must belong to every one of them.
     let removed: Vec<String> = installs.iter().map(|m| m.product_code.clone()).collect();

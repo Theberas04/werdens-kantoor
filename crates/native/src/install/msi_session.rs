@@ -3,7 +3,7 @@
 //! [`super::windows::run_batched`] gathers the members of an "update all" into one call of the
 //! installer queue; the one whose call it is writes what the session is to do into a manifest
 //! beside the checked packages and starts the launcher's own exe elevated (`ShellExecuteEx`,
-//! verb `runas`). No PowerShell, nothing encoded, nothing hidden: the one prompt names ArtCraft
+//! verb `runas`). No PowerShell, nothing encoded, nothing hidden: the one prompt names Werdens Media
 //! Launcher and its signed publisher, and each package still shows its own installer progress
 //! window. A hidden, elevated, encoded PowerShell route did this before and was withdrawn after
 //! behavioural antivirus flagged it (see `docs/incident-2026-10-windows-antivirus.md`).
@@ -130,7 +130,7 @@ fn sibling(manifest: &Path, extension: &str) -> PathBuf {
 /// installing one by one.
 #[cfg(windows)]
 pub(super) fn call(_command: &[OsString], targets: &[OsString]) -> Vec<Result<(), String>> {
-    use artcraft_launcher_core::protocol::CANCELLED;
+    use werdenskantoor_core::protocol::CANCELLED;
 
     let (mut outcomes, joined, mut held) = join(targets, &signed_by_this_launcher);
     let Some((_, first)) = joined.first() else {
@@ -312,7 +312,7 @@ fn ask_once(dir: &Path, manifest: &Path, apps: usize) -> Prompt {
     use winsafe::ShellExecuteEx;
     use winsafe::co;
 
-    let exe = std::env::current_exe().unwrap_or_else(|_| PathBuf::from("artcraft-launcher.exe"));
+    let exe = std::env::current_exe().unwrap_or_else(|_| PathBuf::from("werdenskantoor.exe"));
     let (Some(exe), Some(manifest), Some(dir)) = (super::msi_batch::text(&exe).ok(), super::msi_batch::text(manifest).ok(), dir.to_str()) else {
         return Prompt::Failed("unusual characters in a path".into());
     };

@@ -3,7 +3,7 @@
 //! what each exit code means for that app. Nothing here parses WinGet's output.
 //!
 //! lean: finding `winget.exe` in the App Installer package and checking its Microsoft signature
-//! (D1) come with the signed helper (storytold/craft-launcher#1080), which owns the signature check.
+//! (D1) come with the signed helper (Theberas04/werdens-kantoor#1080), which owns the signature check.
 
 /// The oldest WinGet the launcher drives: `--skip-dependencies` first appears in 1.6, and 1.5 rejects
 /// it as an unknown argument (D4 says 1.5; the flag sets the floor).
@@ -195,7 +195,7 @@ mod tests {
 
     #[test]
     fn downgrade_checks_the_version_then_uninstalls_and_installs_it_without_forcing() {
-        let lines = commands("ArtCraft.PdfCraft", &Operation::Downgrade("0.22.0".into()), Scope::Machine).unwrap_or_default();
+        let lines = commands("Werdens Media.PdfCraft", &Operation::Downgrade("0.22.0".into()), Scope::Machine).unwrap_or_default();
         let verbs: Vec<_> = lines.iter().filter_map(|l| l.first().map(String::as_str)).collect();
         assert_eq!(verbs, ["show", "uninstall", "install"], "{lines:?}");
         for checked in [&lines[0], &lines[2]] {
@@ -205,15 +205,15 @@ mod tests {
             assert!(!not_install.iter().any(|a| a == "--skip-dependencies" || a == "--accept-package-agreements"), "{lines:?}");
         }
         for line in &lines {
-            assert!(line.windows(2).any(|w| w == ["--id", "ArtCraft.PdfCraft"]) && line.contains(&"--exact".to_owned()));
+            assert!(line.windows(2).any(|w| w == ["--id", "Werdens Media.PdfCraft"]) && line.contains(&"--exact".to_owned()));
             assert!(!line.iter().any(|a| a == "--force" || a.contains("pin")), "{line:?}");
         }
     }
 
     #[test]
     fn user_scope_and_upgrade_change_only_their_arguments() {
-        let machine = commands("ArtCraft.FilmCraft", &Operation::Install, Scope::Machine).unwrap_or_default();
-        let user = commands("ArtCraft.FilmCraft", &Operation::Upgrade, Scope::User).unwrap_or_default();
+        let machine = commands("Werdens Media.FilmCraft", &Operation::Install, Scope::Machine).unwrap_or_default();
+        let user = commands("Werdens Media.FilmCraft", &Operation::Upgrade, Scope::User).unwrap_or_default();
         let (machine, user) = (machine.concat(), user.concat());
         let changed: Vec<_> = machine.iter().zip(&user).filter(|(m, u)| m != u).collect();
         let (install, upgrade, m, u) = (&"install".to_owned(), &"upgrade".to_owned(), &"machine".to_owned(), &"user".to_owned());
@@ -223,9 +223,9 @@ mod tests {
 
     #[test]
     fn an_argument_that_could_be_an_option_is_refused() {
-        for bad in ["--force", "", "ArtCraft.X --force", "ArtCraft.X\"", "-v"] {
+        for bad in ["--force", "", "Werdens Media.X --force", "Werdens Media.X\"", "-v"] {
             assert!(commands(bad, &Operation::Install, Scope::Machine).is_err(), "{bad:?}");
-            assert!(commands("ArtCraft.X", &Operation::Downgrade(bad.into()), Scope::Machine).is_err(), "{bad:?}");
+            assert!(commands("Werdens Media.X", &Operation::Downgrade(bad.into()), Scope::Machine).is_err(), "{bad:?}");
         }
     }
 

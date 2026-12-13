@@ -8,8 +8,8 @@
 //! the launcher does not know: no address or transport. App access is in
 //! `settings_agents_access.rs`.
 
-use artcraft_launcher_core::mcp_config::{McpConfigFormat, mcp_config};
-use artcraft_launcher_core::protocol::{Command, McpClientState};
+use werdenskantoor_core::mcp_config::{McpConfigFormat, mcp_config};
+use werdenskantoor_core::protocol::{Command, McpClientState};
 use egui::{RichText, Ui, vec2};
 
 use crate::app::LauncherUi;
@@ -34,7 +34,7 @@ fn snippet_plate(ui: &mut Ui, text: &str) {
 
 impl LauncherUi {
     pub(crate) fn settings_agents(&mut self, ui: &mut Ui) {
-        // Behind the `AI-MCP` feature flag, set in `ArtCraft/flags.toml` or `CRAFT_FLAGS` only.
+        // Behind the `AI-MCP` feature flag, set in `Werdens Media/flags.toml` or `CRAFT_FLAGS` only.
         if !self.caps.manage_apps || !self.mcp_agents.flag_on {
             return;
         }

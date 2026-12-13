@@ -21,7 +21,7 @@ const DIR_ENV: &str = "CRAFT_AI_DIR";
 fn store_file(over: Option<PathBuf>, base: Option<PathBuf>) -> Option<PathBuf> {
     let dir = match over {
         Some(dir) if !dir.as_os_str().is_empty() => dir,
-        _ => base?.join("ArtCraft").join("ai"),
+        _ => base?.join("Werdens Media").join("ai"),
     };
     Some(dir.join("connections.json"))
 }
@@ -62,7 +62,7 @@ mod tests {
     #[test]
     fn the_store_is_in_the_ai_folder_unless_the_person_set_another() {
         let base = Some(PathBuf::from("/cfg"));
-        assert_eq!(store_file(None, base.clone()), Some(PathBuf::from("/cfg").join("ArtCraft").join("ai").join("connections.json")));
+        assert_eq!(store_file(None, base.clone()), Some(PathBuf::from("/cfg").join("Werdens Media").join("ai").join("connections.json")));
         assert_eq!(store_file(Some(PathBuf::from("/x")), base.clone()), Some(PathBuf::from("/x").join("connections.json")));
         assert_eq!(store_file(Some(PathBuf::new()), base.clone()), store_file(None, base));
         assert_eq!(store_file(None, None), None);

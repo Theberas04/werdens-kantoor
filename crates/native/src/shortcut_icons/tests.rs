@@ -4,11 +4,11 @@ use super::*;
 
 #[test]
 fn desktop_icon_is_set_replaced_and_removed_in_its_group_only() {
-    let entry = "[Desktop Entry]\nName=PhotoCraft\nIcon=ai.storyteller.photocraft\nExec=p\n[Desktop Action new]\nIcon=other\n";
+    let entry = "[Desktop Entry]\nName=PhotoCraft\nIcon=nl.werdensmedia.photocraft\nExec=p\n[Desktop Action new]\nIcon=other\n";
     let custom = with_desktop_icon(entry, Some("/home/ana/.config/icon.png"));
     assert_eq!(desktop_icon(&custom), Some("/home/ana/.config/icon.png"));
     assert!(custom.ends_with("[Desktop Action new]\nIcon=other\n"), "{custom}");
-    assert_eq!(with_desktop_icon(&custom, Some("ai.storyteller.photocraft")), entry, "restoring gives the first text back");
+    assert_eq!(with_desktop_icon(&custom, Some("nl.werdensmedia.photocraft")), entry, "restoring gives the first text back");
 
     let bare = "[Desktop Entry]\nName=WordCraft\nExec=w\n";
     let added = with_desktop_icon(bare, Some("/i.png"));
@@ -21,9 +21,9 @@ fn desktop_icon_is_set_replaced_and_removed_in_its_group_only() {
 #[test]
 fn finds_named_files_to_the_given_depth() {
     let root = tempfile::tempdir().unwrap();
-    let deep = root.path().join("ArtCraft").join("More");
+    let deep = root.path().join("Werdens Media").join("More");
     std::fs::create_dir_all(&deep).unwrap();
-    for file in [root.path().join("photocraft.LNK"), root.path().join("ArtCraft").join("PhotoCraft.lnk"), deep.join("PhotoCraft.lnk")] {
+    for file in [root.path().join("photocraft.LNK"), root.path().join("Werdens Media").join("PhotoCraft.lnk"), deep.join("PhotoCraft.lnk")] {
         std::fs::write(file, b"x").unwrap();
     }
     std::fs::create_dir(root.path().join("Other.lnk")).unwrap();
@@ -266,7 +266,7 @@ mod linux_tests {
         std::fs::write(&old_appimage, b"").unwrap();
         std::fs::write(&current_appimage, b"").unwrap();
 
-        let own = root.path().join("applications/ai.storyteller.photocraft.desktop");
+        let own = root.path().join("applications/nl.werdensmedia.photocraft.desktop");
         std::fs::create_dir_all(own.parent().unwrap()).unwrap();
         let entry = crate::desktop_entry::render(app, &old_appimage, true).unwrap();
         std::fs::write(&own, &entry).unwrap();
@@ -275,15 +275,15 @@ mod linux_tests {
         let backups = root.path().join("backups");
 
         // Installed app is a Flatpak (bare ID) or a different binary: stale AppImage entry is not edited.
-        assert_eq!(apply_linux(Some(&own), &[], app, Path::new("ai.storyteller.photocraft"), &icon, &backups), Ok(Outcome::NoneFound));
+        assert_eq!(apply_linux(Some(&own), &[], app, Path::new("nl.werdensmedia.photocraft"), &icon, &backups), Ok(Outcome::NoneFound));
         assert_eq!(std::fs::read_to_string(&own).unwrap(), entry);
 
         // When a system Flatpak export exists, report Shared rather than NoneFound.
-        let shared_flatpak = root.path().join("flatpak-shared/ai.storyteller.photocraft.desktop");
+        let shared_flatpak = root.path().join("flatpak-shared/nl.werdensmedia.photocraft.desktop");
         std::fs::create_dir_all(shared_flatpak.parent().unwrap()).unwrap();
         std::fs::write(&shared_flatpak, "[Desktop Entry]\nName=PhotoCraft\n").unwrap();
         assert_eq!(
-            apply_linux(Some(&own), std::slice::from_ref(&shared_flatpak), app, Path::new("ai.storyteller.photocraft"), &icon, &backups),
+            apply_linux(Some(&own), std::slice::from_ref(&shared_flatpak), app, Path::new("nl.werdensmedia.photocraft"), &icon, &backups),
             Ok(Outcome::Shared)
         );
 

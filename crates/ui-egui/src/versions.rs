@@ -1,9 +1,9 @@
 //! Published-release selector. A choice changes the release used by future checks, not a running install.
-use artcraft_launcher_core::catalog::{CraftApp, LAUNCHER, LAUNCHER_ID};
-use artcraft_launcher_core::platform::pick_asset;
-use artcraft_launcher_core::protocol::VersionTrack;
-use artcraft_launcher_core::release::{Asset, Release, choose_version, is_nightly};
-use artcraft_launcher_core::{Os, version};
+use werdenskantoor_core::catalog::{CraftApp, LAUNCHER, LAUNCHER_ID};
+use werdenskantoor_core::platform::pick_asset;
+use werdenskantoor_core::protocol::VersionTrack;
+use werdenskantoor_core::release::{Asset, Release, choose_version, is_nightly};
+use werdenskantoor_core::{Os, version};
 use egui::{RichText, Ui};
 
 use crate::app::LauncherUi;
@@ -227,17 +227,17 @@ impl LauncherUi {
     /// have). The button can't explain on click, so its hover does.
     pub(crate) fn version_refusal(&self, entry: &crate::model::AppEntry, tag: &str) -> Option<String> {
         (entry.installed.is_some() && self.version_installs(entry, tag) == Some(false))
-            .then(|| crate::fmt(tl!("ArtCraft Launcher can't install version {version} over this copy."), &[("version", tag)]))
+            .then(|| crate::fmt(tl!("Werdens Kantoor can't install version {version} over this copy."), &[("version", tag)]))
             .or_else(|| self.no_way_back(entry, tag))
     }
 
     /// Why going back to `tag` won't start. A system package (Debian, RPM, pacman) never goes
     /// back: the backend has no way to put the installed version back if it fails. A Windows
     /// Installer copy whose release isn't published any more asks first instead
-    /// ([`Event::GoBackFallback`](artcraft_launcher_core::protocol::Event::GoBackFallback)).
+    /// ([`Event::GoBackFallback`](werdenskantoor_core::protocol::Event::GoBackFallback)).
     /// `None` when going back would start or ask first.
     pub(crate) fn no_way_back(&self, entry: &crate::model::AppEntry, tag: &str) -> Option<String> {
-        use artcraft_launcher_core::InstallSource::{Deb, Pacman, Rpm};
+        use werdenskantoor_core::InstallSource::{Deb, Pacman, Rpm};
         let installed = entry.installed.as_ref()?;
         let have = installed.version.as_ref()?;
         (matches!(installed.source, Deb | Rpm | Pacman) && version::parse(tag).is_some_and(|chosen| version::is_newer(have, &chosen))).then(|| {
@@ -324,7 +324,7 @@ impl LauncherUi {
                         ui.label(tl!("No release published yet"));
                     }
                     for r in releases {
-                        if (app.has_separate_nightly_channel() && artcraft_launcher_core::release::separate_channel_nightly(r))
+                        if (app.has_separate_nightly_channel() && werdenskantoor_core::release::separate_channel_nightly(r))
                             || !self.has_version_download(app, r)
                         {
                             continue;
@@ -550,19 +550,19 @@ mod tests {
         assert_eq!(behind(&VersionTrack::Nightly, &installed("0.16.0"), &releases), None);
     }
     #[derive(Clone)]
-    struct PickerRecorder(std::rc::Rc<std::cell::RefCell<Vec<artcraft_launcher_core::protocol::Command>>>);
-    impl artcraft_launcher_core::protocol::Backend for PickerRecorder {
-        fn send(&mut self, command: artcraft_launcher_core::protocol::Command) {
+    struct PickerRecorder(std::rc::Rc<std::cell::RefCell<Vec<werdenskantoor_core::protocol::Command>>>);
+    impl werdenskantoor_core::protocol::Backend for PickerRecorder {
+        fn send(&mut self, command: werdenskantoor_core::protocol::Command) {
             self.0.borrow_mut().push(command);
         }
-        fn poll(&mut self) -> Vec<artcraft_launcher_core::protocol::Event> {
+        fn poll(&mut self) -> Vec<werdenskantoor_core::protocol::Event> {
             Vec::new()
         }
-        fn capabilities(&self) -> artcraft_launcher_core::protocol::Capabilities {
-            artcraft_launcher_core::protocol::Capabilities { manage_apps: true, reveal_label: "Show", self_update: false, desktop_shortcuts: false }
+        fn capabilities(&self) -> werdenskantoor_core::protocol::Capabilities {
+            werdenskantoor_core::protocol::Capabilities { manage_apps: true, reveal_label: "Show", self_update: false, desktop_shortcuts: false }
         }
-        fn platform(&self) -> Option<artcraft_launcher_core::Platform> {
-            Some(artcraft_launcher_core::Platform { os: artcraft_launcher_core::Os::Windows, arch: artcraft_launcher_core::Arch::X64 })
+        fn platform(&self) -> Option<werdenskantoor_core::Platform> {
+            Some(werdenskantoor_core::Platform { os: werdenskantoor_core::Os::Windows, arch: werdenskantoor_core::Arch::X64 })
         }
         fn now(&self) -> i64 {
             1000
@@ -572,7 +572,7 @@ mod tests {
         let parsed = version::parse(tag).unwrap();
         let name = format!("{}-{parsed}-windows-x64-portable.zip", app.id);
         let prefix = format!("https://github.com/{}/releases/download/{tag}/", app.repo);
-        artcraft_launcher_core::release::parse_github_release(
+        werdenskantoor_core::release::parse_github_release(
             &serde_json::json!({"tag_name":tag,"prerelease":nightly,"assets":[
                 {"name":name,"size":123,"browser_download_url":format!("{prefix}{name}")},
                 {"name":"SHA256SUMS.txt","size":100,"browser_download_url":format!("{prefix}SHA256SUMS.txt")}
@@ -620,7 +620,7 @@ mod tests {
             harness.get_by_label("Nightly").click();
             harness.run_steps(3);
             assert_eq!(harness.state().as_ref().unwrap().settings.versions.get(id), Some(&VersionTrack::Nightly));
-            assert!(sent.0.borrow().iter().any(|c|matches!(c,artcraft_launcher_core::protocol::Command::Configure(options) if options.versions.get(id)==Some(&VersionTrack::Nightly))));
+            assert!(sent.0.borrow().iter().any(|c|matches!(c,werdenskantoor_core::protocol::Command::Configure(options) if options.versions.get(id)==Some(&VersionTrack::Nightly))));
             harness.get_by_value("Nightly").click();
             harness.run_steps(3);
             harness.get_by_label("v1.0.0-dev.nightly.1").click();
@@ -631,7 +631,7 @@ mod tests {
                 sent.0
                     .borrow()
                     .iter()
-                    .any(|c| matches!(c,artcraft_launcher_core::protocol::Command::Configure(options) if options.versions.get(id)==Some(&pin)))
+                    .any(|c| matches!(c,werdenskantoor_core::protocol::Command::Configure(options) if options.versions.get(id)==Some(&pin)))
             );
         }
     }

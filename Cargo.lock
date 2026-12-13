@@ -305,142 +305,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "artcraft-launcher"
-version = "0.20.7"
-dependencies = [
- "artcraft-launcher-core",
- "artcraft-launcher-native",
- "artcraft-launcher-ui-egui",
- "eframe",
- "egui",
- "env_logger",
- "image",
- "jiff",
- "log",
- "notify-rust",
- "objc2 0.6.5",
- "objc2-app-kit 0.3.2",
- "objc2-foundation 0.3.2",
- "rfd",
- "ron",
- "serde",
- "serde_json",
- "tempfile",
- "tray-icon",
- "winreg",
- "winresource",
- "zbus",
-]
-
-[[package]]
-name = "artcraft-launcher-core"
-version = "0.20.7"
-dependencies = [
- "base64 0.22.1",
- "ed25519-dalek",
- "jiff",
- "semver",
- "serde",
- "serde_json",
- "sha2",
- "toml 1.1.8+spec-1.1.0",
- "ureq",
-]
-
-[[package]]
-name = "artcraft-launcher-helper"
-version = "0.20.7"
-dependencies = [
- "artcraft-launcher-native",
- "log",
- "sha2",
- "windows-sys 0.61.2",
- "winresource",
-]
-
-[[package]]
-name = "artcraft-launcher-mcp"
-version = "0.20.7"
-dependencies = [
- "craft-ai-mcp",
-]
-
-[[package]]
-name = "artcraft-launcher-native"
-version = "0.20.7"
-dependencies = [
- "artcraft-launcher-core",
- "craft-ai-agents",
- "craft-ai-core",
- "craft-flags",
- "craft-nightly",
- "craft-update",
- "dirs 6.0.0",
- "dunce",
- "flate2",
- "getrandom 0.3.4",
- "log",
- "mslnk",
- "objc2-foundation 0.3.2",
- "plist",
- "rustix 1.1.6",
- "serde",
- "serde_json",
- "sha2",
- "tar",
- "tempfile",
- "ureq",
- "verifysign",
- "winreg",
- "winsafe",
- "zip",
-]
-
-[[package]]
-name = "artcraft-launcher-ui-egui"
-version = "0.20.7"
-dependencies = [
- "artcraft-launcher-core",
- "artcraft-launcher-native",
- "craft-font-manager",
- "craft-font-store",
- "craft-host",
- "craft-i18n",
- "craft-theme",
- "craft-ui",
- "craft-window",
- "egui",
- "egui_extras",
- "egui_kittest",
- "epaint_default_fonts",
- "image",
- "jiff",
- "js-sys",
- "log",
- "serde",
- "serde_json",
- "skrifa 0.44.0",
- "sys-locale",
- "wasm-bindgen",
-]
-
-[[package]]
-name = "artcraft-launcher-web"
-version = "0.20.7"
-dependencies = [
- "artcraft-launcher-core",
- "artcraft-launcher-ui-egui",
- "eframe",
- "egui",
- "js-sys",
- "log",
- "serde_json",
- "wasm-bindgen",
- "wasm-bindgen-futures",
- "web-sys",
-]
-
-[[package]]
 name = "as-raw-xcb-connection"
 version = "1.0.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -7239,6 +7103,142 @@ name = "weezl"
 version = "0.1.12"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "a28ac98ddc8b9274cb41bb4d9d4d5c425b6020c50c46f25559911905610b4a88"
+
+[[package]]
+name = "werdenskantoor"
+version = "0.20.7"
+dependencies = [
+ "eframe",
+ "egui",
+ "env_logger",
+ "image",
+ "jiff",
+ "log",
+ "notify-rust",
+ "objc2 0.6.5",
+ "objc2-app-kit 0.3.2",
+ "objc2-foundation 0.3.2",
+ "rfd",
+ "ron",
+ "serde",
+ "serde_json",
+ "tempfile",
+ "tray-icon",
+ "werdenskantoor-core",
+ "werdenskantoor-native",
+ "werdenskantoor-ui-egui",
+ "winreg",
+ "winresource",
+ "zbus",
+]
+
+[[package]]
+name = "werdenskantoor-core"
+version = "0.20.7"
+dependencies = [
+ "base64 0.22.1",
+ "ed25519-dalek",
+ "jiff",
+ "semver",
+ "serde",
+ "serde_json",
+ "sha2",
+ "toml 1.1.8+spec-1.1.0",
+ "ureq",
+]
+
+[[package]]
+name = "werdenskantoor-helper"
+version = "0.20.7"
+dependencies = [
+ "log",
+ "sha2",
+ "werdenskantoor-native",
+ "windows-sys 0.61.2",
+ "winresource",
+]
+
+[[package]]
+name = "werdenskantoor-mcp"
+version = "0.20.7"
+dependencies = [
+ "craft-ai-mcp",
+]
+
+[[package]]
+name = "werdenskantoor-native"
+version = "0.20.7"
+dependencies = [
+ "craft-ai-agents",
+ "craft-ai-core",
+ "craft-flags",
+ "craft-nightly",
+ "craft-update",
+ "dirs 6.0.0",
+ "dunce",
+ "flate2",
+ "getrandom 0.3.4",
+ "log",
+ "mslnk",
+ "objc2-foundation 0.3.2",
+ "plist",
+ "rustix 1.1.6",
+ "serde",
+ "serde_json",
+ "sha2",
+ "tar",
+ "tempfile",
+ "ureq",
+ "verifysign",
+ "werdenskantoor-core",
+ "winreg",
+ "winsafe",
+ "zip",
+]
+
+[[package]]
+name = "werdenskantoor-ui-egui"
+version = "0.20.7"
+dependencies = [
+ "craft-font-manager",
+ "craft-font-store",
+ "craft-host",
+ "craft-i18n",
+ "craft-theme",
+ "craft-ui",
+ "craft-window",
+ "egui",
+ "egui_extras",
+ "egui_kittest",
+ "epaint_default_fonts",
+ "image",
+ "jiff",
+ "js-sys",
+ "log",
+ "serde",
+ "serde_json",
+ "skrifa 0.44.0",
+ "sys-locale",
+ "wasm-bindgen",
+ "werdenskantoor-core",
+ "werdenskantoor-native",
+]
+
+[[package]]
+name = "werdenskantoor-web"
+version = "0.20.7"
+dependencies = [
+ "eframe",
+ "egui",
+ "js-sys",
+ "log",
+ "serde_json",
+ "wasm-bindgen",
+ "wasm-bindgen-futures",
+ "web-sys",
+ "werdenskantoor-core",
+ "werdenskantoor-ui-egui",
+]
 
 [[package]]
 name = "wgpu"

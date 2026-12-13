@@ -1,16 +1,16 @@
 //! The German UI, in its own test binary: the UI language is process-wide, so it can't share one
-//! with the English UI tests. `ARTCRAFT_LAUNCHER_SNAPSHOTS=<dir>` also saves screenshots (run with
+//! with the English UI tests. `WERDENSKANTOOR_SNAPSHOTS=<dir>` also saves screenshots (run with
 //! `-- --test-threads=1`).
 
 use std::cell::{Cell, RefCell};
 use std::rc::Rc;
 
-use artcraft_launcher_core::protocol::{Backend, Capabilities, Command, Event, JobPhase, LatestRelease, Origin, PausedDownload, Source};
-use artcraft_launcher_core::release::{Asset, Release};
-use artcraft_launcher_core::status::InstallSource;
-use artcraft_launcher_core::{Arch, Installed, Os, Platform, SUITE, version};
-use artcraft_launcher_ui_egui::settings::ViewMode;
-use artcraft_launcher_ui_egui::{Host, LauncherUi, Settings};
+use werdenskantoor_core::protocol::{Backend, Capabilities, Command, Event, JobPhase, LatestRelease, Origin, PausedDownload, Source};
+use werdenskantoor_core::release::{Asset, Release};
+use werdenskantoor_core::status::InstallSource;
+use werdenskantoor_core::{Arch, Installed, Os, Platform, SUITE, version};
+use werdenskantoor_ui_egui::settings::ViewMode;
+use werdenskantoor_ui_egui::{Host, LauncherUi, Settings};
 use egui_kittest::Harness;
 use egui_kittest::kittest::Queryable;
 
@@ -83,10 +83,10 @@ fn events() -> Vec<Event> {
         ev.push(Event::Latest {
             app: (*id).into(),
             latest: LatestRelease::Found(release(id, v, NOW - 86_400 - i as i64 * 600)),
-            from: Origin::ArtCraftApi,
+            from: Origin::WerdensmediaApi,
         });
     }
-    ev.push(Event::Latest { app: "soundcraft".into(), latest: LatestRelease::None, from: Origin::ArtCraftApi });
+    ev.push(Event::Latest { app: "soundcraft".into(), latest: LatestRelease::None, from: Origin::WerdensmediaApi });
     let installed = [("photocraft", "0.4.1"), ("lightcraft", "0.4.0"), ("wordcraft", "0.3.0"), ("effectcraft", "0.5.0")];
     for app in &SUITE {
         let inst = installed.iter().find(|(id, _)| *id == app.id).map(|(_, v)| Installed {
@@ -114,7 +114,7 @@ fn harness_language(
     language: &str,
     extra: Vec<Event>,
 ) -> (Harness<'static, Option<LauncherUi>>, Rc<RefCell<Vec<Command>>>) {
-    artcraft_launcher_ui_egui::i18n::set_test_lang(artcraft_launcher_ui_egui::i18n::Lang::EN);
+    werdenskantoor_ui_egui::i18n::set_test_lang(werdenskantoor_ui_egui::i18n::Lang::EN);
     let sent = Rc::new(RefCell::new(Vec::new()));
     let sent2 = sent.clone();
     let mut events = events();
@@ -122,7 +122,7 @@ fn harness_language(
     let mut backend = Some(Fake { events, sent: sent2, manage, clock: Rc::new(Cell::new(NOW)) });
     let settings = Settings { view, notify: false, language: language.into(), ..Settings::default() };
     let harness = Harness::builder()
-        .with_context_setup(artcraft_launcher_ui_egui::framework::install_headless)
+        .with_context_setup(werdenskantoor_ui_egui::framework::install_headless)
         .with_size(egui::vec2(1180.0, 900.0))
         .with_theme(theme)
         .build_ui_state(
@@ -132,9 +132,9 @@ fn harness_language(
                 {
                     let mut s = settings.clone();
                     s.theme = if theme == egui::Theme::Dark {
-                        artcraft_launcher_ui_egui::theme::ThemeChoice::Dark
+                        werdenskantoor_ui_egui::theme::ThemeChoice::Dark
                     } else {
-                        artcraft_launcher_ui_egui::theme::ThemeChoice::Light
+                        werdenskantoor_ui_egui::theme::ThemeChoice::Light
                     };
                     *state = Some(LauncherUi::new(ui.ctx(), Box::new(b), s));
                 }
@@ -149,7 +149,7 @@ fn harness_language(
 }
 
 fn snapshot(h: &mut Harness<'_, Option<LauncherUi>>, name: &str) {
-    let Some(dir) = std::env::var_os("ARTCRAFT_LAUNCHER_SNAPSHOTS") else { return };
+    let Some(dir) = std::env::var_os("WERDENSKANTOOR_SNAPSHOTS") else { return };
     let img = h.render().unwrap();
     img.save(std::path::Path::new(&dir).join(format!("{name}.png"))).unwrap();
 }
@@ -219,11 +219,11 @@ fn german_switches_persists_and_keeps_install_actions() {
         web.set_size(egui::vec2(width, 900.0));
         web.run_steps(6);
         for label in ["View", "Settings", "Check for updates"] {
-            let rect = web.get_by_label(artcraft_launcher_ui_egui::i18n::t(label)).rect();
+            let rect = web.get_by_label(werdenskantoor_ui_egui::i18n::t(label)).rect();
             assert!(rect.left() >= 0.0 && rect.right() <= width, "{width}: {label} {rect:?}");
         }
     }
-    for language in &artcraft_launcher_ui_egui::i18n::LANGUAGES {
+    for language in &werdenskantoor_ui_egui::i18n::LANGUAGES {
         main_buttons_fit_the_narrowest_window(language.code);
     }
     a_table_update_keeps_open_and_update_clear_of_the_menu();
@@ -280,7 +280,7 @@ fn main_button_in_line(h: &Harness<'static, Option<LauncherUi>>, menu: egui::Rec
 /// At the launcher's narrowest, no main button crowds out the `⋯` menu or leaves the window (#956):
 /// a kept update, a kept install and a plain update, in both views, whichever label `language` has.
 fn main_buttons_fit_the_narrowest_window(language: &str) {
-    use artcraft_launcher_ui_egui::i18n::{fmt, t};
+    use werdenskantoor_ui_egui::i18n::{fmt, t};
     for view in [ViewMode::Table, ViewMode::Grid] {
         let kept = ["photocraft", "vectorcraft"].map(|app| Event::ReadyToInstall { app: app.into(), ready: true });
         let (mut h, _) = harness_language(view, egui::Theme::Dark, true, language, kept.into());

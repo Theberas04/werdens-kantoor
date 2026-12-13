@@ -3,7 +3,7 @@
 //! Pure functions over the tools' text output, so they're tested on every platform; only Linux
 //! runs the tools (`detect::linux`).
 
-use artcraft_launcher_core::{CraftApp, InstallSource, version};
+use werdenskantoor_core::{CraftApp, InstallSource, version};
 
 /// One installed package that belongs to a Craft App.
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -159,7 +159,7 @@ pub fn flatpak_size(id: &str, installation: Option<&str>) -> Option<u64> {
 /// The package names a Craft App may be installed under with `manager`. On Arch the AUR carries
 /// each app three ways: built from source (`photocraft`), the release binary (`photocraft-bin`)
 /// and the latest commit (`photocraft-git`). Debian and RPM packages may use either the short stem
-/// (`photocraft`) or the reverse-DNS bundle id (`ai.storyteller.photocraft`).
+/// (`photocraft`) or the reverse-DNS bundle id (`nl.werdensmedia.photocraft`).
 pub fn candidate_names(app: &CraftApp, manager: InstallSource) -> Vec<String> {
     match manager {
         InstallSource::Flatpak => app.bundle_ids().collect(),
@@ -204,43 +204,43 @@ mod tests {
         assert_eq!(parse_rpm("gridcraft|0.3.0\n"), [("gridcraft".into(), "0.3.0".into())]);
         assert_eq!(parse_pacman("photocraft-bin 0.5.0-1\nlinux 6.11.1.arch1-1\n").len(), 2);
         assert_eq!(
-            parse_flatpak_list("ai.storyteller.wordcraft\t\nai.storyteller.cadcraft\t0.3.0\n"),
-            [("ai.storyteller.wordcraft".into(), String::new()), ("ai.storyteller.cadcraft".into(), "0.3.0".into())]
+            parse_flatpak_list("nl.werdensmedia.wordcraft\t\nnl.werdensmedia.cadcraft\t0.3.0\n"),
+            [("nl.werdensmedia.wordcraft".into(), String::new()), ("nl.werdensmedia.cadcraft".into(), "0.3.0".into())]
         );
-        let info = "\nWordCraft - Word processor\n\n          ID: ai.storyteller.wordcraft\n     Version: 0.3.0\n      Branch: master\n";
+        let info = "\nWordCraft - Word processor\n\n          ID: nl.werdensmedia.wordcraft\n     Version: 0.3.0\n      Branch: master\n";
         assert_eq!(parse_flatpak_info(info).as_deref(), Some("0.3.0"));
         assert_eq!(parse_flatpak_info("Version: \n"), None);
     }
 
     #[test]
     fn an_ownership_search_names_only_a_line_that_owns_the_path() {
-        assert_eq!(parse_dpkg_search("art-craft: /usr/bin/artcraft\n", "/usr/bin/artcraft").as_deref(), Some("art-craft"));
-        assert_eq!(parse_dpkg_search("art-craft:amd64: /usr/bin/artcraft\n", "/usr/bin/artcraft").as_deref(), Some("art-craft"));
+        assert_eq!(parse_dpkg_search("art-craft: /usr/bin/werdensmedia\n", "/usr/bin/werdensmedia").as_deref(), Some("art-craft"));
+        assert_eq!(parse_dpkg_search("art-craft:amd64: /usr/bin/werdensmedia\n", "/usr/bin/werdensmedia").as_deref(), Some("art-craft"));
         // A diversion names the path without owning it — a package diversion says who, a local
         // one doesn't (dpkg 1.22.6 wording, as observed on Ubuntu 24.04).
-        assert_eq!(parse_dpkg_search("diversion by art-craft from: /usr/bin/artcraft\n", "/usr/bin/artcraft"), None);
+        assert_eq!(parse_dpkg_search("diversion by art-craft from: /usr/bin/werdensmedia\n", "/usr/bin/werdensmedia"), None);
         assert_eq!(
-            parse_dpkg_search("local diversion from: /usr/bin/artcraft\nlocal diversion to: /usr/bin/artcraft.real\n", "/usr/bin/artcraft.real"),
+            parse_dpkg_search("local diversion from: /usr/bin/werdensmedia\nlocal diversion to: /usr/bin/werdensmedia.real\n", "/usr/bin/werdensmedia.real"),
             None
         );
-        assert_eq!(parse_dpkg_search("other: /usr/bin/other\n", "/usr/bin/artcraft"), None);
-        assert_eq!(parse_dpkg_search("", "/usr/bin/artcraft"), None);
+        assert_eq!(parse_dpkg_search("other: /usr/bin/other\n", "/usr/bin/werdensmedia"), None);
+        assert_eq!(parse_dpkg_search("", "/usr/bin/werdensmedia"), None);
         assert_eq!(parse_rpm_owner("art-craft|0.41.1-1.fc44\n"), Some(("art-craft".into(), "0.41.1-1.fc44".into())));
         assert_eq!(parse_rpm_owner("art-craft|\n"), None);
         assert_eq!(parse_rpm_owner(""), None);
-        assert_eq!(parse_pacman_owner("/usr/bin/artcraft is owned by art-craft 0.41.1-1\n"), Some(("art-craft".into(), "0.41.1-1".into())));
-        assert_eq!(parse_pacman_owner("error: No package owns /usr/bin/artcraft\n"), None);
+        assert_eq!(parse_pacman_owner("/usr/bin/werdensmedia is owned by art-craft 0.41.1-1\n"), Some(("art-craft".into(), "0.41.1-1".into())));
+        assert_eq!(parse_pacman_owner("error: No package owns /usr/bin/werdensmedia\n"), None);
     }
 
     #[test]
     fn solidcraft_flatpak_is_found_under_its_older_ids_current_first() {
         let sc = CraftApp::by_id("solidcraft").unwrap();
-        let old = pkgs(InstallSource::Flatpak, parse_flatpak_list("ai.storyteller.solvecraft\t0.7.0\n"));
-        assert_eq!(find(sc, &old, &[InstallSource::Flatpak]).map(|p| p.name.as_str()), Some("ai.storyteller.solvecraft"));
-        let both = pkgs(InstallSource::Flatpak, parse_flatpak_list("ai.storyteller.solidcraft\t0.8.0\nio.tangencylabs.solidcraft\t0.25.1\n"));
+        let old = pkgs(InstallSource::Flatpak, parse_flatpak_list("nl.werdensmedia.solvecraft\t0.7.0\n"));
+        assert_eq!(find(sc, &old, &[InstallSource::Flatpak]).map(|p| p.name.as_str()), Some("nl.werdensmedia.solvecraft"));
+        let both = pkgs(InstallSource::Flatpak, parse_flatpak_list("nl.werdensmedia.solidcraft\t0.8.0\nio.tangencylabs.solidcraft\t0.25.1\n"));
         assert_eq!(find(sc, &both, &[InstallSource::Flatpak]).map(|p| p.name.as_str()), Some("io.tangencylabs.solidcraft"));
         // Another app's old id never matches SolidCraft.
-        let other = pkgs(InstallSource::Flatpak, parse_flatpak_list("ai.storyteller.cadcraft\t0.3.0\n"));
+        let other = pkgs(InstallSource::Flatpak, parse_flatpak_list("nl.werdensmedia.cadcraft\t0.3.0\n"));
         assert!(find(sc, &other, &[InstallSource::Flatpak]).is_none());
     }
 
@@ -250,13 +250,13 @@ mod tests {
         let mut installed = pkgs(InstallSource::Flatpak, parse_flatpak_list("io.tangencylabs.solidcraft\t0.25.1\n"));
         installed.push(Package {
             manager: InstallSource::Flatpak,
-            name: "ai.storyteller.solidcraft".into(),
+            name: "nl.werdensmedia.solidcraft".into(),
             version: "0.26.0".into(),
             user: true,
             origin: None,
             installation: None,
         });
-        assert_eq!(find(sc, &installed, &[InstallSource::Flatpak]).map(|p| p.name.as_str()), Some("ai.storyteller.solidcraft"));
+        assert_eq!(find(sc, &installed, &[InstallSource::Flatpak]).map(|p| p.name.as_str()), Some("nl.werdensmedia.solidcraft"));
         // Within the user scope the current id still wins.
         installed.push(Package {
             manager: InstallSource::Flatpak,
@@ -274,16 +274,16 @@ mod tests {
         let photo = CraftApp::by_id("photocraft").unwrap();
         let deb_names = candidate_names(photo, InstallSource::Deb);
         assert!(deb_names.contains(&"photocraft".to_string()));
-        assert!(deb_names.contains(&"ai.storyteller.photocraft".to_string()));
+        assert!(deb_names.contains(&"nl.werdensmedia.photocraft".to_string()));
 
         let rpm_names = candidate_names(photo, InstallSource::Rpm);
         assert!(rpm_names.contains(&"photocraft".to_string()));
-        assert!(rpm_names.contains(&"ai.storyteller.photocraft".to_string()));
+        assert!(rpm_names.contains(&"nl.werdensmedia.photocraft".to_string()));
 
         let pacman_names = candidate_names(photo, InstallSource::Pacman);
         assert!(pacman_names.contains(&"photocraft".to_string()));
         assert!(pacman_names.contains(&"photocraft-bin".to_string()));
-        assert!(pacman_names.contains(&"ai.storyteller.photocraft".to_string()));
+        assert!(pacman_names.contains(&"nl.werdensmedia.photocraft".to_string()));
     }
 
     #[test]
@@ -304,7 +304,7 @@ mod tests {
     fn prefers_managers_in_order_and_reads_revisions() {
         let photo = CraftApp::by_id("photocraft").unwrap();
         let mut installed = pkgs(InstallSource::Deb, parse_dpkg("photocraft|installed|0.5.0-1\n"));
-        installed.extend(pkgs(InstallSource::Flatpak, parse_flatpak_list("ai.storyteller.photocraft\t0.4.0\n")));
+        installed.extend(pkgs(InstallSource::Flatpak, parse_flatpak_list("nl.werdensmedia.photocraft\t0.4.0\n")));
         let hit = find(photo, &installed, &[InstallSource::Deb, InstallSource::Flatpak]).unwrap();
         assert_eq!(hit.manager, InstallSource::Deb);
         // 0.5.0-1 is the 0.5.0 release, not a pre-release of it.
@@ -314,15 +314,15 @@ mod tests {
 
     #[test]
     fn parses_flatpak_list_with_origin_and_spots_flatpark() {
-        let text = "ai.storyteller.photocraft\t0.19.0\tflatpark\tuser\nai.storyteller.cadcraft\t0.16.0\tcadcraft-origin\tsystem\nai.storyteller.wordcraft\t0.14.0\t\t\nai.storyteller.filmcraft\t0.3.0\tflatpark\tsystem (extra)\n";
+        let text = "nl.werdensmedia.photocraft\t0.19.0\tflatpark\tuser\nnl.werdensmedia.cadcraft\t0.16.0\tcadcraft-origin\tsystem\nnl.werdensmedia.wordcraft\t0.14.0\t\t\nnl.werdensmedia.filmcraft\t0.3.0\tflatpark\tsystem (extra)\n";
         let list = parse_flatpak_list_with_origin(text);
         assert_eq!(
             list,
             [
-                ("ai.storyteller.photocraft".into(), "0.19.0".into(), Some("flatpark".into()), Some("user".into())),
-                ("ai.storyteller.cadcraft".into(), "0.16.0".into(), Some("cadcraft-origin".into()), Some("system".into())),
-                ("ai.storyteller.wordcraft".into(), "0.14.0".into(), None, None),
-                ("ai.storyteller.filmcraft".into(), "0.3.0".into(), Some("flatpark".into()), Some("extra".into())),
+                ("nl.werdensmedia.photocraft".into(), "0.19.0".into(), Some("flatpark".into()), Some("user".into())),
+                ("nl.werdensmedia.cadcraft".into(), "0.16.0".into(), Some("cadcraft-origin".into()), Some("system".into())),
+                ("nl.werdensmedia.wordcraft".into(), "0.14.0".into(), None, None),
+                ("nl.werdensmedia.filmcraft".into(), "0.3.0".into(), Some("flatpark".into()), Some("extra".into())),
             ]
         );
         assert_eq!(flatpak_scope(Some("extra")), "--installation=extra");
@@ -337,24 +337,24 @@ mod tests {
     }
 }
 
-/// Matches the OCI URL from https://getartcraft.com/artcraft-oci.flatpakrepo,
-/// independently of its local remote name (normally `artcraft-oci`).
-pub fn is_artcraft_remote(origin: &str, remotes: &str) -> bool {
+/// Matches the OCI URL from https://github.com/Theberas04/werdens-kantoor/werdensmedia-oci.flatpakrepo,
+/// independently of its local remote name (normally `werdensmedia-oci`).
+pub fn is_werdensmedia_remote(origin: &str, remotes: &str) -> bool {
     remotes.lines().any(|line| {
         let Some((name, url)) = line.split_once('\t') else { return false };
         let url = url.trim().trim_end_matches('/');
-        name.trim() == origin && url == "oci+https://getartcraft.com"
+        name.trim() == origin && url == "oci+https://github.com/Theberas04/werdens-kantoor"
     })
 }
 
-/// Where Flatpak finds the ArtCraft OCI images' signatures (artcraft-oci.flatpakrepo's
+/// Where Flatpak finds the Werdens Media OCI images' signatures (werdensmedia-oci.flatpakrepo's
 /// `SignatureLookaside`), redirected to each release's `.oci.sig` asset.
-pub const ARTCRAFT_SIGNATURE_LOOKASIDE: &str = "https://getartcraft.com/signatures";
+pub const WERDENSMEDIA_SIGNATURE_LOOKASIDE: &str = "https://github.com/Theberas04/werdens-kantoor/signatures";
 
-/// Did an update fail only because `origin`, an ArtCraft OCI remote, has no signature lookaside
+/// Did an update fail only because `origin`, an Werdens Media OCI remote, has no signature lookaside
 /// (a signed bundle's origin, which `flatpak build-bundle` can't give one)?
 pub fn needs_signature_lookaside(stderr: &str, origin: &str, remotes: &str) -> bool {
-    stderr.contains(&format!("{origin}: no valid signatures for ")) && is_artcraft_remote(origin, remotes)
+    stderr.contains(&format!("{origin}: no valid signatures for ")) && is_werdensmedia_remote(origin, remotes)
 }
 
 #[cfg(test)]
@@ -362,27 +362,27 @@ mod remote_url_tests {
     use super::*;
     #[test]
     fn recognizes_custom_names_and_rejects_unrelated_urls() {
-        assert!(is_artcraft_remote("artcraft-oci", "artcraft-oci\toci+https://getartcraft.com\n"));
-        assert!(is_artcraft_remote("custom", "custom\toci+https://getartcraft.com/\n"));
+        assert!(is_werdensmedia_remote("werdensmedia-oci", "werdensmedia-oci\toci+https://github.com/Theberas04/werdens-kantoor\n"));
+        assert!(is_werdensmedia_remote("custom", "custom\toci+https://github.com/Theberas04/werdens-kantoor/\n"));
         for url in [
-            "oci+https://getartcraft.com.evil",
-            "oci+https://getartcraft.com/other",
-            "oci+http://getartcraft.com",
-            "https://getartcraft.com/linux",
-            "https://getartcraft.com/artcraft-oci.flatpakrepo",
-            "https://getartcraft.com",
+            "oci+https://github.com/Theberas04/werdens-kantoor.evil",
+            "oci+https://github.com/Theberas04/werdens-kantoor/other",
+            "oci+http://github.com/Theberas04/werdens-kantoor",
+            "https://github.com/Theberas04/werdens-kantoor/linux",
+            "https://github.com/Theberas04/werdens-kantoor/werdensmedia-oci.flatpakrepo",
+            "https://github.com/Theberas04/werdens-kantoor",
         ] {
-            assert!(!is_artcraft_remote("custom", &format!("custom\t{url}")));
+            assert!(!is_werdensmedia_remote("custom", &format!("custom\t{url}")));
         }
-        assert!(!is_artcraft_remote("other", "custom\toci+https://getartcraft.com"));
+        assert!(!is_werdensmedia_remote("other", "custom\toci+https://github.com/Theberas04/werdens-kantoor"));
     }
 
     #[test]
-    fn only_an_artcraft_origin_missing_its_signatures_gets_the_lookaside() {
+    fn only_an_werdensmedia_origin_missing_its_signatures_gets_the_lookaside() {
         // Flatpak 1.18's error for a verified OCI remote with no lookaside.
-        let stderr = "error: Failed to update ai.storyteller.photocraft: photocraft-origin: no valid signatures for \
+        let stderr = "error: Failed to update nl.werdensmedia.photocraft: photocraft-origin: no valid signatures for \
                       ghcr.io/storytold/photocraft@sha256:968d75c9d16d5f7d089775f14a3b418d72a4c70d86986811ee2dd818da956b92";
-        let remotes = "photocraft-origin\toci+https://getartcraft.com\nflathub\thttps://dl.flathub.org/repo/\n";
+        let remotes = "photocraft-origin\toci+https://github.com/Theberas04/werdens-kantoor\nflathub\thttps://dl.flathub.org/repo/\n";
         assert!(needs_signature_lookaside(stderr, "photocraft-origin", remotes));
         // Another remote, another origin's failure, or another error: leave the remote alone.
         assert!(!needs_signature_lookaside(stderr, "photocraft-origin", "photocraft-origin\thttps://example.org\n"));
@@ -391,10 +391,10 @@ mod remote_url_tests {
     }
 }
 
-/// A bundle origin permits replacement when its URL is empty or points at ArtCraft OCI.
+/// A bundle origin permits replacement when its URL is empty or points at Werdens Media OCI.
 /// Missing rows are unknown, so preserve remote ownership conservatively.
 pub fn remote_manages_flatpak(origin: &str, remotes: &str) -> bool {
-    if origin.ends_with("-origin") && is_artcraft_remote(origin, remotes) {
+    if origin.ends_with("-origin") && is_werdensmedia_remote(origin, remotes) {
         return false;
     }
     remotes
@@ -416,8 +416,8 @@ mod remote_ownership_tests {
     fn only_confirmed_empty_urls_allow_bundle_replacement() {
         assert!(!remote_manages_flatpak("app-origin", "app-origin\t\n"));
         assert!(remote_manages_flatpak("renamed", "renamed\thttps://example.org/repo\n"));
-        assert!(remote_manages_flatpak("renamed", "renamed\toci+https://getartcraft.com\n"));
-        assert!(!remote_manages_flatpak("app-origin", "app-origin\toci+https://getartcraft.com\n"));
+        assert!(remote_manages_flatpak("renamed", "renamed\toci+https://github.com/Theberas04/werdens-kantoor\n"));
+        assert!(!remote_manages_flatpak("app-origin", "app-origin\toci+https://github.com/Theberas04/werdens-kantoor\n"));
         assert!(remote_manages_flatpak("missing", "other\t\n"));
         assert!(!remote_manages_flatpak("app-origin", "app-origin"));
     }
@@ -425,8 +425,8 @@ mod remote_ownership_tests {
     #[test]
     fn flatpak_location_and_size_parsers_reject_relative_and_invalid_output() {
         assert_eq!(
-            parse_flatpak_location("/var/lib/flatpak/app/ai.storyteller.photocraft/x86_64/stable/abc\n"),
-            Some(std::path::PathBuf::from("/var/lib/flatpak/app/ai.storyteller.photocraft/x86_64/stable/abc"))
+            parse_flatpak_location("/var/lib/flatpak/app/nl.werdensmedia.photocraft/x86_64/stable/abc\n"),
+            Some(std::path::PathBuf::from("/var/lib/flatpak/app/nl.werdensmedia.photocraft/x86_64/stable/abc"))
         );
         assert_eq!(parse_flatpak_location(r"C:\not-a-flatpak-path"), None);
         assert_eq!(parse_flatpak_location("/first\n/second"), None);

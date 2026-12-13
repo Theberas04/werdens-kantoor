@@ -1,9 +1,15 @@
 #![deny(clippy::unwrap_used, clippy::expect_used, clippy::panic, clippy::unimplemented, clippy::todo, clippy::unreachable)]
 
+//! Werdens Kantoor's own app catalog.
+//!
+//! Upstream fetched the catalog from github.com/Theberas04/werdens-kantoor at build time and verified it against
+//! Werdens Media's Ed25519 key. The fork has no hosted service: the catalog is a committed file,
+//! signed with Werdens Media's own key. Nothing here touches the network, and nothing trusts a
+//! key Werdens Media does not own. `tools/catalog.py` writes every file this reads.
+
 use std::error::Error;
 use std::fmt::Write as _;
 use std::path::{Path, PathBuf};
-use std::time::Duration;
 use std::{env, fs};
 
 use base64::{Engine as _, engine::general_purpose::STANDARD};
@@ -11,9 +17,11 @@ use ed25519_dalek::{Signature, VerifyingKey, pkcs8::DecodePublicKey};
 use serde::Deserialize;
 use sha2::{Digest as _, Sha256};
 
-const CATALOG_URL: &str = "https://getartcraft.com/launcher-catalog.toml";
-const SIGNATURE_URL: &str = "https://getartcraft.com/launcher-catalog.toml.sig";
+const CATALOG_TOML: &str = include_str!("assets/werdens-catalog.toml");
+const CATALOG_SIG: &str = include_str!("assets/werdens-catalog.toml.sig");
 const PUBLIC_KEY_PEM: &str = include_str!("assets/launcher-catalog-public-key.pem");
+/// The catalog's icons, committed beside it. Keyed by app id.
+const ICONS_DIR: &str = "assets/werdens-app-icons";
 const MAX_CATALOG_BYTES: usize = 1 << 20;
 const MAX_SIGNATURE_BYTES: usize = 128;
 const MAX_ICON_BYTES: usize = 256 << 10;
@@ -101,146 +109,39 @@ fn sha256_hex(bytes: &[u8]) -> String {
     out
 }
 
-fn build_agent() -> ureq::Agent {
-    let tls = ureq::tls::TlsConfig::builder().root_certs(ureq::tls::RootCerts::PlatformVerifier).build();
-    let config = ureq::Agent::config_builder()
-        .tls_config(tls)
-        .https_only(true)
-        .timeout_global(Some(Duration::from_secs(20)))
-        .max_redirects(0)
-        .user_agent("ArtCraft-Launcher-Build/1.0")
-        .build();
-    ureq::Agent::new_with_config(config)
-}
-
-fn fetch_bytes(agent: &ureq::Agent, url: &str, max_bytes: usize) -> Result<Vec<u8>, String> {
-    let mut response = agent.get(url).call().map_err(|e| format!("GET {url}: {e}"))?;
-    let mut reader = response.body_mut().as_reader();
-    let mut bytes = Vec::new();
-    let mut limited = std::io::Read::take(&mut reader, (max_bytes + 1) as u64);
-    std::io::Read::read_to_end(&mut limited, &mut bytes).map_err(|e| format!("read {url}: {e}"))?;
-    if bytes.len() > max_bytes {
-        return Err(format!("{url} exceeded {max_bytes} bytes"));
+/// The app's icon from the committed catalog assets, checked against its digest.
+fn load_icon(app: &App) -> Result<Vec<u8>, Box<dyn Error>> {
+    let path = Path::new(ICONS_DIR).join(format!("{}.png", app.id));
+    let bytes = fs::read(&path).map_err(|e| format!("read {}: {e}", path.display()))?;
+    if bytes.len() > MAX_ICON_BYTES {
+        return Err(format!("{} exceeds {MAX_ICON_BYTES} bytes", path.display()).into());
     }
-    Ok(bytes)
-}
-
-fn cache_dir(out_dir: &Path) -> PathBuf {
-    if let Ok(explicit) = env::var("ARTCRAFT_CATALOG_CACHE_DIR")
-        && !explicit.trim().is_empty()
-    {
-        return PathBuf::from(explicit);
-    }
-    // Share the build cache across OUT_DIR hashes under Cargo's target directory.
-    let mut ancestor = out_dir.to_path_buf();
-    while let Some(parent) = ancestor.parent() {
-        if ancestor.file_name().is_some_and(|n| n == "build")
-            && let Some(profile_dir) = ancestor.parent()
-            && let Some(target_dir) = profile_dir.parent()
-        {
-            return target_dir.join("artcraft-catalog-cache");
-        }
-        ancestor = parent.to_path_buf();
-    }
-    out_dir.join("catalog-cache")
-}
-
-fn load_verified_catalog(agent: &ureq::Agent, cache: &Path, key: &VerifyingKey) -> Result<(Vec<u8>, Vec<u8>), Box<dyn Error>> {
-    let cached_toml = cache.join("launcher-catalog.toml");
-    let cached_sig = cache.join("launcher-catalog.toml.sig");
-
-    if let Ok(override_dir) = env::var("ARTCRAFT_CATALOG_DIR")
-        && !override_dir.trim().is_empty()
-    {
-        let dir = PathBuf::from(override_dir);
-        let toml = fs::read(dir.join("launcher-catalog.toml"))?;
-        let sig = fs::read(dir.join("launcher-catalog.toml.sig"))?;
-        verify_signature(&toml, &sig, key)?;
-        return Ok((toml, sig));
-    }
-
-    let remote = (|| -> Result<(Vec<u8>, Vec<u8>), String> {
-        let toml = fetch_bytes(agent, CATALOG_URL, MAX_CATALOG_BYTES)?;
-        let sig = fetch_bytes(agent, SIGNATURE_URL, MAX_SIGNATURE_BYTES)?;
-        verify_signature(&toml, &sig, key)?;
-        Ok((toml, sig))
-    })();
-
-    match remote {
-        Ok((toml, sig)) => {
-            let _ = fs::create_dir_all(cache);
-            let _ = fs::write(&cached_toml, &toml);
-            let _ = fs::write(&cached_sig, &sig);
-            Ok((toml, sig))
-        }
-        Err(remote_err) => {
-            if let (Ok(toml), Ok(sig)) = (fs::read(&cached_toml), fs::read(&cached_sig))
-                && verify_signature(&toml, &sig, key).is_ok()
-            {
-                println!("cargo:warning=Could not fetch {CATALOG_URL} ({remote_err}); using verified local cache.");
-                return Ok((toml, sig));
-            }
-            Err(format!("Failed to fetch signed catalog from {CATALOG_URL} ({remote_err}) and no verified local cache exists").into())
-        }
-    }
-}
-
-fn load_verified_icon(agent: &ureq::Agent, cache: &Path, app: &App) -> Result<Vec<u8>, Box<dyn Error>> {
-    let icons_cache = cache.join("icons");
-    let cached_icon = icons_cache.join(format!("{}.png", app.icon_sha256));
-    if let Ok(bytes) = fs::read(&cached_icon)
-        && sha256_hex(&bytes) == app.icon_sha256
-    {
-        return Ok(bytes);
-    }
-
-    if let Ok(override_dir) = env::var("ARTCRAFT_CATALOG_DIR")
-        && !override_dir.trim().is_empty()
-    {
-        let candidate = PathBuf::from(override_dir).join("launcher-app-icons").join(format!("{}-{}.png", app.id, app.icon_sha256));
-        if let Ok(bytes) = fs::read(&candidate)
-            && sha256_hex(&bytes) == app.icon_sha256
-        {
-            return Ok(bytes);
-        }
-    }
-
-    let bytes = fetch_bytes(agent, &app.icon_url, MAX_ICON_BYTES)?;
     if sha256_hex(&bytes) != app.icon_sha256 {
-        return Err(format!("icon SHA-256 mismatch for {} from {}", app.id, app.icon_url).into());
+        return Err(format!("icon SHA-256 mismatch for {} in {}", app.id, path.display()).into());
     }
-    let _ = fs::create_dir_all(&icons_cache);
-    let _ = fs::write(&cached_icon, &bytes);
     Ok(bytes)
 }
 
 fn main() -> Result<(), Box<dyn Error>> {
+    println!("cargo:rerun-if-changed=assets/werdens-catalog.toml");
+    println!("cargo:rerun-if-changed=assets/werdens-catalog.toml.sig");
     println!("cargo:rerun-if-changed=assets/launcher-catalog-public-key.pem");
-    println!("cargo:rerun-if-env-changed=ARTCRAFT_CATALOG_DIR");
-    println!("cargo:rerun-if-env-changed=ARTCRAFT_CATALOG_CACHE_DIR");
-    // The override directory's catalog, signature and icons can change under an unchanged value.
-    if let Ok(override_dir) = env::var("ARTCRAFT_CATALOG_DIR")
-        && !override_dir.trim().is_empty()
-    {
-        println!("cargo:rerun-if-changed={override_dir}");
-    }
+    println!("cargo:rerun-if-changed={ICONS_DIR}");
 
-    let out = PathBuf::from(env::var_os("OUT_DIR").ok_or("OUT_DIR missing")?);
-    let cache = cache_dir(&out);
     let key = VerifyingKey::from_public_key_pem(PUBLIC_KEY_PEM)?;
-    let agent = build_agent();
+    verify_signature(CATALOG_TOML.as_bytes(), CATALOG_SIG.as_bytes(), &key)?;
 
-    let (catalog_bytes, sig_bytes) = load_verified_catalog(&agent, &cache, &key)?;
-    let catalog_text = std::str::from_utf8(&catalog_bytes)?;
-    let manifest: Manifest = toml::from_str(catalog_text)?;
+    let manifest: Manifest = toml::from_str(CATALOG_TOML)?;
+    let out = PathBuf::from(env::var_os("OUT_DIR").ok_or("OUT_DIR missing")?);
 
-    fs::write(out.join("catalog.toml"), &catalog_bytes)?;
-    fs::write(out.join("catalog.toml.sig"), &sig_bytes)?;
+    // The signed catalog itself, so the runtime can hand out the exact bytes it was built from.
+    fs::write(out.join("catalog.toml"), CATALOG_TOML)?;
+    fs::write(out.join("catalog.toml.sig"), CATALOG_SIG)?;
 
     let out_icons = out.join("app-icons");
     fs::create_dir_all(&out_icons)?;
 
-    // Installer artwork uses the same verified catalog order, with no hard-coded app list.
+    // Installer artwork uses the catalog's order, with no hard-coded app list.
     let installer_apps = manifest.apps.iter().filter(|app| app.kind == "official").map(|app| app.id.as_str()).collect::<Vec<_>>().join("\n");
     fs::write(out.join("installer-apps.txt"), installer_apps)?;
     let mut apps = format!("pub const SUITE: [CraftApp; {}] = [\n", manifest.apps.len());
@@ -254,7 +155,7 @@ fn main() -> Result<(), Box<dyn Error>> {
             "community" => "Community",
             _ => return Err(format!("unknown app kind for {}", app.id).into()),
         };
-        let icon_bytes = load_verified_icon(&agent, &cache, app)?;
+        let icon_bytes = load_icon(app)?;
         let icon_file = format!("{}.png", app.id);
         fs::write(out_icons.join(&icon_file), &icon_bytes)?;
         writeln!(icons, "        {:?} => include_bytes!(concat!(env!(\"OUT_DIR\"), \"/app-icons/{icon_file}\")),", app.id)?;

@@ -1,6 +1,6 @@
 //! Lifetime download totals: reading GitHub's release list and adding up every asset's
 //! `download_count`. Pure, so the desktop backend and tests share it; the requests, the daily
-//! cache and the GitHub budget live in `artcraft-launcher-native`'s `download_counts`.
+//! cache and the GitHub budget live in `werdenskantoor-native`'s `download_counts`.
 
 use serde::Deserialize;
 

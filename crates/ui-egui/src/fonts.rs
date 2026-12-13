@@ -28,7 +28,7 @@ const WARM_UP_AFTER_SECS: f64 = 2.0;
 
 /// The suite's font preview server, used while neither `CRAFT_FONT_PREVIEW_URL` nor the user sets
 /// one. The store keeps it as the host's default and never saves it as the user's choice.
-const DEFAULT_PREVIEW_SERVICE: &str = "https://fonts.artcraft.build";
+const DEFAULT_PREVIEW_SERVICE: &str = "https://fonts.werdensmedia.build";
 
 /// The preview settings in Settings, as shown and typed.
 struct PreviewField {

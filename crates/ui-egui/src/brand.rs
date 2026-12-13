@@ -1,9 +1,9 @@
-//! The header's ArtCraft logo, in the style chosen in Settings > Appearance.
+//! The header's Werdens Media logo, in the style chosen in Settings > Appearance.
 //!
 //! Invariants: the Wordmark style paints the supplied brand files untinted. Every other style is
 //! painted from the white part files in `assets/logo-parts/`, which hold the supplied path data
 //! unchanged; nothing is redrawn, clipped or measured here. Colours are theme tokens only, so a
-//! ThemeCraft theme recolours every style. The marks are ArtCraft trademarks
+//! ThemeCraft theme recolours every style. The marks are Werdens Media trademarks
 //! (`docs/brand/LICENSE-brand.txt`).
 
 use egui::{Rect, Ui, Vec2, vec2};
@@ -11,7 +11,7 @@ use serde::{Deserialize, Serialize};
 
 use crate::theme::Tokens;
 
-/// How the ArtCraft logo is drawn in the header.
+/// How the Werdens Media logo is drawn in the header.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
 pub enum LogoStyle {
     /// The wordmark as supplied: one ink for the "A" and the letters.
@@ -57,7 +57,7 @@ const TILE_MARK: f32 = 0.8;
 
 /// The room `style` takes. `compact` is the narrow header, where every style is the "A" alone.
 pub(crate) fn size(style: LogoStyle, compact: bool) -> Vec2 {
-    if style.has_letters() && !compact { vec2(WORDMARK_H * crate::icons::ARTCRAFT_LOGO_ASPECT, WORDMARK_H) } else { Vec2::splat(MARK) }
+    if style.has_letters() && !compact { vec2(WORDMARK_H * crate::icons::WERDENSMEDIA_LOGO_ASPECT, WORDMARK_H) } else { Vec2::splat(MARK) }
 }
 
 /// Paints `style` into `rect`, which is [`size`] for the same `style` and `compact`.
@@ -67,7 +67,7 @@ pub(crate) fn paint(ui: &Ui, style: LogoStyle, compact: bool, rect: Rect, t: &To
     let (mark, text) = match style {
         // As supplied, untinted: the wordmark in the mode's ink, or the blue "A" when narrow.
         LogoStyle::Wordmark => {
-            let source = if letters { crate::icons::artcraft_logo(t.dark) } else { crate::icons::artcraft_mark() };
+            let source = if letters { crate::icons::werdensmedia_logo(t.dark) } else { crate::icons::werdensmedia_mark() };
             egui::Image::new(source).paint_at(ui, rect);
             return;
         }

@@ -1,6 +1,6 @@
 [package]
-name = "artcraft-launcher-mcp"
-description = "The craft-ai-mcp gateway, built and shipped with the ArtCraft Launcher (Settings › AI agents)"
+name = "werdenskantoor-mcp"
+description = "The craft-ai-mcp gateway, built and shipped with the Werdens Kantoor (Settings › AI agents)"
 version.workspace = true
 edition.workspace = true
 license.workspace = true

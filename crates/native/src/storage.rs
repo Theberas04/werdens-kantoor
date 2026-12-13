@@ -325,7 +325,7 @@ mod tests {
         let own = Path::new("data").join("apps");
         // A root this platform parses as one, so the test means the same on every runner.
         let root = Path::new(if cfg!(windows) { "C:\\" } else { "/" });
-        let windows = root.join("Program Files").join("ArtCraft").join("PhotoCraft");
+        let windows = root.join("Program Files").join("Werdens Media").join("PhotoCraft");
         assert_eq!(measured_path(&windows.join("photocraft.exe"), Layout::Windows, &own), windows);
         let loose = root.join("Tools").join("photocraft.exe");
         assert_eq!(measured_path(&loose, Layout::Windows, &own), loose, "a folder straight under the root is shared");
@@ -352,7 +352,7 @@ mod tests {
     #[test]
     fn a_disk_is_asked_through_the_nearest_folder_that_exists() {
         let root = tempfile::tempdir().unwrap();
-        let not_yet = root.path().join("Apps").join("ArtCraft");
+        let not_yet = root.path().join("Apps").join("Werdens Media");
         assert_eq!(existing_folder(&not_yet), Some(root.path()));
         let (free, total) = disk_space(&not_yet).unwrap();
         assert!(total > 0 && free <= total);

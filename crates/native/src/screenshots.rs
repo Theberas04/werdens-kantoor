@@ -8,8 +8,8 @@
 
 use std::path::Path;
 
-use artcraft_launcher_core::details::{AppDetails, MAX_SCREENSHOT_BYTES, looks_like_jpeg, screenshot_within_budget};
-use artcraft_launcher_core::extensions::{MAX_THUMBNAIL_BYTES, thumbnail_ok};
+use werdenskantoor_core::details::{AppDetails, MAX_SCREENSHOT_BYTES, looks_like_jpeg, screenshot_within_budget};
+use werdenskantoor_core::extensions::{MAX_THUMBNAIL_BYTES, thumbnail_ok};
 
 use crate::http::{Http, PictureFailure as Failure};
 use crate::paths::{Paths, write_atomic};

@@ -1,4 +1,4 @@
-# egui 0.37 migration plan for ArtCraft Launcher
+# egui 0.37 migration plan for Werdens Kantoor
 
 Current review candidate (2026-10-25): reconciles main `f0cb3b0439d15cae02d806e5ddc0132fd487c89c`. Managed run `egui037-launcher-review-ci-20261025-0816` passed all four CI stages including WASM: 442 passing test executions, zero failures and five ignored across 22 summaries. Unicode credential redaction uses byte boundaries; regression run 0821 reproduced the previous panic and run 0823 passed on the restored fixed source. External-link buttons share the validated opener, and terminal text sanitizes C1 controls and Unicode line separators. Independent review covered the reconciliation and fixes. Old v0.7 single-instance interoperability remains unqualified; quit the existing tray process before upgrading. Current-source native/browser/package and paired performance acceptance remain open. Publication requires explicit approval; human review and human merge are required.
 
@@ -26,7 +26,7 @@ at that baseline. The status above and the dated implementation amendments at th
 their stale status and decision statements. F1's dependency-publication gate is now closed by the canonical pins and generated lock;
 the original plan's emoji-font decision was revised on 2026-10-24.
 
-This plan covers only `storytold/craft-launcher` (the ArtCraft Launcher repository). It records the
+This plan covers only `Theberas04/werdens-kantoor` (the Werdens Kantoor repository). It records the
 app-specific migration, not a generic egui compatibility layer. `craft-libs`, the individual Craft
 apps, the egui fork and the winit fork each keep their own plans.
 
@@ -36,7 +36,7 @@ apps, the egui fork and the winit fork each keep their own plans.
 
 | Item | Value |
 | --- | --- |
-| Repository | `/home/codex/work/CraftApps/egui037-migration-20261022/craft-launcher` |
+| Repository | `/home/codex/work/CraftApps/egui037-migration-20261022/werdens-kantoor` |
 | Branch | `codex/egui-037-plan-20261022` |
 | Commit | `9419d8977bc70f80373da8558356e4ba7387c7b2` (`Merge pull request #756: install wrapped portable ZIP releases`) |
 | Commit date | 2026-10-23 02:40:45 +0200 |
@@ -91,8 +91,8 @@ egui_kittest = "0.36"
 `crates/ui-egui` adds `egui_extras` with `image` and `svg`, and `egui_kittest` with `wgpu` and
 `snapshot` (`crates/ui-egui/Cargo.toml:15-16,36`). The native app enables
 `default_fonts`, `wgpu`, `accesskit`, `wayland`, `x11`, `persistence` and `links` on eframe
-(`apps/artcraft-launcher/Cargo.toml:23`). The web app enables
-`default_fonts`, `wgpu`, `accesskit` and `persistence` (`apps/artcraft-launcher-web/Cargo.toml:25`).
+(`apps/werdenskantoor/Cargo.toml:23`). The web app enables
+`default_fonts`, `wgpu`, `accesskit` and `persistence` (`apps/werdenskantoor-web/Cargo.toml:25`).
 
 ### 1.3 Target revisions and research sources
 
@@ -101,10 +101,10 @@ egui_kittest = "0.36"
 | Upstream egui 0.37.0 | annotated tag `0.37.0`; peeled commit `841a328ba2dd8f6996beb7189ebb7fc00e668a2a` | API and release-note source |
 | Candidate egui comparison input | `aiongg/egui` `craft/0.37` = `a4f9a17f64a6bae61350fb85804c9df0d9865916` | candidate used for source comparison only; not a production pin |
 | Candidate winit comparison input | `aiongg/winit` `craft/0.30.13-lang` = `8b35388bd719e8cc86a95971ba0bc026c9a8f058` | candidate used for source comparison only; not a production pin |
-| storytold winit base | `craft/0.30.13` = `ffae5198770d7730e718043f035a772b7dbc3b1b`; winit tag `v0.30.13` = `e9809ef5` | provenance |
+| Theberas04 winit base | `craft/0.30.13` = `ffae5198770d7730e718043f035a772b7dbc3b1b`; winit tag `v0.30.13` = `e9809ef5` | provenance |
 | Craft-libs reconciled base | `3832c47ef68a0e6214f2c1e85f3526b6adcb686e` | merged PR 199; preserve later shared-library fixes |
 | Craft-libs PR 199 | head `b68de8c5f4f1c060904d211a7b1320aa0f7bce78`, audit merge `ec8840af8c5fda695cf195cdd05e5ae078415c07`, API-port ancestor `8614e4a04fae516fba16c22b31ff1008cb6be10b` | historical stale/unsafe trees; superseded by the reconciled merged base `3832c47`; not a dependency of this repo |
-| Final production egui/winit/craft-libs pins | unknown until the reviewed storytold revisions are approved and published | production manifests use only those immutable full revisions |
+| Final production egui/winit/craft-libs pins | unknown until the reviewed Theberas04 revisions are approved and published | production manifests use only those immutable full revisions |
 | Language work | craft-libs `#198`, represented in the fork by E5/E12-E21, plus new E21b/P7b | suite alignment decision |
 
 Sources inspected read-only (no checkout was switched):
@@ -121,7 +121,7 @@ Sources inspected read-only (no checkout was switched):
 - `/home/codex/work/ssd2/task-evidence/egui037-migration-20261022/ime-surrounding-gap.md`
   (authoritative E21b/W27 outgoing-surrounding-text gap inventory)
 - historical, non-acceptance evidence:
-  `/home/codex/work/ssd2/task-evidence/egui037-audit-20261022/{fork,stock}/craft-launcher.errors`,
+  `/home/codex/work/ssd2/task-evidence/egui037-audit-20261022/{fork,stock}/werdens-kantoor.errors`,
   `/home/codex/work/ssd2/task-evidence/craft-fork-egui037-20261021/RESULTS.md`,
   `/home/codex/work/ssd2/task-evidence/craft-fork-ai-lines-20261022/SURVEY.md`
 - the sibling plan `/home/codex/work/CraftApps/egui037-migration-20261022/craft-libs/docs/egui-037-migration-plan.md`
@@ -136,11 +136,11 @@ acceptance evidence for this plan or for a future implementation.
 
 | Package | Kind | egui-facing? | Notes |
 | --- | --- | --- | --- |
-| `artcraft-launcher-core` (`crates/core`) | library | no | pure, wasm-safe; release JSON parsing, catalog, protocol |
-| `artcraft-launcher-native` (`crates/native`) | library | no | desktop backend, installer, HTTP, self-update, tray helpers; `local-mirror` feature |
-| `artcraft-launcher-ui-egui` (`crates/ui-egui`) | library | yes | shared UI used by both apps; own `#![deny(...)]` panic lints |
-| `artcraft-launcher` (`apps/artcraft-launcher`) | binary | yes | eframe shell, tray, window, notifications, settings file |
-| `artcraft-launcher-web` (`apps/artcraft-launcher-web`) | binary | yes (wasm only) | trunk build; browser catalog/downloads |
+| `werdenskantoor-core` (`crates/core`) | library | no | pure, wasm-safe; release JSON parsing, catalog, protocol |
+| `werdenskantoor-native` (`crates/native`) | library | no | desktop backend, installer, HTTP, self-update, tray helpers; `local-mirror` feature |
+| `werdenskantoor-ui-egui` (`crates/ui-egui`) | library | yes | shared UI used by both apps; own `#![deny(...)]` panic lints |
+| `werdenskantoor` (`apps/werdenskantoor`) | binary | yes | eframe shell, tray, window, notifications, settings file |
+| `werdenskantoor-web` (`apps/werdenskantoor-web`) | binary | yes (wasm only) | trunk build; browser catalog/downloads |
 | `xtask` | binary | no | `ci`, `wasm`, `version`, icon, local mirror |
 
 Platform targets that the repository packages or checks:
@@ -150,16 +150,16 @@ Platform targets that the repository packages or checks:
 - Windows x64, x86, arm64: MSI and portable ZIP.
 - macOS universal DMG.
 - FreeBSD x86_64 tarball.
-- Web `artcraft-launcher-web-<version>.zip`; wasm32-unknown-unknown.
+- Web `werdenskantoor-web-<version>.zip`; wasm32-unknown-unknown.
 
 ### 2.2 Entry points
 
 | Path | Anchor | Role |
 | --- | --- | --- |
-| `apps/artcraft-launcher/src/main.rs` | `fn main` at 36; `eframe::run_native` at 118; window loop 114-142 | native process, single instance, tray loop, window recreation |
-| `apps/artcraft-launcher/src/main.rs` | `native_options` at 144 | viewport, decorations, persistence path, wgpu options |
-| `apps/artcraft-launcher/src/main.rs` | `impl eframe::App for Shell` at 715; `logic` 716; `ui` 746; `raw_input_hook` 763; `save` 769; `clear_color` 773 | native eframe entry points |
-| `apps/artcraft-launcher-web/src/web.rs` | `start()` at 68; `WebRunner` at 78; `impl eframe::App for WebApp` at 112 | wasm entry point |
+| `apps/werdenskantoor/src/main.rs` | `fn main` at 36; `eframe::run_native` at 118; window loop 114-142 | native process, single instance, tray loop, window recreation |
+| `apps/werdenskantoor/src/main.rs` | `native_options` at 144 | viewport, decorations, persistence path, wgpu options |
+| `apps/werdenskantoor/src/main.rs` | `impl eframe::App for Shell` at 715; `logic` 716; `ui` 746; `raw_input_hook` 763; `save` 769; `clear_color` 773 | native eframe entry points |
+| `apps/werdenskantoor-web/src/web.rs` | `start()` at 68; `WebRunner` at 78; `impl eframe::App for WebApp` at 112 | wasm entry point |
 | `crates/ui-egui/src/app.rs` | `LauncherUi::new` 177; `attach` 227; `raw_input` 239; `logic` 315; `handle` 360; `ui` 564 | shared UI lifecycle |
 | `xtask/src/main.rs` | `cmd_ci`, `cmd_wasm` | repository gate |
 
@@ -196,7 +196,7 @@ shells beyond the native and web binaries.
   (`main.rs:354`, `666-713`) send `Visible`, `Minimized`, `Focus`, `CancelClose`, `Close`.
 - **Screenshots**: the app's `Event::Screenshot` is its own protocol event for downloaded app
   pictures (`crates/core/src/protocol.rs:226`; emitted at `crates/native/src/backend.rs:958` and
-  `apps/artcraft-launcher-web/src/web.rs:168`). It is **not** egui's
+  `apps/werdenskantoor-web/src/web.rs:168`). It is **not** egui's
   `ViewportCommand::Screenshot`. The launcher has no egui screenshot command.
 
 ### 2.4 Current tests and CI
@@ -208,14 +208,14 @@ Source-declared `#[test]` counts at the baseline (not proof of execution; the fi
 | `crates/core` | 44 |
 | `crates/native` | 214 |
 | `crates/ui-egui` | 119 (62 in `tests/ui.rs`, 9 language binaries, 31 in `i18n/tests.rs`, 6 motion, 5 CJK, and others) |
-| `apps/artcraft-launcher` | 45 |
+| `apps/werdenskantoor` | 45 |
 | `xtask` | 16 |
 | workspace total | 438 |
 
 Existing UI tests drive `LauncherUi` through `egui_kittest::Harness` with fake backends
 (`crates/ui-egui/tests/ui.rs`). They assert labels, commands, geometry, focus, scroll, dialogs,
 details pictures and window commands. `snapshot()` writes a PNG only when
-`ARTCRAFT_LAUNCHER_SNAPSHOTS` is set; there are no committed pixel goldens. The two documentation
+`WERDENSKANTOOR_SNAPSHOTS` is set; there are no committed pixel goldens. The two documentation
 screenshots in `docs/screenshots/` are not test fixtures.
 
 CI (`.github/workflows/ci.yml`) runs on Ubuntu and Windows:
@@ -225,7 +225,7 @@ cargo fmt --all -- --check
 cargo clippy --workspace --all-targets --locked -- -D warnings
 cargo test --workspace --locked
 cargo xtask wasm
-cargo clippy -p artcraft-launcher-core -p artcraft-launcher-web \
+cargo clippy -p werdenskantoor-core -p werdenskantoor-web \
   --target wasm32-unknown-unknown --locked -- -D warnings
 packaging/web/package.sh
 ```
@@ -266,7 +266,7 @@ rather than assuming.
 
 - **`default_fonts` is no longer an egui default feature** (#8583). `eframe` still maps its own
   `default_fonts` feature to `egui/default_fonts`, and both app manifests enable that eframe
-  feature. The standalone `artcraft-launcher-ui-egui` test build does not use eframe, so it must
+  feature. The standalone `werdenskantoor-ui-egui` test build does not use eframe, so it must
   add `egui/default_fonts` explicitly to its dev dependency (or workspace feature set) or
   `FontDefinitions::default()` will be empty and most labels will have no glyphs.
 - **`monochrome_emoji_fonts` is separate** from `default_fonts`. 0.36's
@@ -286,7 +286,7 @@ rather than assuming.
 - **`eframe`'s `clipboard` feature is now optional** (#8392). The native app builds eframe with
   `default-features = false` and does not currently enable `clipboard`; on 0.37 that yields the
   simulated in-app clipboard, not the OS clipboard. Add `clipboard` to
-  `apps/artcraft-launcher/Cargo.toml` and test copy/paste and PRIMARY.
+  `apps/werdenskantoor/Cargo.toml` and test copy/paste and PRIMARY.
 - **`system_fonts` is a new eframe default feature**, but this workspace disables eframe defaults
   and does not enable it. `NativeOptions::system_font_fallback` defaults to true; with the feature
   off, eframe installs a `MissingSystemFontsWarning` provider. Set `system_font_fallback: false`
@@ -362,7 +362,7 @@ rather than assuming.
 - `Context::root_ui` panics if called while the root `Ui` is borrowed (#8535). The app currently
   uses `run_ui`/App::ui and passes the root `Ui` into panels; overlays use `Area`/`Modal` with a
   `Context`, not `Context::root_ui`, so it is safe. Add an explicit invariant test and a source
-  check that no `root_ui(` call exists in `crates/ui-egui` or `apps/artcraft-launcher`.
+  check that no `root_ui(` call exists in `crates/ui-egui` or `apps/werdenskantoor`.
 - `Context::run_ui` can call its closure more than once after `request_discard`; `Context::run_logic`
   leaves events/time stale and performs no layout. 0.37 calls `request_discard` at least from
   `Resize` (`containers/resize.rs:286`), the first `Aligned` sizing pass (`containers/aligned.rs:95`)
@@ -382,12 +382,12 @@ These are reported upstream measurements, not this task's results:
 - **#8731**: plain-text tessellation is reported ~61% slower in 0.37.0 because of the color-glyph
   check inside `tessellate_text`'s per-vertex closure. The launcher is text-heavy (grid cards,
   table rows, labels). The inspected candidate `a4f9a17f` contains the 0.37 code, not the proposed
-  per-row branch fix; the final storytold revision must state whether it carries a reviewed fix.
+  per-row branch fix; the final Theberas04 revision must state whether it carries a reviewed fix.
   This is a likely performance-gate failure, not something a 0.37 API rename can hide.
 - **#8736**: the new `wrap_texel_coord` in `egui.wgsl` makes the DX12/FXC pipeline ~4× slower to
   compile, reported as ~+40 ms first-frame startup on Windows. The launcher deliberately pins FXC
   (`main.rs:225`), so it is directly affected. The inspected candidate contains the 0.37 shader,
-  not the proposed float/select fix; the final storytold revision must state its resolution.
+  not the proposed float/select fix; the final Theberas04 revision must state its resolution.
 - **#8763 / PR #8764**: clicking outside a `TextEdit` can collapse its selection before the clicked
   button runs. #8764 is an open, unmerged proposed fix; the separate 2026-10-23 snapshot verifies its head. The launcher's
   search and install-folder fields do not have selection-based toolbar actions, but selection
@@ -599,7 +599,7 @@ The font stack is deliberate:
   not claim "not adopting E14" while pinning a revision that contains it. Keep the existing
   `y_offset_factor` nudge in `cjk_font.rs:75-80` and add a CJK/Indic fallback row-height and
   baseline comparison against 0.36.2; if E14 causes a product-visible change, either exclude it
-  from the final storytold revision or accept it explicitly with before/after evidence.
+  from the final Theberas04 revision or accept it explicitly with before/after evidence.
 - The CJK loader (`cjk_font.rs:62-95`, `theme.rs:338-377`) reads a known system font by path,
   caches it per language, and appends it after every named family. CJK languages with no font stay
   in English. Preserve that policy. Do not enable eframe `system_fonts` in this migration; its
@@ -776,7 +776,7 @@ Implementation details:
 The launcher uses no fork-only API today. It benefits from these fork behaviours without source
 changes:
 
-| Patch | Relevance to ArtCraft Launcher | Decision |
+| Patch | Relevance to Werdens Kantoor | Decision |
 | --- | --- | --- |
 | E1 `ViewportHooks` | none; one root viewport | keep in dependency; compile only |
 | E2+E3 surface fit / error scopes | large or multi-monitor windows | keep; measure oversized window and error path |
@@ -811,21 +811,21 @@ locally.
   the suite pin and review evidence must follow the corrected base.
 - #198's language work is represented in the selected candidate fork revision (E5/E12-E21), but
   the candidate is a comparison input, not the production pin. The final production revision is
-  the reviewed, published storytold egui revision (including E21b) and must be selected after
+  the reviewed, published Theberas04 egui revision (including E21b) and must be selected after
   approval; no launcher source calls a fork-only API. The shared craft-libs pin is likewise its
-  final reviewed storytold revision; `3832c47ef68a0e6214f2c1e85f3526b6adcb686e` is the merged base for the shared-library follow-up.
+  final reviewed Theberas04 revision; `3832c47ef68a0e6214f2c1e85f3526b6adcb686e` is the merged base for the shared-library follow-up.
 - If a future launcher version uses `craft-ui`, it enters the dependency DAG then; the current
   plan does not add a `craft-ui` dependency merely to share code.
 
 ### 5.3 Stock vs fork
 
 Production uses the suite fork with every family member patched at final reviewed,
-published storytold egui/winit revisions, including W15P, E21b and required regression fixes.
+published Theberas04 egui/winit revisions, including W15P, E21b and required regression fixes.
 Those full SHAs are recorded once the predecessor fork work is complete. The inspected aiongg
 candidates and registry 0.37 are comparison inputs only. Registry 0.37 is never an intermediate
 production stage or rollback target; rollback uses the prior coherent source/lock/executable.
 
-L1 lands the final storytold pins atomically. Preserve stock-compatible API usage where it is
+L1 lands the final Theberas04 pins atomically. Preserve stock-compatible API usage where it is
 appropriate, then compare both graphs in isolation: one fork contract build and one registry-0.37 contract build of the launcher
 (or at least `cargo check`/tests against a registry-only isolated fixture), plus an equivalent
 stock-0.37 performance control where workloads are comparable. Because the launcher is
@@ -861,12 +861,12 @@ feature set). Keep the native `clipboard` feature, and set `system_font_fallback
 ### 6.2 Suite fork patch section
 
 For L1, the root `Cargo.toml` gets a `[patch.crates-io]` block naming every used package at the
-same **final reviewed storytold** full revision, plus winit at its final full revision. The exact
+same **final reviewed Theberas04** full revision, plus winit at its final full revision. The exact
 SHAs are unknown until the revised fork is reviewed, approved and published; the inspected
 `aiongg` SHAs above are comparison inputs only and must not be committed as production pins:
 
 ```toml
-# Fill with the approved final storytold revisions before L1; candidate SHAs are comparison-only.
+# Fill with the approved final Theberas04 revisions before L1; candidate SHAs are comparison-only.
 [patch.crates-io]
 egui = { git = "https://github.com/storytold/egui", rev = "<FINAL_EGUI_REV>" }
 eframe = { git = "https://github.com/storytold/egui", rev = "<FINAL_EGUI_REV>" }
@@ -948,33 +948,33 @@ implementation stage, not commands run for this plan. Use a complete checkout (a
 ```sh
 python3 /home/codex/work/maintenance/task.py run \
   --job-id launcher-egui037-fmt-01 --task launcher-egui037 --kind build \
-  --source /home/codex/work/CraftApps/egui037-migration-20261022/craft-launcher \
+  --source /home/codex/work/CraftApps/egui037-migration-20261022/werdens-kantoor \
   --evidence /home/codex/work/ssd2/task-evidence/launcher-egui037 \
   -- cargo fmt --all -- --check
 
 python3 /home/codex/work/maintenance/task.py run \
   --job-id launcher-egui037-clippy-01 --task launcher-egui037 --kind build \
-  --source /home/codex/work/CraftApps/egui037-migration-20261022/craft-launcher \
+  --source /home/codex/work/CraftApps/egui037-migration-20261022/werdens-kantoor \
   --evidence /home/codex/work/ssd2/task-evidence/launcher-egui037 \
   -- cargo clippy --workspace --all-targets --locked -- -D warnings
 
 python3 /home/codex/work/maintenance/task.py run \
   --job-id launcher-egui037-test-01 --task launcher-egui037 --kind build \
-  --source /home/codex/work/CraftApps/egui037-migration-20261022/craft-launcher \
+  --source /home/codex/work/CraftApps/egui037-migration-20261022/werdens-kantoor \
   --evidence /home/codex/work/ssd2/task-evidence/launcher-egui037 \
   -- cargo test --workspace --locked
 
 python3 /home/codex/work/maintenance/task.py run \
   --job-id launcher-egui037-wasm-01 --task launcher-egui037 --kind build \
-  --source /home/codex/work/CraftApps/egui037-migration-20261022/craft-launcher \
+  --source /home/codex/work/CraftApps/egui037-migration-20261022/werdens-kantoor \
   --evidence /home/codex/work/ssd2/task-evidence/launcher-egui037 \
   -- cargo xtask wasm
 
 python3 /home/codex/work/maintenance/task.py run \
   --job-id launcher-egui037-wasm-clippy-01 --task launcher-egui037 --kind build \
-  --source /home/codex/work/CraftApps/egui037-migration-20261022/craft-launcher \
+  --source /home/codex/work/CraftApps/egui037-migration-20261022/werdens-kantoor \
   --evidence /home/codex/work/ssd2/task-evidence/launcher-egui037 \
-  -- cargo clippy -p artcraft-launcher-core -p artcraft-launcher-web \
+  -- cargo clippy -p werdenskantoor-core -p werdenskantoor-web \
      --target wasm32-unknown-unknown --locked -- -D warnings
 ```
 
@@ -1254,7 +1254,7 @@ Noise policy:
 ```text
 L0 baseline + version-gated test-only benchmark/golden harness (no production behavior)
   |
-Reviewed published storytold egui/winit (W15P, E21b, required regression fixes)
+Reviewed published Theberas04 egui/winit (W15P, E21b, required regression fixes)
   |
 L1 atomic final-fork API/features/MSRV/lock/Nix + minimum test-green changes:
    drawn gear/refresh, strict accessible names, fixed panel geometry tests
@@ -1273,7 +1273,7 @@ and the unnamed ComboBoxes, so the drawn-glyph and minimum accessible-name fixes
 though they are behavior/visual changes. L2 adds the action boundary, lifecycle/toast work and the
 remaining accessibility/focus design. L2 and L3 touch different files and could be prepared in
 parallel, but land serially to avoid lock/ID churn. L1 cannot land before the reviewed final
-storytold revisions exist. L4 qualifies L1-L3 on all required platforms; L5 is documentation-only.
+Theberas04 revisions exist. L4 qualifies L1-L3 on all required platforms; L5 is documentation-only.
 Registry 0.37 is an isolated comparison workspace, never an intermediate production PR.
 
 ### L0: baseline harness and fixtures (test-only)
@@ -1295,13 +1295,13 @@ Files:
 - `crates/ui-egui/Cargo.toml` (dev `default_fonts`), native `Cargo.toml` (`clipboard`), root
   `Cargo.toml` (`egui` with `monochrome_emoji_fonts`), and `ATTRIBUTION.md` for the bundled
   dependency fonts.
-- `apps/artcraft-launcher/src/main.rs` (`system_font_fallback: false`); fixed header/footer
+- `apps/werdenskantoor/src/main.rs` (`system_font_fallback: false`); fixed header/footer
   geometry tests in the UI crate, without a PanelState migration.
 - `crates/ui-egui/src/views.rs`, `bar.rs`, `widgets.rs` (painter-drawn gear/refresh),
   `theme.rs` (bundled emoji coverage and dynamic-text glyph fixture), and
   `settings_dialog.rs`/`views.rs` (minimum strict accessible names and the
   `.show_ui(...).response.labelled_by(...)` fix).
-- Root whole-family/winit patches at the final approved reachable storytold revisions,
+- Root whole-family/winit patches at the final approved reachable Theberas04 revisions,
   `Cargo.lock` regenerated from that coherent graph and matching `flake.nix` output hashes.
 - Test-only kittest 0.5/AccessKit 0.25 adaptation (version-gated; no 0.37-only API in the 0.36
   harness).
@@ -1324,7 +1324,7 @@ Files:
 - `crates/ui-egui/src/details.rs`, `dialogs.rs`, `views.rs` (all UI calls through `act`,
   including the launcher-update banner; remaining role/name work).
 - `crates/ui-egui/src/widgets.rs` (menu and icon-button accessible names).
-- `apps/artcraft-launcher/src/main.rs` (any shell wording).
+- `apps/werdenskantoor/src/main.rs` (any shell wording).
 - Focused tests for each behavior, including the per-frame dedup reset, both-actions-in-pass-2,
   `fonts_ready` early return, hidden/forced-paint lifecycle and the scoped unnamed-widget harness.
 
@@ -1371,14 +1371,14 @@ plan authorizes a push or PR.
 ## 10. Risks, unresolved decisions and blocking acceptance
 
 1. **Fork and winit provenance.** The candidates (`a4f9a17f`, winit `8b35388b`) are personal
-   comparison inputs. Production manifests must pin the **final reviewed storytold egui/winit**
+   comparison inputs. Production manifests must pin the **final reviewed Theberas04 egui/winit**
    including the fork P8 release (P2b, P7, P7b/E21b, P7c) and completed W15P/W27 lifecycle;
    the fork P8 name is distinct from this plan’s P8 performance workload. Use
    immutable full revisions after separate approval and publication; those SHAs are unknown now.
    A branch, tag or candidate SHA is never a production pin. This blocks L1.
 2. **#8731 text tessellation.** The inspected candidate has the 0.37 color-glyph code, not the
    proposed per-row fix. The launcher is text-heavy and is likely to exceed the +5% text/median
-   gate. The final storytold revision must either carry a reviewed fork patch (with identical mesh
+   gate. The final Theberas04 revision must either carry a reviewed fork patch (with identical mesh
    tests and provenance) or the user must grant an explicit waiver with the measured profile. Do
    not auto-waive.
 3. **#8736 DX12/FXC pipeline.** The inspected candidate has `wrap_texel_coord`; the launcher forces
@@ -1429,7 +1429,7 @@ plan authorizes a push or PR.
 Primary source anchors used by this plan:
 
 - `Cargo.toml:23-26` (egui pins; workspace dependency block begins at 21); `crates/ui-egui/Cargo.toml:15-16,36`;
-  `apps/artcraft-launcher/Cargo.toml:23`; `apps/artcraft-launcher-web/Cargo.toml:25`.
+  `apps/werdenskantoor/Cargo.toml:23`; `apps/werdenskantoor-web/Cargo.toml:25`.
 - `crates/ui-egui/src/app.rs:103-174` (`LauncherUi`), `:177` (`new`), `:227` (`attach`), `:239`
   (`raw_input`), `:269` (`toast`), `:285` (`configure`), `:315` (`logic`), `:360` (`handle`),
   `:540` (`zoom_input`), `:564` (`ui`), `:604/609/614` (panels), `:649` (`visible_ids`), `:712`
@@ -1453,12 +1453,12 @@ Primary source anchors used by this plan:
   cache).
 - `crates/ui-egui/src/settings.rs:84-140` (`Settings` fields), `crates/ui-egui/src/i18n/tests.rs`
   (catalog/glyph tests).
-- `apps/artcraft-launcher/src/main.rs:36` (`fn main`), `:118` (`eframe::run_native` call), `:144`
+- `apps/werdenskantoor/src/main.rs:36` (`fn main`), `:118` (`eframe::run_native` call), `:144`
   (`native_options`), `:190/225/236/258/280` (wgpu), `:333-391` (window/tray helpers), `:565`
   (`tick`), `:608/620` (tray loop), `:715-775` (`Shell` App impl).
-- `apps/artcraft-launcher/src/settings_file.rs:24-83` (RON storage), `motion.rs` and
+- `apps/werdenskantoor/src/settings_file.rs:24-83` (RON storage), `motion.rs` and
   `system_theme.rs` for platform settings.
-- `apps/artcraft-launcher-web/src/web.rs:60-88` (language/start), `:112-127` (web App),
+- `apps/werdenskantoor-web/src/web.rs:60-88` (language/start), `:112-127` (web App),
   `:168/315` (picture protocol).
 - `crates/core/src/protocol.rs:16-60` (`Command`), `:226` (`Event::Screenshot`).
 - Historical evidence paths are listed in §1.3 and are not acceptance.
@@ -1490,7 +1490,7 @@ exact contents and validation are shown.
 
 The user clarified that reviewed plans remain local and implementation proceeds before publication. The earlier requirement to publish/land this plan first is superseded; pushes and PR publication still require explicit approval.
 
-At the time of the 2026-10-23 refresh, canonical `storytold/craft-launcher` `main` resolved to `ce3b29f4f23bf958b457a55effae87127f5b5dd4`. The owned checkout was later fast-forwarded to `674b893f0e5dcaceb742ae22728b8bde8bd73911`, which is the current tested HEAD for this implementation; the `ce3b29f4` value is retained as historical provenance. Earlier baseline SHAs and line anchors above remain historical review evidence. The original refs remain reachable.
+At the time of the 2026-10-23 refresh, canonical `Theberas04/werdens-kantoor` `main` resolved to `ce3b29f4f23bf958b457a55effae87127f5b5dd4`. The owned checkout was later fast-forwarded to `674b893f0e5dcaceb742ae22728b8bde8bd73911`, which is the current tested HEAD for this implementation; the `ce3b29f4` value is retained as historical provenance. Earlier baseline SHAs and line anchors above remain historical review evidence. The original refs remain reachable.
 
 No migration API redesign required by this delta; preserve the merged packaging, test and chrono changes where present.
 
@@ -1504,9 +1504,9 @@ The working tree now contains the migration implementation and is no longer plan
 source and validation references:
 
 - Checkout HEAD: `674b893f0e5dcaceb742ae22728b8bde8bd73911`.
-- Managed tests: `egui037-launcher-candidate-20261024-upstream-tests-15` (exit 0; `artcraft-launcher-ui-egui` lib tests 60 passed, integration tests 67 passed, 0 failed).
-- Managed lints/build: `egui037-launcher-candidate-20261024-upstream-native-lints-16` (exit 0; workspace clippy `-D warnings` and native `artcraft-launcher` build).
-- Managed native GUI: `egui037-launcher-candidate-20261024-upstream-native-gui-17` and the session artifacts under `native-launcher-session-v3` (Settings at 1440x900 and 1000x700, Light theme, restart/theme persistence, normal quit, exit 0). The assessed source patch is `tested-source.patch` (SHA-256 `60e33f323344a7d33c6ced0eccf18d2c6013b46e6202c7136a7eb080d52d2cba`), the tested executable is `artcraft-launcher-tested` (SHA-256 `a94e0ea7022b43c5a7456aef485bfe67be7e6d1dcceaffeb2e2a515ce44ab5d1`), and `assessment.json` records `PASS` with the stated Wayland/software-Vulkan limitations.
+- Managed tests: `egui037-launcher-candidate-20261024-upstream-tests-15` (exit 0; `werdenskantoor-ui-egui` lib tests 60 passed, integration tests 67 passed, 0 failed).
+- Managed lints/build: `egui037-launcher-candidate-20261024-upstream-native-lints-16` (exit 0; workspace clippy `-D warnings` and native `werdenskantoor` build).
+- Managed native GUI: `egui037-launcher-candidate-20261024-upstream-native-gui-17` and the session artifacts under `native-launcher-session-v3` (Settings at 1440x900 and 1000x700, Light theme, restart/theme persistence, normal quit, exit 0). The assessed source patch is `tested-source.patch` (SHA-256 `60e33f323344a7d33c6ced0eccf18d2c6013b46e6202c7136a7eb080d52d2cba`), the tested executable is `werdenskantoor-tested` (SHA-256 `a94e0ea7022b43c5a7456aef485bfe67be7e6d1dcceaffeb2e2a515ce44ab5d1`), and `assessment.json` records `PASS` with the stated Wayland/software-Vulkan limitations.
 - These jobs used `/home/codex/work/ssd2/task-evidence/egui037-migration-20261022/local-integration-config.toml`. F1 is therefore still open: the committed lockfile is not reproducible from the published checkout without an external patch file. The local pin architecture is unchanged in this repair; final immutable egui/winit pins and a lockfile generated by the ordinary locked workflow remain a publication gate.
 
 The 2026-10-24 repair also enables egui's `monochrome_emoji_fonts` on native and web for arbitrary

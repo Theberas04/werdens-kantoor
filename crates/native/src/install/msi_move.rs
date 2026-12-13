@@ -29,7 +29,7 @@
 //! - The new folder is one this move creates: `<picked>\<App name>` must not exist yet, and must
 //!   not be inside the app's own folder ([`destination`]).
 //! - Per-user copies only, through `msiexec` called directly as the current user: no elevation
-//!   and no script interpreter (craft-launcher#974). A copy for all users is refused before this.
+//!   and no script interpreter (werdens-kantoor#974). A copy for all users is refused before this.
 //! - "Per-user" is Windows Installer's own answer (`MsiInstall::confirmed`), asked again before
 //!   the removal and at each confirmation. A context read only from the uninstall record's hive,
 //!   after Windows Installer gave none or two, refuses the move.
@@ -305,7 +305,7 @@ mod tests {
     fn registration(version: &str, scope: crate::install::MsiScope, exe: Option<&str>) -> Registration {
         Registration {
             product_code: "{11111111-2222-3333-4444-555555555555}".into(),
-            version: artcraft_launcher_core::version::parse(version),
+            version: werdenskantoor_core::version::parse(version),
             exe: exe.map(std::path::PathBuf::from),
             scope,
             confirmed: true,

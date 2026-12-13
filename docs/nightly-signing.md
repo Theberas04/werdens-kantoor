@@ -23,11 +23,11 @@ release key, unsigned Launcher, environment variable or debug/local setting. Pub
 provisioning must include current revocation/expiry state; there is no release-selected
 key retrieval or automatic trust-root refresh.
 
-Linux is provisioned with the ArtCraft Linux Release Signing Key, the same key that signs
+Linux is provisioned with the Werdens Media Linux Release Signing Key, the same key that signs
 stable Linux releases, pinned by its primary fingerprint; its signing subkey makes the
 signatures. A test checks a real signed stable release file against the configured signer.
 Infra, who hold the key, handed over the public key and primary fingerprint, and the same
-key is the `GPGKey` in getartcraft.com's artcraft-oci.flatpakrepo. The copy published with
+key is the `GPGKey` in github.com/Theberas04/werdens-kantoor's werdensmedia-oci.flatpakrepo. The copy published with
 PhotoCraft releases is vouched for only by its own signature, so it is not the provenance.
 
 Windows is provisioned with PhotoCraft's Azure Trusted Signing (Microsoft ID Verified)

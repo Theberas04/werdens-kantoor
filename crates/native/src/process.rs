@@ -531,7 +531,7 @@ pub fn is_discord_installed() -> bool {
 /// The URL to use for Discord links: deep-links to the app if a handler is registered,
 /// else the web invite. Non-blocking (detection runs in the background).
 pub fn discord_url() -> &'static str {
-    if is_discord_installed() { artcraft_launcher_core::catalog::DISCORD_APP_URL } else { artcraft_launcher_core::catalog::DISCORD_URL }
+    if is_discord_installed() { werdenskantoor_core::catalog::DISCORD_APP_URL } else { werdenskantoor_core::catalog::DISCORD_URL }
 }
 
 #[cfg(windows)]
@@ -1150,9 +1150,9 @@ mod env_tests {
 
     #[test]
     fn each_variable_becomes_one_env_argument_with_its_value_intact() {
-        let path = std::ffi::OsStr::new("/home/ana/.local/share/artcraft-launcher/versions with space.json");
+        let path = std::ffi::OsStr::new("/home/ana/.local/share/werdenskantoor/versions with space.json");
         let args = env_args(&[("CRAFT_VERSIONS_FILE", path)]);
-        assert_eq!(args, [std::ffi::OsString::from("--env=CRAFT_VERSIONS_FILE=/home/ana/.local/share/artcraft-launcher/versions with space.json")]);
+        assert_eq!(args, [std::ffi::OsString::from("--env=CRAFT_VERSIONS_FILE=/home/ana/.local/share/werdenskantoor/versions with space.json")]);
         assert!(env_args(&[]).is_empty());
     }
 }
@@ -1211,7 +1211,7 @@ mod tests {
 
     #[test]
     fn running_paths_are_matched_literally() {
-        let root = format!("/tmp/artcraft-launcher-process-{}", std::process::id());
+        let root = format!("/tmp/werdenskantoor-process-{}", std::process::id());
         for (actual, requested, expected) in [
             ("plain/PhotoCraft.app", "plain/PhotoCraft.app", true),
             ("Apps (work)/PhotoCraft.app", "Apps (work)/PhotoCraft.app", true),
@@ -1231,7 +1231,7 @@ mod tests {
     /// the host's pgrep runs, so a process carrying the pattern must not count as the app.
     #[test]
     fn a_process_carrying_the_pattern_is_not_the_app() {
-        let root = format!("/tmp/artcraft-launcher-process-self-match-{}", std::process::id());
+        let root = format!("/tmp/werdenskantoor-process-self-match-{}", std::process::id());
         for path in ["dotless/WordCraft", "dotted/WordCraft.AppImage"] {
             let path = format!("{root}/{path}");
             let _spawner = RunningProbe::start(&pgrep_pattern(&path));
@@ -1348,8 +1348,8 @@ mod explorer_tests {
 
     #[test]
     fn explorer_select_uses_backslashes() {
-        let arg = explorer_select_arg(Path::new("C:/Users/A B/AppData/Local/ArtCraft Launcher/apps/photocraft.exe"));
-        assert_eq!(arg.unwrap(), r#"/select,"C:\Users\A B\AppData\Local\ArtCraft Launcher\apps\photocraft.exe""#);
+        let arg = explorer_select_arg(Path::new("C:/Users/A B/AppData/Local/Werdens Kantoor/apps/photocraft.exe"));
+        assert_eq!(arg.unwrap(), r#"/select,"C:\Users\A B\AppData\Local\Werdens Kantoor\apps\photocraft.exe""#);
     }
 }
 
@@ -1378,7 +1378,7 @@ mod discord_tests {
 
     #[test]
     fn discord_url_gives_app_or_web_url() {
-        use artcraft_launcher_core::catalog::{DISCORD_APP_URL, DISCORD_URL};
+        use werdenskantoor_core::catalog::{DISCORD_APP_URL, DISCORD_URL};
         let url = discord_url();
         assert!(url == DISCORD_URL || url == DISCORD_APP_URL);
     }
@@ -1556,14 +1556,14 @@ mod update_cancel_tests {
 
     #[test]
     fn flatpak_capture_forces_c_locale_on_host_and_in_sandbox() {
-        let (host_cmd, host_prog) = flatpak_capture_command(&["info", "--user", "ai.storyteller.anicraft"], false);
+        let (host_cmd, host_prog) = flatpak_capture_command(&["info", "--user", "nl.werdensmedia.anicraft"], false);
         assert_eq!(host_prog, "flatpak");
         assert!(host_cmd.get_envs().any(|(k, v)| k == "LC_ALL" && v == Some(std::ffi::OsStr::new("C"))), "host flatpak capture must force LC_ALL=C");
 
-        let (sandbox_cmd, sandbox_prog) = flatpak_capture_command(&["info", "--user", "ai.storyteller.anicraft"], true);
+        let (sandbox_cmd, sandbox_prog) = flatpak_capture_command(&["info", "--user", "nl.werdensmedia.anicraft"], true);
         assert_eq!(sandbox_prog, "flatpak-spawn");
         let args: Vec<_> = sandbox_cmd.get_args().collect();
-        assert_eq!(args, ["--host", "--env=LC_ALL=C", "flatpak", "info", "--user", "ai.storyteller.anicraft"]);
+        assert_eq!(args, ["--host", "--env=LC_ALL=C", "flatpak", "info", "--user", "nl.werdensmedia.anicraft"]);
     }
 
     #[test]

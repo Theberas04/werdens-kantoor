@@ -1,14 +1,14 @@
 {
-  "id": "artcraft-launcher",
-  "name": "ArtCraft Launcher",
+  "id": "werdenskantoor",
+  "name": "Werdens Kantoor",
   "mode": "perUser",
   "upgradeCode": "1AC08DBF-D4CF-4BA4-A81E-CAA5C1004974",
   "sources": [
-    "artcraft-launcher.wxs"
+    "werdenskantoor.wxs"
   ],
-  "icon": "assets/app-icon/artcraft-launcher.ico",
+  "icon": "assets/app-icon/werdenskantoor.ico",
   "localization": [
-    "artcraft-launcher.en-us.wxl"
+    "werdenskantoor.en-us.wxl"
   ],
   "extensions": [
     "UI",
@@ -16,38 +16,38 @@
   ],
   "payloads": [
     "NOTICE",
-    "artcraft-launcher.exe",
-    "artcraft-launcher-helper.exe",
+    "werdenskantoor.exe",
+    "werdenskantoor-helper.exe",
     "craft-ai-mcp.exe"
   ],
   "registry": [
     [
       "1",
-      "Software\\Learning Machines LLC\\ArtCraft Launcher",
+      "Software\\Learning Machines LLC\\Werdens Kantoor",
       "InstallDir",
       "[INSTALLFOLDER]"
     ],
     [
       "1",
-      "Software\\Learning Machines LLC\\ArtCraft Launcher",
+      "Software\\Learning Machines LLC\\Werdens Kantoor",
       "DesktopShortcutChoice",
       "[DESKTOPSHORTCUTCHOICE]"
     ],
     [
       "1",
-      "Software\\Microsoft\\Windows\\CurrentVersion\\App Paths\\artcraft-launcher.exe",
+      "Software\\Microsoft\\Windows\\CurrentVersion\\App Paths\\werdenskantoor.exe",
       "",
-      "[#ArtCraftLauncherExe]"
+      "[#WerdensmediaLauncherExe]"
     ],
     [
       "1",
-      "Software\\Learning Machines LLC\\ArtCraft Launcher",
+      "Software\\Learning Machines LLC\\Werdens Kantoor",
       "StartMenuShortcut",
       "#1"
     ],
     [
       "1",
-      "Software\\Learning Machines LLC\\ArtCraft Launcher",
+      "Software\\Learning Machines LLC\\Werdens Kantoor",
       "DesktopShortcut",
       "#1"
     ]

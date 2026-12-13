@@ -14,7 +14,7 @@
 
 use std::collections::BTreeMap;
 
-use artcraft_launcher_core::protocol::VersionTrack;
+use werdenskantoor_core::protocol::VersionTrack;
 
 use crate::app::LauncherUi;
 

@@ -1,6 +1,6 @@
 //! Read-only project discovery. All platform-specific transport belongs to the backend.
-use artcraft_launcher_core::extensions::{CatalogPage, CatalogReply, MARKETPLACE};
-use artcraft_launcher_core::protocol::Backend;
+use werdenskantoor_core::extensions::{CatalogPage, CatalogReply, MARKETPLACE};
+use werdenskantoor_core::protocol::Backend;
 use egui::Ui;
 
 use crate::i18n::fmt;

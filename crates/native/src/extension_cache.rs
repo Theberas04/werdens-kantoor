@@ -7,7 +7,7 @@
 use std::path::{Path, PathBuf};
 use std::sync::{Mutex, PoisonError};
 
-use artcraft_launcher_core::extensions::CatalogPage;
+use werdenskantoor_core::extensions::CatalogPage;
 
 use crate::paths::{Paths, write_atomic};
 

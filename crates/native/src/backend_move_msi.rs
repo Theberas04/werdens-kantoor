@@ -1,4 +1,4 @@
-//! [`Command::Move`](artcraft_launcher_core::protocol::Command::Move) for a Windows Installer
+//! [`Command::Move`](werdenskantoor_core::protocol::Command::Move) for a Windows Installer
 //! copy that is installed for this account only.
 //!
 //! The steps and their invariants are in [`crate::install::msi_move`]. This side prepares them:
@@ -17,9 +17,9 @@
 use std::path::Path;
 use std::time::{Duration, Instant};
 
-use artcraft_launcher_core::protocol::{Event, JobPhase};
-use artcraft_launcher_core::release::Release;
-use artcraft_launcher_core::{CraftApp, Installed, PackageKind};
+use werdenskantoor_core::protocol::{Event, JobPhase};
+use werdenskantoor_core::release::Release;
+use werdenskantoor_core::{CraftApp, Installed, PackageKind};
 
 use super::{MoveJob, Shared, load_feed, planned_asset, release_query};
 use crate::install::{self, Job, MsiScope};
@@ -46,7 +46,7 @@ enum NoPackage {
 /// published; otherwise it could be either, and neither is picked.
 fn release_of<'a>(releases: &'a [Release], installed: &Installed, recorded: Option<&InstalledRelease>) -> Result<&'a Release, NoPackage> {
     let have = installed.version.as_ref().ok_or(NoPackage::Unpublished)?;
-    let stable = |release: &&Release| !artcraft_launcher_core::release::is_nightly(release);
+    let stable = |release: &&Release| !werdenskantoor_core::release::is_nightly(release);
     let same_numbers = |release: &&Release| {
         release
             .version
@@ -65,7 +65,7 @@ fn release_of<'a>(releases: &'a [Release], installed: &Installed, recorded: Opti
 /// Windows keeps only the numbers, and detection puts a pre-release label back from the
 /// launcher's record of that registration. The listed version is read the same way before the
 /// two are compared, so a recorded release candidate is still itself and other numbers are not.
-fn same_version(listed: Option<&artcraft_launcher_core::version::Version>, installed: &Installed, recorded: Option<&InstalledRelease>) -> bool {
+fn same_version(listed: Option<&werdenskantoor_core::version::Version>, installed: &Installed, recorded: Option<&InstalledRelease>) -> bool {
     let now = Installed { version: listed.cloned(), ..installed.clone() };
     let read = crate::detect::recorded_full_version(&now, recorded).or(now.version);
     read == installed.version
@@ -155,7 +155,7 @@ pub(super) fn run(
     stop.check().map_err(|_| STOPPED.to_string())?;
     log::info!("{}: moving its per-user copy from {} to {}", app.name, from.display(), to.display());
     install::windows::move_per_user(app, &package, &registered, from, &to, stop, &mut phase)
-        .map_err(|e| if e == artcraft_launcher_core::protocol::CANCELLED { STOPPED.to_string() } else { e })?;
+        .map_err(|e| if e == werdenskantoor_core::protocol::CANCELLED { STOPPED.to_string() } else { e })?;
 
     // `move_per_user` has confirmed with Windows that this version is now in `to`.
     let shown = |path: &Path| crate::relocate::shown(path);
@@ -168,7 +168,7 @@ pub(super) fn run(
 
 #[cfg(test)]
 mod tests {
-    use artcraft_launcher_core::{InstallSource, version};
+    use werdenskantoor_core::{InstallSource, version};
 
     use super::*;
 

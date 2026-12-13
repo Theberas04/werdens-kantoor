@@ -2,8 +2,8 @@
 #![cfg_attr(not(any(target_os = "linux", target_os = "macos", target_os = "windows")), allow(dead_code))] // Helpers for tests that run only where Nightly installs are staged.
 #![allow(clippy::unwrap_used)] // Test fixture setup/assertions only; production policy is unchanged.
 use super::*;
-use artcraft_launcher_core::PackageKind;
-use artcraft_launcher_core::nightly::InstallChannel;
+use werdenskantoor_core::PackageKind;
+use werdenskantoor_core::nightly::InstallChannel;
 use std::cell::{Cell, RefCell};
 
 #[derive(Clone, Copy, Debug)]
@@ -68,7 +68,7 @@ pub(super) fn injected_append(file: &mut File, entry: &Entry, bytes: &[u8]) -> O
     )
 }
 fn isolated(name: &str) -> bool {
-    const KEY: &str = "ARTCRAFT_JOURNAL_REVIEW_ISOLATED";
+    const KEY: &str = "WERDENSMEDIA_JOURNAL_REVIEW_ISOLATED";
     if std::env::var(KEY).as_deref() == Ok(name) {
         return false;
     }
@@ -183,9 +183,9 @@ fn review_returned_plan_error_cannot_publish_clean_with_the_wrong_phase() {
     if isolated(TEST) {
         return;
     }
-    const ROOT: &str = "ARTCRAFT_JOURNAL_PLAN_ERROR_ROOT";
-    const FAULT: &str = "ARTCRAFT_JOURNAL_PLAN_ERROR_KIND";
-    const MISSING: &str = "ARTCRAFT_JOURNAL_REVIEW_MISSING_CLEAN_HOOK";
+    const ROOT: &str = "WERDENSMEDIA_JOURNAL_PLAN_ERROR_ROOT";
+    const FAULT: &str = "WERDENSMEDIA_JOURNAL_PLAN_ERROR_KIND";
+    const MISSING: &str = "WERDENSMEDIA_JOURNAL_REVIEW_MISSING_CLEAN_HOOK";
     if let Some(root) = std::env::var_os(ROOT) {
         let paths = paths(Path::new(&root));
         let lease = Lease::acquire(&paths, adapter()).unwrap();
@@ -613,7 +613,7 @@ thread_local! {
 pub(super) fn diagnose_lock_attempt(path: &Path, file: &File, acquired: bool) {
     use std::os::fd::AsRawFd;
     use std::os::unix::fs::MetadataExt;
-    let Some(root) = std::env::var_os("ARTCRAFT_NIGHTLY_LOCK_DIAG") else { return };
+    let Some(root) = std::env::var_os("WERDENSMEDIA_NIGHTLY_LOCK_DIAG") else { return };
     if path.file_name().unwrap() != ".nightly-photocraft-mutation-v1.lock" {
         return;
     }

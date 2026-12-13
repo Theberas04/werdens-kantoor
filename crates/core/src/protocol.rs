@@ -91,7 +91,7 @@ pub enum Command {
     Cancel {
         app: String,
     },
-    /// Download the newer ArtCraft Launcher, put it in place and restart into it.
+    /// Download the newer Werdens Kantoor, put it in place and restart into it.
     UpdateLauncher,
     /// Fetch the pictures of an app's details page (`core::details`), one [`Event::Screenshot`]
     /// each, the lead picture first. Pictures already saved on this machine arrive without
@@ -283,8 +283,8 @@ pub fn is_paused(error: &str) -> bool {
 /// Which service an app's release information came from (the footer names them).
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
 pub enum Origin {
-    /// ArtCraft's release feed (storyteller-web), which polls GitHub for everyone.
-    ArtCraftApi,
+    /// Werdens Media's release feed (werdensmedia-web), which polls GitHub for everyone.
+    WerdensmediaApi,
     /// GitHub directly: the fallback.
     GitHub,
 }
@@ -292,7 +292,7 @@ pub enum Origin {
 impl Origin {
     pub fn label(self) -> &'static str {
         match self {
-            Self::ArtCraftApi => "ArtCraft API",
+            Self::WerdensmediaApi => "Werdens Media API",
             Self::GitHub => "GitHub",
         }
     }
@@ -301,7 +301,7 @@ impl Origin {
 /// Where release information came from.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub enum Source {
-    /// ArtCraft's release feed (storyteller-web), which polls GitHub for everyone.
+    /// Werdens Media's release feed (werdensmedia-web), which polls GitHub for everyone.
     Feed,
     /// The GitHub REST API.
     GitHubApi,
@@ -315,7 +315,7 @@ pub enum Source {
 impl Source {
     pub fn label(self) -> &'static str {
         match self {
-            Self::Feed => "ArtCraft",
+            Self::Feed => "Werdens Media",
             Self::GitHubApi => "GitHub",
             Self::GitHubPages => "GitHub (release pages)",
             Self::Cache => "saved results",
@@ -355,11 +355,11 @@ pub enum Event {
         app: String,
         total: u64,
     },
-    /// The latest ArtCraft Launcher release, when it's newer than this one.
+    /// The latest Werdens Kantoor release, when it's newer than this one.
     LauncherUpdate(Release),
     /// The new launcher is in place (or will be, once this one exits): quit now so it can start.
     LauncherRestarting,
-    /// News and alerts from ArtCraft's release feed (replaces any earlier set).
+    /// News and alerts from Werdens Media's release feed (replaces any earlier set).
     Notices {
         announcements: Vec<crate::notices::Notice>,
         alerts: Vec<crate::notices::Notice>,
@@ -525,7 +525,7 @@ pub struct McpAccess {
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct McpAgents {
     /// Whether AI agents are enabled for this build: the `AI-MCP` flag is on in
-    /// `ArtCraft/flags.toml` or `CRAFT_FLAGS`. It is off by default.
+    /// `Werdens Media/flags.toml` or `CRAFT_FLAGS`. It is off by default.
     pub flag_on: bool,
     pub gateway_found: bool,
     pub enabled: bool,
@@ -538,7 +538,7 @@ pub struct McpAgents {
     pub gateway: Option<String>,
 }
 
-/// Optional launcher surfaces gated by `craft-flags` (`ArtCraft/flags.toml` or `CRAFT_FLAGS`).
+/// Optional launcher surfaces gated by `craft-flags` (`Werdens Media/flags.toml` or `CRAFT_FLAGS`).
 /// Every flag defaults to `false` on Stable until explicitly enabled.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub struct FeatureFlags {

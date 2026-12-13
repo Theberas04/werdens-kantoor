@@ -2,7 +2,7 @@
 //!
 //! The helper sits beside the launcher in the person's own folder, which their programs can write.
 //! The publisher check (`elevated::signed_like`) admits any program we ever signed under that
-//! name: a genuine older ArtCraft Launcher renamed `artcraft-launcher-helper.exe` passes it, and
+//! name: a genuine older Werdens Kantoor renamed `werdenskantoor-helper.exe` passes it, and
 //! elevated, that launcher loads DLLs planted beside it (v0.11.1 failed to start with a planted
 //! `glu32.dll`), which is the hole the separate helper exists to close. So the helper's
 //! VERSIONINFO must name the helper and this launcher's own version. Both sit inside the signed
@@ -18,7 +18,7 @@
 #![cfg_attr(not(windows), allow(dead_code))]
 
 /// The helper's own file name in its VERSIONINFO (`OriginalFilename`, set in its `build.rs`).
-const ORIGINAL_NAME: &str = "artcraft-launcher-helper.exe";
+const ORIGINAL_NAME: &str = "werdenskantoor-helper.exe";
 
 /// Whether a program whose VERSIONINFO gives `original_name` and `version` is the helper built
 /// with this launcher (version `ours`). Missing fields refuse: every release build embeds them.
@@ -31,7 +31,7 @@ pub(super) fn is_this_helper(original_name: Option<&str>, version: Option<&str>,
     }
     match version.map(str::trim) {
         Some(v) if v == ours => Ok(()),
-        Some(v) => Err(format!("the installer helper is version {v}, not {ours} like ArtCraft Launcher")),
+        Some(v) => Err(format!("the installer helper is version {v}, not {ours} like Werdens Kantoor")),
         None => Err("the installer helper doesn't say which version it is".into()),
     }
 }
@@ -61,27 +61,27 @@ mod tests {
 
     #[test]
     fn the_helper_of_this_version_passes() {
-        assert_eq!(is_this_helper(Some("artcraft-launcher-helper.exe"), Some("0.11.1"), "0.11.1"), Ok(()));
-        assert_eq!(is_this_helper(Some("ArtCraft-Launcher-Helper.EXE "), Some(" 0.11.1"), "0.11.1"), Ok(()));
+        assert_eq!(is_this_helper(Some("werdenskantoor-helper.exe"), Some("0.11.1"), "0.11.1"), Ok(()));
+        assert_eq!(is_this_helper(Some("Werdens Media-Launcher-Helper.EXE "), Some(" 0.11.1"), "0.11.1"), Ok(()));
     }
 
     /// The case from review: a genuine, signed older launcher renamed as the helper.
     #[test]
     fn a_renamed_launcher_is_refused() {
-        let error = is_this_helper(Some("artcraft-launcher.exe"), Some("0.11.1"), "0.11.1").unwrap_err();
-        assert!(error.contains("another program (artcraft-launcher.exe)"), "{error}");
+        let error = is_this_helper(Some("werdenskantoor.exe"), Some("0.11.1"), "0.11.1").unwrap_err();
+        assert!(error.contains("another program (werdenskantoor.exe)"), "{error}");
     }
 
     #[test]
     fn a_helper_of_another_version_is_refused() {
-        let error = is_this_helper(Some("artcraft-launcher-helper.exe"), Some("0.11.0"), "0.11.1").unwrap_err();
+        let error = is_this_helper(Some("werdenskantoor-helper.exe"), Some("0.11.0"), "0.11.1").unwrap_err();
         assert!(error.contains("version 0.11.0"), "{error}");
     }
 
     #[test]
     fn a_program_that_says_nothing_is_refused() {
         assert!(is_this_helper(None, Some("0.11.1"), "0.11.1").is_err());
-        assert!(is_this_helper(Some("artcraft-launcher-helper.exe"), None, "0.11.1").is_err());
+        assert!(is_this_helper(Some("werdenskantoor-helper.exe"), None, "0.11.1").is_err());
     }
 
     /// A real signed program put in the helper's place: its VERSIONINFO still names it.
@@ -96,12 +96,12 @@ mod tests {
         assert!(error.contains("another program (hostname.exe)"), "{error}");
     }
 
-    /// A real built helper, when given (`ARTCRAFT_HELPER_REAL_EXE`, built from this workspace).
+    /// A real built helper, when given (`WERDENSMEDIA_HELPER_REAL_EXE`, built from this workspace).
     #[cfg(windows)]
     #[test]
-    #[ignore = "needs a built helper: set ARTCRAFT_HELPER_REAL_EXE"]
+    #[ignore = "needs a built helper: set WERDENSMEDIA_HELPER_REAL_EXE"]
     fn a_real_helper_of_this_build_passes() {
-        let file = std::path::PathBuf::from(std::env::var_os("ARTCRAFT_HELPER_REAL_EXE").unwrap_or_default());
+        let file = std::path::PathBuf::from(std::env::var_os("WERDENSMEDIA_HELPER_REAL_EXE").unwrap_or_default());
         assert_eq!(check(&file), Ok(()));
     }
 }

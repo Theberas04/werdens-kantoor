@@ -24,7 +24,7 @@ in [GLOSSARY.md](../GLOSSARY.md).
 2. **GitHub's own count.** Stop at the lower of the budget and `X-RateLimit-Remaining` minus 10.
    Each request counts against that number before GitHub answers, a lower count within one
    window stands, and a refill time is trusted for at most an hour. Requests that carry
-   `ARTCRAFT_LAUNCHER_GITHUB_TOKEN` have their own limit and skip the budget.
+   `WERDENSKANTOOR_GITHUB_TOKEN` have their own limit and skip the budget.
 3. **Priority when short.** The user's own action (Choose version, installing a pinned version,
    a forced check, opening Developer Builds), then installed apps, then apps not installed, then
    the Nightly track, then nightly discovery.
@@ -43,7 +43,7 @@ in [GLOSSARY.md](../GLOSSARY.md).
    next asked ("Next GitHub check at 14:05"); a refused forced check is not reported as success.
 
 Out of scope: the web build (it asks from the user's browser with its own logic), a user's own
-GitHub token (#1028), and the release feed serving betas, RCs and nightlies (a storyteller-web
+GitHub token (#1028), and the release feed serving betas, RCs and nightlies (a werdensmedia-web
 change).
 
 ## Plan

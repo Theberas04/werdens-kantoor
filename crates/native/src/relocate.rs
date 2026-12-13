@@ -8,14 +8,14 @@
 //! - Nothing follows a link. The destination is always a folder (or file) this move creates,
 //!   and undoing a move removes only what this move wrote, never a whole tree.
 //! - No script interpreter and no elevation: plain file calls as the current user
-//!   (craft-launcher#974). A copy installed for all users is refused, not worked around.
+//!   (werdens-kantoor#974). A copy installed for all users is refused, not worked around.
 //! - A Windows Installer copy for this account ([`Support::PerUser`]) is not moved here: the
 //!   backend has Windows Installer remove it and install it again (`install::msi_move`). That
 //!   route cannot be copy-first, and says so.
 
 use std::path::{Path, PathBuf};
 
-use artcraft_launcher_core::{CraftApp, PackageKind};
+use werdenskantoor_core::{CraftApp, PackageKind};
 
 use crate::http::Stop;
 use crate::manifest::Record;

@@ -1,0 +1,126 @@
+# Werdens Kantoor catalog: the Werdens Media apps this launcher installs and updates.
+# Written by tools/catalog.py; signed with Werdens Media's key. Do not edit by hand.
+
+[[apps]]
+id = "werdenstekst"
+name = "Werdens Tekst"
+tagline = "Tekstverwerking en documenten"
+color = [46, 107, 255]
+ink_light = [26, 91, 196]
+ink_dark = [127, 176, 255]
+repo = "Theberas04/werdens-tekst"
+former_ids = []
+former_names = []
+former_bundles = []
+kind = "official"
+publisher = "Werdens Media"
+bundle = "nl.werdensmedia.werdenstekst"
+icon_url = "https://github.com/Theberas04/werdens-kantoor/blob/main/crates/core/assets/werdens-app-icons/werdenstekst.png"
+icon_sha256 = "d1282fa8b11f38d33b66f3e9cd4f5fac40afc0dc77539182a6ce0c643818cfa7"
+
+[apps.details]
+headline = "Het tekstprogramma dat je al kent."
+about = "Opent en bewaart Word-documenten (.docx), met stijlen, tabellen, afbeeldingen en voetnoten, en exporteert naar PDF. Native, offline en van jou."
+platforms = "Linux"
+[[apps.details.features]]
+title = "Native venster"
+text = "Geen Electron en geen webbrowser: een snel native venster."
+[[apps.details.features]]
+title = "Echte Word-bestanden"
+text = "Leest en schrijft .docx zoals Word dat doet."
+[[apps.details.features]]
+title = "Nederlandstalig"
+text = "De hele interface is in het Nederlands."
+
+[[apps]]
+id = "werdensreken"
+name = "Werdens Reken"
+tagline = "Rekenbladen en gegevens"
+color = [46, 107, 255]
+ink_light = [26, 91, 196]
+ink_dark = [127, 176, 255]
+repo = "Theberas04/werdens-reken"
+former_ids = []
+former_names = []
+former_bundles = []
+kind = "official"
+publisher = "Werdens Media"
+bundle = "nl.werdensmedia.werdensreken"
+icon_url = "https://github.com/Theberas04/werdens-kantoor/blob/main/crates/core/assets/werdens-app-icons/werdensreken.png"
+icon_sha256 = "d1282fa8b11f38d33b66f3e9cd4f5fac40afc0dc77539182a6ce0c643818cfa7"
+
+[apps.details]
+headline = "Rekenbladen zonder gedoe."
+about = "Opent en bewaart Excel-werkboeken (.xlsx), rekent met formules en functies, maakt draaitabellen en grafieken. Native, offline en van jou."
+platforms = "Linux"
+[[apps.details.features]]
+title = "Native venster"
+text = "Geen Electron en geen webbrowser: een snel native venster."
+[[apps.details.features]]
+title = "Echte Excel-bestanden"
+text = "Leest en schrijft .xlsx zoals Excel dat doet."
+[[apps.details.features]]
+title = "Nederlandstalig"
+text = "De hele interface is in het Nederlands."
+
+[[apps]]
+id = "werdenspresentatie"
+name = "Werdens Presentatie"
+tagline = "Presentaties en diavoorstellingen"
+color = [46, 107, 255]
+ink_light = [26, 91, 196]
+ink_dark = [127, 176, 255]
+repo = "Theberas04/werdens-presentatie"
+former_ids = []
+former_names = []
+former_bundles = []
+kind = "official"
+publisher = "Werdens Media"
+bundle = "nl.werdensmedia.werdenspresentatie"
+icon_url = "https://github.com/Theberas04/werdens-kantoor/blob/main/crates/core/assets/werdens-app-icons/werdenspresentatie.png"
+icon_sha256 = "d1282fa8b11f38d33b66f3e9cd4f5fac40afc0dc77539182a6ce0c643818cfa7"
+
+[apps.details]
+headline = "Presentaties die er meteen goed uitzien."
+about = "Opent en bewaart PowerPoint-presentaties (.pptx), met dia's, notities, overgangen en een diavoorstelling op een tweede scherm. Native, offline en van jou."
+platforms = "Linux"
+[[apps.details.features]]
+title = "Native venster"
+text = "Geen Electron en geen webbrowser: een snel native venster."
+[[apps.details.features]]
+title = "Echte PowerPoint-bestanden"
+text = "Leest en schrijft .pptx zoals PowerPoint dat doet."
+[[apps.details.features]]
+title = "Nederlandstalig"
+text = "De hele interface is in het Nederlands."
+
+[[apps]]
+id = "werdenspdf"
+name = "Werdens PDF"
+tagline = "PDF lezen en bewerken"
+color = [46, 107, 255]
+ink_light = [26, 91, 196]
+ink_dark = [127, 176, 255]
+repo = "Theberas04/werdens-pdf"
+former_ids = []
+former_names = []
+former_bundles = []
+kind = "official"
+publisher = "Werdens Media"
+bundle = "nl.werdensmedia.werdenspdf"
+icon_url = "https://github.com/Theberas04/werdens-kantoor/blob/main/crates/core/assets/werdens-app-icons/werdenspdf.png"
+icon_sha256 = "d1282fa8b11f38d33b66f3e9cd4f5fac40afc0dc77539182a6ce0c643818cfa7"
+
+[apps.details]
+headline = "PDF's lezen, invullen en ondertekenen."
+about = "Leest, bewerkt, vult, ondertekent, vergelijkt en optimaliseert PDF-bestanden, haalt tekst eruit met OCR en exporteert naar andere formaten. Native, offline en van jou."
+platforms = "Linux"
+[[apps.details.features]]
+title = "Native venster"
+text = "Geen Electron en geen webbrowser: een snel native venster."
+[[apps.details.features]]
+title = "Bewerken en ondertekenen"
+text = "Vult formulieren in, zet een handtekening en vergelijkt versies."
+[[apps.details.features]]
+title = "OCR"
+text = "Haalt tekst uit scans, zonder het document te versturen."

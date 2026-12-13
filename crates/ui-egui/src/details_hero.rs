@@ -2,8 +2,8 @@
 //! main action button. The wide card draws them on one row, so the header is only as tall as the
 //! icon needs; narrower cards stack them. `details_collapse.rs` measures this hero and folds it.
 
-use artcraft_launcher_core::details::AppDetails;
-use artcraft_launcher_core::status::AppStatus;
+use werdenskantoor_core::details::AppDetails;
+use werdenskantoor_core::status::AppStatus;
 use egui::{Color32, CornerRadius, Id, Margin, Rect, RichText, Sense, Stroke, Ui, pos2, vec2};
 
 use crate::app::LauncherUi;
@@ -103,7 +103,7 @@ impl LauncherUi {
     /// it goes back to a latest release older than the installed copy.
     pub(crate) fn hero_chosen_install(&mut self, ui: &mut Ui, entry: &AppEntry, tag: &str, ready: bool, by_name: bool) {
         let id = entry.app.id;
-        let version = artcraft_launcher_core::version::parse(tag).map_or_else(|| tag.to_owned(), |v| v.to_string());
+        let version = werdenskantoor_core::version::parse(tag).map_or_else(|| tag.to_owned(), |v| v.to_string());
         let label = crate::i18n::fmt(tl!("Install version {version}"), &[("version", &version)]);
         let resp = ui.add_enabled_ui(ready, |ui| widgets::button(ui, &label, Kind::Primary, 128.0)).inner;
         let why = self.version_refusal(entry, tag).unwrap_or_else(|| tl!("Checking…").to_string());

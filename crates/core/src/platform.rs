@@ -440,15 +440,15 @@ mod tests {
 
         // Launcher's own per-arch DMGs.
         let launcher_bridge = release(&[
-            "artcraft-launcher-0.21.0-macos-universal.dmg",
-            "artcraft-launcher-0.21.0-macos-aarch64.dmg",
-            "artcraft-launcher-0.21.0-macos-x86_64.dmg",
+            "werdenskantoor-0.21.0-macos-universal.dmg",
+            "werdenskantoor-0.21.0-macos-aarch64.dmg",
+            "werdenskantoor-0.21.0-macos-x86_64.dmg",
             "SHA256SUMS.txt",
         ]);
         for (arch, expected) in
-            [(Arch::Arm64, "artcraft-launcher-0.21.0-macos-aarch64.dmg"), (Arch::X64, "artcraft-launcher-0.21.0-macos-x86_64.dmg")]
+            [(Arch::Arm64, "werdenskantoor-0.21.0-macos-aarch64.dmg"), (Arch::X64, "werdenskantoor-0.21.0-macos-x86_64.dmg")]
         {
-            let (asset, kind) = pick_asset(&launcher_bridge, &["artcraft-launcher"], Platform { os: Os::MacOs, arch }, &[PackageKind::Dmg]).unwrap();
+            let (asset, kind) = pick_asset(&launcher_bridge, &["werdenskantoor"], Platform { os: Os::MacOs, arch }, &[PackageKind::Dmg]).unwrap();
             assert_eq!(asset.name, expected);
             assert_eq!(kind, PackageKind::Dmg);
         }
@@ -491,25 +491,25 @@ mod tests {
     }
 
     #[test]
-    fn artcraft_studio_prefers_per_arch_macos_dmgs_and_refuses_arm_on_intel() {
+    fn werdensmedia_studio_prefers_per_arch_macos_dmgs_and_refuses_arm_on_intel() {
         let pick = |names: &[&str], arch| {
             let r = release(names);
-            pick_asset(&r, &["artcraft"], Platform { os: Os::MacOs, arch }, &[PackageKind::Dmg]).map(|(a, _)| a.name.clone())
+            pick_asset(&r, &["werdensmedia"], Platform { os: Os::MacOs, arch }, &[PackageKind::Dmg]).map(|(a, _)| a.name.clone())
         };
 
         // Bridge release with universal first: native per-arch DMGs win.
-        let bridge = &["ArtCraft_0.43.0_universal.dmg", "ArtCraft_0.43.0_aarch64.dmg", "ArtCraft_0.43.0_x64.dmg"];
-        assert_eq!(pick(bridge, Arch::Arm64).as_deref(), Some("ArtCraft_0.43.0_aarch64.dmg"));
-        assert_eq!(pick(bridge, Arch::X64).as_deref(), Some("ArtCraft_0.43.0_x64.dmg"));
+        let bridge = &["Werdensmedia_0.43.0_universal.dmg", "Werdensmedia_0.43.0_aarch64.dmg", "Werdensmedia_0.43.0_x64.dmg"];
+        assert_eq!(pick(bridge, Arch::Arm64).as_deref(), Some("Werdensmedia_0.43.0_aarch64.dmg"));
+        assert_eq!(pick(bridge, Arch::X64).as_deref(), Some("Werdensmedia_0.43.0_x64.dmg"));
 
         // Per-arch only Studio release (post-universal).
-        let split = &["ArtCraft_0.43.0_aarch64.dmg", "ArtCraft_0.43.0_x64.dmg"];
-        assert_eq!(pick(split, Arch::Arm64).as_deref(), Some("ArtCraft_0.43.0_aarch64.dmg"));
-        assert_eq!(pick(split, Arch::X64).as_deref(), Some("ArtCraft_0.43.0_x64.dmg"));
+        let split = &["Werdensmedia_0.43.0_aarch64.dmg", "Werdensmedia_0.43.0_x64.dmg"];
+        assert_eq!(pick(split, Arch::Arm64).as_deref(), Some("Werdensmedia_0.43.0_aarch64.dmg"));
+        assert_eq!(pick(split, Arch::X64).as_deref(), Some("Werdensmedia_0.43.0_x64.dmg"));
 
         // Intel never selects an aarch64-only Studio DMG.
-        assert_eq!(pick(&["ArtCraft_0.43.0_aarch64.dmg"], Arch::X64), None);
-        assert_eq!(pick(&["ArtCraft_0.43.0_aarch64.dmg"], Arch::Arm64).as_deref(), Some("ArtCraft_0.43.0_aarch64.dmg"));
+        assert_eq!(pick(&["Werdensmedia_0.43.0_aarch64.dmg"], Arch::X64), None);
+        assert_eq!(pick(&["Werdensmedia_0.43.0_aarch64.dmg"], Arch::Arm64).as_deref(), Some("Werdensmedia_0.43.0_aarch64.dmg"));
     }
 
     #[test]
@@ -528,22 +528,22 @@ mod tests {
         }
     }
 
-    /// ArtCraft Studio's release fixture resolves the right asset across macOS, Windows, and Linux.
+    /// Werdens Media Studio's release fixture resolves the right asset across macOS, Windows, and Linux.
     #[test]
-    fn artcraft_studio_selects_published_desktop_assets() {
-        let release = crate::release::parse_github_release(include_str!("../tests/fixtures/artcraft-release.json"), "storytold/artcraft").unwrap();
+    fn werdensmedia_studio_selects_published_desktop_assets() {
+        let release = crate::release::parse_github_release(include_str!("../tests/fixtures/werdensmedia-release.json"), "storytold/werdensmedia").unwrap();
         assert_eq!(release.version, Some(crate::version::Version::new(0, 41, 1)));
         for (os, arch, kind, expected) in [
-            (Os::Windows, Arch::X64, PackageKind::Msi, "ArtCraft_0.41.1_x64_en-US.msi"),
-            (Os::MacOs, Arch::Arm64, PackageKind::Dmg, "ArtCraft_0.41.1_universal.dmg"),
-            (Os::MacOs, Arch::X64, PackageKind::Dmg, "ArtCraft_0.41.1_universal.dmg"),
-            (Os::Linux, Arch::X64, PackageKind::AppImage, "artcraft-0.41.1-linux-x86_64.AppImage"),
-            (Os::Linux, Arch::X64, PackageKind::Flatpak, "artcraft-0.41.1-linux-x86_64.flatpak"),
-            (Os::Linux, Arch::X64, PackageKind::TarGz, "artcraft-0.41.1-linux-x86_64.tar.gz"),
-            (Os::Linux, Arch::Arm64, PackageKind::TarGz, "artcraft-0.41.1-linux-aarch64.tar.gz"),
+            (Os::Windows, Arch::X64, PackageKind::Msi, "Werdensmedia_0.41.1_x64_en-US.msi"),
+            (Os::MacOs, Arch::Arm64, PackageKind::Dmg, "Werdensmedia_0.41.1_universal.dmg"),
+            (Os::MacOs, Arch::X64, PackageKind::Dmg, "Werdensmedia_0.41.1_universal.dmg"),
+            (Os::Linux, Arch::X64, PackageKind::AppImage, "werdensmedia-0.41.1-linux-x86_64.AppImage"),
+            (Os::Linux, Arch::X64, PackageKind::Flatpak, "werdensmedia-0.41.1-linux-x86_64.flatpak"),
+            (Os::Linux, Arch::X64, PackageKind::TarGz, "werdensmedia-0.41.1-linux-x86_64.tar.gz"),
+            (Os::Linux, Arch::Arm64, PackageKind::TarGz, "werdensmedia-0.41.1-linux-aarch64.tar.gz"),
         ] {
             let platform = Platform { os, arch };
-            let (asset, selected) = pick_asset(&release, &["artcraft"], platform, &[kind]).unwrap();
+            let (asset, selected) = pick_asset(&release, &["werdensmedia"], platform, &[kind]).unwrap();
             assert_eq!(asset.name, expected);
             assert_eq!(selected, kind);
         }
@@ -640,26 +640,26 @@ mod tests {
 
     /// Studio's underscore-form MSI and DMG names parse cleanly, including `x86_64` and non-ASCII prefixes.
     #[test]
-    fn reads_artcraft_studio_asset_names() {
-        let dmg = parse_asset_name("ArtCraft_0.41.1_universal.dmg", &["artcraft"]).unwrap();
+    fn reads_werdensmedia_studio_asset_names() {
+        let dmg = parse_asset_name("Werdensmedia_0.41.1_universal.dmg", &["werdensmedia"]).unwrap();
         assert_eq!((dmg.version.as_str(), dmg.token.as_str(), dmg.kind), ("0.41.1", "macos-universal", PackageKind::Dmg));
 
-        let x86_64_dmg = parse_asset_name("ArtCraft_0.41.1_x86_64.dmg", &["artcraft"]).unwrap();
+        let x86_64_dmg = parse_asset_name("Werdensmedia_0.41.1_x86_64.dmg", &["werdensmedia"]).unwrap();
         assert_eq!((x86_64_dmg.version.as_str(), x86_64_dmg.token.as_str(), x86_64_dmg.kind), ("0.41.1", "macos-x86_64", PackageKind::Dmg));
 
-        let aarch64_dmg = parse_asset_name("ArtCraft_0.43.0_aarch64.dmg", &["artcraft"]).unwrap();
+        let aarch64_dmg = parse_asset_name("Werdensmedia_0.43.0_aarch64.dmg", &["werdensmedia"]).unwrap();
         assert_eq!((aarch64_dmg.version.as_str(), aarch64_dmg.token.as_str(), aarch64_dmg.kind), ("0.43.0", "macos-aarch64", PackageKind::Dmg));
 
-        let x64_dmg = parse_asset_name("ArtCraft_0.43.0_x64.dmg", &["artcraft"]).unwrap();
+        let x64_dmg = parse_asset_name("Werdensmedia_0.43.0_x64.dmg", &["werdensmedia"]).unwrap();
         assert_eq!((x64_dmg.version.as_str(), x64_dmg.token.as_str(), x64_dmg.kind), ("0.43.0", "macos-x86_64", PackageKind::Dmg));
 
-        let msi = parse_asset_name("ArtCraft_0.41.1_x64_en-US.msi", &["artcraft"]).unwrap();
+        let msi = parse_asset_name("Werdensmedia_0.41.1_x64_en-US.msi", &["werdensmedia"]).unwrap();
         assert_eq!((msi.version.as_str(), msi.token.as_str(), msi.kind), ("0.41.1", "windows-x64", PackageKind::Msi));
 
-        let x86_64_msi = parse_asset_name("ArtCraft_0.41.1_x86_64.msi", &["artcraft"]).unwrap();
+        let x86_64_msi = parse_asset_name("Werdensmedia_0.41.1_x86_64.msi", &["werdensmedia"]).unwrap();
         assert_eq!((x86_64_msi.version.as_str(), x86_64_msi.token.as_str(), x86_64_msi.kind), ("0.41.1", "windows-x64", PackageKind::Msi));
 
-        assert_eq!(parse_asset_name("artcrafé_0.41.1_x64.msi", &["artcraft"]), None);
+        assert_eq!(parse_asset_name("artcrafé_0.41.1_x64.msi", &["werdensmedia"]), None);
     }
 
     #[test]

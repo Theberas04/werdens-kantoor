@@ -8,7 +8,7 @@ use std::io::{Read, Write};
 use std::os::unix::fs::{MetadataExt, PermissionsExt};
 use std::path::{Component, Path, PathBuf};
 
-use artcraft_launcher_core::Os;
+use werdenskantoor_core::Os;
 
 use crate::manifest::Record;
 use crate::nightly_profile::Adapter;
@@ -120,7 +120,7 @@ fn mac_stable_paths_for(app: &str, display: &str, stable: &str, home: &Path) -> 
 #[cfg(any(target_os = "macos", test))]
 fn mac_stable_paths(adapter: Adapter, home: &Path) -> Vec<PathBuf> {
     let stable =
-        artcraft_launcher_core::CraftApp::by_id(adapter.app()).map_or_else(|| format!("ai.storyteller.{}", adapter.app()), |app| app.bundle_id());
+        werdenskantoor_core::CraftApp::by_id(adapter.app()).map_or_else(|| format!("nl.werdensmedia.{}", adapter.app()), |app| app.bundle_id());
     mac_stable_paths_for(adapter.app(), &adapter.display(), &stable, home)
 }
 
@@ -368,7 +368,7 @@ fn extract_zip(file: &Path, preparation: &mut crate::nightly_transaction::Prepar
 /// Full prerelease identity only: numeric CFBundle* values cannot identify a nightly build.
 #[cfg(any(target_os = "macos", test))]
 fn exact_full_version(found: Option<&str>, expected: &str) -> bool {
-    let Some(version) = artcraft_launcher_core::version::parse(expected) else { return false };
+    let Some(version) = werdenskantoor_core::version::parse(expected) else { return false };
     version.pre.as_str().split('.').next() == Some("nightly") && found == Some(version.to_string().as_str())
 }
 
@@ -431,7 +431,7 @@ fn verify_mac_signature(
     bundle: &Path,
     run: impl FnMut(&str, &[&str], std::time::Duration) -> Result<crate::process::RunOutput, String>,
 ) -> Result<(), String> {
-    let _app = artcraft_launcher_core::CraftApp::by_id(adapter.app()).ok_or("Unknown nightly app.")?;
+    let _app = werdenskantoor_core::CraftApp::by_id(adapter.app()).ok_or("Unknown nightly app.")?;
     let team = crate::nightly_profile::mac_team(adapter.app())?;
     let (_, bundle_id) = adapter.bundle().ok_or("This nightly flavor declares no macOS bundle.")?;
     // Pin only the Nightly identifier. Never accept the stable/former identifiers here.
@@ -508,7 +508,7 @@ pub(crate) fn validate_record(adapter: Adapter, paths: &Paths, record: &Record) 
     validate_namespaces(adapter, paths)?;
     let root = paths.apps().join(adapter.app());
     directory(&root)?;
-    if adapter.os() == Os::Linux && record.kind == artcraft_launcher_core::PackageKind::AppImage {
+    if adapter.os() == Os::Linux && record.kind == werdenskantoor_core::PackageKind::AppImage {
         let expected = root.join(adapter.appimage_name());
         if record.path != expected || record.files != [expected] {
             return Err("The nightly AppImage record does not own this program location.".into());
@@ -554,7 +554,7 @@ fn verify_program(adapter: Adapter, root: &Path, version: &str) -> Result<(), St
 }
 
 pub(crate) fn approve(adapter: Adapter, paths: &Paths, record: &Record) -> Result<(), String> {
-    if adapter.os() == Os::Linux && record.kind == artcraft_launcher_core::PackageKind::AppImage {
+    if adapter.os() == Os::Linux && record.kind == werdenskantoor_core::PackageKind::AppImage {
         let meta = regular(&record.path)?;
         if meta.permissions().mode() & 0o111 == 0 {
             return Err("The nightly AppImage is not executable.".into());
@@ -566,8 +566,8 @@ pub(crate) fn approve(adapter: Adapter, paths: &Paths, record: &Record) -> Resul
     verify_program(adapter, &paths.apps().join(adapter.app()), &record.version)
 }
 
-pub(crate) fn validate_layout_for_kind(adapter: Adapter, kind: artcraft_launcher_core::PackageKind, files: &[PathBuf]) -> Result<(), String> {
-    if adapter.os() == Os::Linux && kind == artcraft_launcher_core::PackageKind::AppImage {
+pub(crate) fn validate_layout_for_kind(adapter: Adapter, kind: werdenskantoor_core::PackageKind, files: &[PathBuf]) -> Result<(), String> {
+    if adapter.os() == Os::Linux && kind == werdenskantoor_core::PackageKind::AppImage {
         let expected = PathBuf::from(adapter.appimage_name());
         if files != [expected] {
             return Err("The nightly AppImage layout must contain only its single private executable.".into());
@@ -714,7 +714,7 @@ pub(crate) fn install_appimage(package: Package<'_>, commit: &mut dyn FnMut(&Rec
         let installed_path = root.join(&appimage_name);
         let record = Record {
             version: version.into(),
-            kind: artcraft_launcher_core::PackageKind::AppImage,
+            kind: werdenskantoor_core::PackageKind::AppImage,
             path: installed_path.clone(),
             installed_at: crate::now(),
             files: vec![installed_path],

@@ -19,13 +19,13 @@
 use std::collections::BTreeMap;
 use std::path::Path;
 
-use artcraft_launcher_core::download_counts::{MAX_PAGES, page_total, page_url, stale};
+use werdenskantoor_core::download_counts::{MAX_PAGES, page_total, page_url, stale};
 use serde::{Deserialize, Serialize};
 
 use crate::http::Fetched;
 
 #[cfg(doc)]
-use artcraft_launcher_core::{download_counts::FRESH_FOR, release::Priority};
+use werdenskantoor_core::{download_counts::FRESH_FOR, release::Priority};
 
 /// One repo's saved answer.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
@@ -53,7 +53,7 @@ pub(crate) struct Counted {
 
 impl Counted {
     /// `app` counted under `repo`, the name the feed gives its repo.
-    pub(crate) fn of(app: &artcraft_launcher_core::CraftApp, repo: String) -> Self {
+    pub(crate) fn of(app: &werdenskantoor_core::CraftApp, repo: String) -> Self {
         let other_repo = [Some(app.repo), app.former_repo].into_iter().flatten().find(|name| !name.eq_ignore_ascii_case(&repo)).map(str::to_string);
         Self { app: app.id.to_string(), repo, other_repo }
     }
@@ -194,7 +194,7 @@ impl Drop for Pass<'_> {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use artcraft_launcher_core::download_counts::{FRESH_FOR, PAGE};
+    use werdenskantoor_core::download_counts::{FRESH_FOR, PAGE};
     use std::cell::RefCell;
 
     const NOW: i64 = 1_800_000_000;
@@ -288,7 +288,7 @@ mod tests {
     fn a_renamed_repo_is_counted_under_its_other_name_when_the_first_is_gone() {
         let dir = tempfile::tempdir().unwrap();
         let path = dir.path().join("counts.json");
-        let mut app = *artcraft_launcher_core::CraftApp::by_id("photocraft").unwrap();
+        let mut app = *werdenskantoor_core::CraftApp::by_id("photocraft").unwrap();
         app.former_repo = Some("old-owner/photocraft");
         let list = vec![Counted::of(&app, app.repo.to_string())];
         let old_only = |url: &str| Ok(if url.contains("/old-owner/") { page(1, 6) } else { Fetched::NotFound });
@@ -310,7 +310,7 @@ mod tests {
     #[test]
     fn a_repo_with_no_release_asks_its_other_name_but_unloved_releases_count_as_zero() {
         let dir = tempfile::tempdir().unwrap();
-        let mut app = *artcraft_launcher_core::CraftApp::by_id("photocraft").unwrap();
+        let mut app = *werdenskantoor_core::CraftApp::by_id("photocraft").unwrap();
         app.former_repo = Some("old-owner/photocraft");
         let list = vec![Counted::of(&app, app.repo.to_string())];
         let shown_for = |name: &str, answer: &dyn Fn(&str) -> Fetched| pass(&dir.path().join(name), &list, NOW, |url| Ok(answer(url)));

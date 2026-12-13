@@ -197,13 +197,13 @@ impl LauncherUi {
                         switch_row(
                             ui,
                             &mut self.settings.hide_from_dock_when_hidden,
-                            tl!("Hide ArtCraft Launcher from the Dock while in the background"),
+                            tl!("Hide Werdens Kantoor from the Dock while in the background"),
                             "",
                         );
                     });
                 }
                 if let Some(mut on) = host.login_item()
-                    && switch_row(ui, &mut on, start_at_login_label(), tl!("Opens ArtCraft Launcher when you sign in.")).changed()
+                    && switch_row(ui, &mut on, start_at_login_label(), tl!("Opens Werdens Kantoor when you sign in.")).changed()
                     && let Err(e) = host.set_login_item(on)
                 {
                     login_failure = Some(e);
@@ -220,7 +220,7 @@ impl LauncherUi {
         ui.label(widgets::heading(tl!("Community"), crate::settings_dialog::scaled(ui, 15.0), t.ink));
         ui.add_space(10.0);
         rows_card(ui, |ui| {
-            setting_row(ui, tl!("Join the ArtCraft Discord"), tl!("Questions, ideas and news from the ArtCraft team"), |ui, _| {
+            setting_row(ui, tl!("Join the Werdens Media Discord"), tl!("Questions, ideas and news from the Werdens Media team"), |ui, _| {
                 if widgets::button(ui, tl!("Open Discord"), Kind::Secondary, 0.0).on_hover_text(self.discord_url).clicked() {
                     widgets::open_external_link(ui.ctx(), self.discord_url);
                 }
@@ -392,7 +392,7 @@ mod tests {
     /// one); before, it ran left over the key.
     #[test]
     fn a_long_fact_stays_clear_of_its_key() {
-        let value = "2 (OpenAI, ArtCraft Omni API key)";
+        let value = "2 (OpenAI, Werdens Media Omni API key)";
         let mut harness = Harness::new_ui(|ui| {
             ui.set_width(200.0);
             fact(ui, "Saved keys", value);

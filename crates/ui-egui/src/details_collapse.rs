@@ -12,7 +12,7 @@
 //!   with the icon and wordmark at the left and plain buttons then the close at the right, no
 //!   arrows, pin or ⋯; a running or paused download adds a status line and a progress bar under it.
 
-use artcraft_launcher_core::protocol::{Command, JobPhase};
+use werdenskantoor_core::protocol::{Command, JobPhase};
 use egui::{CornerRadius, Id, Margin, Rect, RichText, Ui, emath::easing, vec2};
 
 use crate::app::LauncherUi;
@@ -20,8 +20,8 @@ use crate::i18n::fmt;
 use crate::model::AppEntry;
 use crate::theme::Tokens;
 use crate::widgets::{self, Kind};
-use artcraft_launcher_core::details::AppDetails;
-use artcraft_launcher_core::status::AppStatus;
+use werdenskantoor_core::details::AppDetails;
+use werdenskantoor_core::status::AppStatus;
 
 /// How far the page scrolls while the hero gives way to the compact bar.
 pub(crate) const COLLAPSE_PX: f32 = 80.0;

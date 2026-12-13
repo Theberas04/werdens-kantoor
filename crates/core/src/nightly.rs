@@ -242,7 +242,7 @@ mod tests {
             "published_at":1795190400_i64, "artifacts":[{
                 "target":{"os":"windows","arch":"x86_64","format":"portable_zip"},
                 "asset":{"name":"photocraft-nightly.zip","url":url,"size":123,"sha256":sha},
-                "isolation":{"package_identity":"ai.storyteller.photocraft.nightly","profile_contract":"unproven-profile","profile_version":1,"associations":"none"}
+                "isolation":{"package_identity":"nl.werdensmedia.photocraft.nightly","profile_contract":"unproven-profile","profile_version":1,"associations":"none"}
             }]
         });
         let release = Release {

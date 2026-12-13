@@ -6,8 +6,8 @@
 //! off, with a line that says so. Do not enable one before the thing it does works. The page
 //! shows what the store says (on or off), never "connected": the launcher contacts no connection.
 
-use artcraft_launcher_core::CraftApp;
-use artcraft_launcher_core::ai_connections::{AiAppUse, AiConnection};
+use werdenskantoor_core::CraftApp;
+use werdenskantoor_core::ai_connections::{AiAppUse, AiConnection};
 use egui::{RichText, Ui, vec2};
 
 use crate::app::{Host, LauncherUi};

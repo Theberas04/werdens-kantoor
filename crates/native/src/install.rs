@@ -4,8 +4,8 @@
 //!
 //! - macOS: the signed `.app` from the release DMG into `/Applications`.
 //! - Windows: the release MSI (Windows Installer), for the current user into
-//!   `%LOCALAPPDATA%\Programs\ArtCraft\<App>` by default. An update keeps the installed copy's folder
-//!   and scope (per-machine copies stay in `C:\Program Files\ArtCraft\<App>`).
+//!   `%LOCALAPPDATA%\Programs\Werdens Media\<App>` by default. An update keeps the installed copy's folder
+//!   and scope (per-machine copies stay in `C:\Program Files\Werdens Media\<App>`).
 //! - Linux: the distro's own package (`.deb` through apt on the Debian family, `.rpm` through
 //!   dnf/zypper/rpm on the Fedora, Red Hat and SUSE families, read from `os-release`) with the
 //!   system's polkit password prompt; otherwise a Flatpak, otherwise an AppImage in
@@ -23,10 +23,10 @@
 
 use std::path::{Path, PathBuf};
 
-use artcraft_launcher_core::Arch;
-use artcraft_launcher_core::protocol::{CANCELLED, INSTALL_CANCELLED, InstallLocations, JobPhase};
-use artcraft_launcher_core::release::{self, Asset, Release};
-use artcraft_launcher_core::{CraftApp, InstallSource, Installed, PackageKind, version};
+use werdenskantoor_core::Arch;
+use werdenskantoor_core::protocol::{CANCELLED, INSTALL_CANCELLED, InstallLocations, JobPhase};
+use werdenskantoor_core::release::{self, Asset, Release};
+use werdenskantoor_core::{CraftApp, InstallSource, Installed, PackageKind, version};
 
 use crate::http::{Http, Stop, Transfer};
 use crate::manifest::Record;
@@ -214,7 +214,7 @@ struct InstallRequest<'a> {
     kind: PackageKind,
     existing: Option<&'a Installed>,
     previous: Option<&'a Record>,
-    signature: Option<&'a artcraft_launcher_core::nightly::Download>,
+    signature: Option<&'a werdenskantoor_core::nightly::Download>,
     /// Asked after the download turn, before any package request (Nightly only).
     still_selected: Option<&'a dyn Fn() -> Result<(), String>>,
 }
@@ -422,7 +422,7 @@ fn install_at_with_profile(
         // No team to check the signature against: refuse rather than install it unchecked.
         #[cfg(target_os = "macos")]
         PackageKind::Dmg if app.mac_team.is_none() => {
-            Err("ArtCraft Launcher has no macOS signing team recorded for this app, so it wasn't installed here".into())
+            Err("Werdens Kantoor has no macOS signing team recorded for this app, so it wasn't installed here".into())
         }
         #[cfg(target_os = "macos")]
         PackageKind::Dmg => macos::install_dmg(
@@ -574,7 +574,7 @@ pub(crate) fn bind_artifact_version(app: &CraftApp, release: &Release, asset: &A
     // The version in the asset filename (`<stem>-<version>-<os>-<arch>.<ext>`), when it carries one.
     let stems: Vec<&str> = app.stems().collect();
     if let Some(release_version) = release_version
-        && let Some(parsed) = artcraft_launcher_core::platform::parse_asset_name(&asset.name, &stems)
+        && let Some(parsed) = werdenskantoor_core::platform::parse_asset_name(&asset.name, &stems)
         && version::parse(&parsed.version).as_ref() != Some(release_version)
     {
         return Err(mismatch());
@@ -675,7 +675,7 @@ fn destination(
 
 /// The folder a new install goes inside when the person hasn't chosen one, so the UI can show
 /// that folder instead of only saying "System default". The answer follows the package: a
-/// Windows MSI installs for everyone into `Program Files\ArtCraft\<App>`, and a 32-bit package
+/// Windows MSI installs for everyone into `Program Files\Werdens Media\<App>`, and a 32-bit package
 /// into the 32-bit Program Files, so `arch` is the package's architecture when the release names
 /// one and `None` (the release is unknown) answers nothing. A portable ZIP unpacks into the
 /// launcher's own `apps` folder. A macOS app goes wherever the installer would put it
@@ -688,9 +688,9 @@ pub fn default_folder(kind: PackageKind, arch: Option<Arch>, paths: &Paths) -> O
         match kind {
             PackageKind::Msi => match arch {
                 Some(Arch::X86) => {
-                    Some(PathBuf::from(std::env::var_os("ProgramFiles(x86)").or_else(|| std::env::var_os("ProgramFiles"))?).join("ArtCraft"))
+                    Some(PathBuf::from(std::env::var_os("ProgramFiles(x86)").or_else(|| std::env::var_os("ProgramFiles"))?).join("Werdens Media"))
                 }
-                Some(_) => Some(PathBuf::from(std::env::var_os("ProgramFiles")?).join("ArtCraft")),
+                Some(_) => Some(PathBuf::from(std::env::var_os("ProgramFiles")?).join("Werdens Media")),
                 None => None,
             },
             PackageKind::PortableZip => Some(paths.apps()),
@@ -736,7 +736,7 @@ fn selected_folder(folder: &str, writable: bool) -> Result<PathBuf, String> {
 /// Creates and removes a scratch file in `dir`, the way a real write would be refused.
 fn write_probe(dir: &Path) -> std::io::Result<()> {
     let probe = dir.join(format!(
-        ".artcraft-launcher-write-test-{}-{}",
+        ".werdenskantoor-write-test-{}-{}",
         std::process::id(),
         std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map_or(0, |d| d.as_nanos())
     ));
@@ -934,7 +934,7 @@ fn can_pacman() -> bool {
 }
 
 /// Whether a pacman install is the release's own Arch package rather than an AUR build. The
-/// release names it by the bundle id (`ai.storyteller.<app>`), which no AUR package uses
+/// release names it by the bundle id (`nl.werdensmedia.<app>`), which no AUR package uses
 /// (they are `<app>`, `<app>-bin` and `<app>-git`), so an AUR helper never mistakes it
 /// for one of its own and rebuilds it from source.
 pub fn is_release_arch_package(app: &CraftApp, installed: &Installed) -> bool {
@@ -1319,7 +1319,7 @@ fn prepare_home(home: &Path) {
 #[cfg(any(target_os = "linux", target_os = "macos"))]
 fn staging_dir(dir: &Path) -> Result<tempfile::TempDir, String> {
     tempfile::Builder::new()
-        .prefix(".artcraft-launcher-")
+        .prefix(".werdenskantoor-")
         .tempdir_in(dir)
         .map_err(|e| format!("couldn't create a staging folder in {} ({e})", dir.display()))
 }
@@ -1336,7 +1336,7 @@ fn swap_into_place_via(staged: &Path, dest: &Path, rename: impl Fn(&Path, &Path)
     let backup = if dest.exists() {
         let parent = dest.parent().ok_or("the installed app has no parent folder")?;
         let backup = tempfile::Builder::new()
-            .prefix(".artcraft-launcher-backup-")
+            .prefix(".werdenskantoor-backup-")
             .tempdir_in(parent)
             .map_err(|e| format!("couldn't create a backup folder in {} ({e})", parent.display()))?;
         rename(dest, &backup.path().join("old")).map_err(|e| format!("couldn't move the old copy aside ({e})"))?;
@@ -1488,7 +1488,7 @@ fn turn<'a>(phase: &'a mut dyn FnMut(JobPhase), working: JobPhase) -> impl FnMut
 /// For [`INSTALLER`]: whether the user cancelled the job while it waits.
 #[cfg(any(target_os = "linux", windows))]
 fn cancelled(stop: &Stop) -> impl Fn() -> bool + '_ {
-    || stop.check().is_err_and(|e| e == artcraft_launcher_core::protocol::CANCELLED)
+    || stop.check().is_err_and(|e| e == werdenskantoor_core::protocol::CANCELLED)
 }
 
 #[cfg(target_os = "linux")]
@@ -1496,8 +1496,8 @@ pub(crate) mod linux {
     use std::ffi::{OsStr, OsString};
     use std::os::unix::fs::PermissionsExt;
 
-    use artcraft_launcher_core::distro;
-    use artcraft_launcher_core::protocol::CANCELLED;
+    use werdenskantoor_core::distro;
+    use werdenskantoor_core::protocol::CANCELLED;
 
     use super::{
         CraftApp, INSTALLER, InstallSource, Installed, JobPhase, PackageKind, Path, PathBuf, Paths, Record, SHARED_CALL, SYSTEM_BIN_DIRS, Stop,
@@ -1845,7 +1845,7 @@ pub(crate) mod linux {
         let mut remove = |command: &[&str], package: &str| as_root(&SYSTEM, command, OsStr::new(package), None, stop, phase, JobPhase::Removing);
         let package = installed.package.as_deref().unwrap_or(app.id);
         match installed.source {
-            // The package detected (photocraft, or ai.storyteller.photocraft).
+            // The package detected (photocraft, or nl.werdensmedia.photocraft).
             InstallSource::Deb if system_tool("apt-get").is_some() => remove(&["apt-get", "-o", APT_WAITS, "remove", "-y"], package),
             InstallSource::Deb => remove(&["dpkg", "-r"], package),
             InstallSource::Rpm => {
@@ -1876,7 +1876,7 @@ pub(crate) mod linux {
         }
     }
 
-    /// Configure signature verification for a bundle-created ArtCraft OCI origin.
+    /// Configure signature verification for a bundle-created Werdens Media OCI origin.
     pub fn configure_bundle_lookaside(app: &CraftApp, installation: Option<&str>) {
         let scope = installation.map_or_else(|| "--user".to_string(), |name| crate::packages::flatpak_scope(Some(name)));
         let id = app.bundle_id();
@@ -1890,10 +1890,10 @@ pub(crate) mod linux {
         else {
             return;
         };
-        if !crate::packages::is_artcraft_remote(origin, &remotes) {
+        if !crate::packages::is_werdensmedia_remote(origin, &remotes) {
             return;
         }
-        let lookaside = format!("--signature-lookaside={}", crate::packages::ARTCRAFT_SIGNATURE_LOOKASIDE);
+        let lookaside = format!("--signature-lookaside={}", crate::packages::WERDENSMEDIA_SIGNATURE_LOOKASIDE);
         if process::capture_flatpak(&["remote-modify", &scope, &lookaside, origin], std::time::Duration::from_secs(10)).is_none() {
             log::warn!("Could not configure the Flatpak signature lookaside for {origin}");
         }
@@ -1926,14 +1926,14 @@ pub(crate) mod linux {
         };
         let update = ["update", &scope_arg, "-y", "--noninteractive", id];
         let mut output = flatpak(&update)?;
-        // A signed bundle's origin can't carry the ArtCraft OCI signature lookaside, so its first
+        // A signed bundle's origin can't carry the Werdens Media OCI signature lookaside, so its first
         // update from the repository finds no signature: add the lookaside once and retry.
         if !output.status.success()
             && let Some(origin) = origin
             && let Some(remotes) = process::capture_flatpak(&["remotes", &scope_arg, "--columns=name,url"], std::time::Duration::from_secs(10))
             && crate::packages::needs_signature_lookaside(&String::from_utf8_lossy(&output.stderr), origin, &remotes)
         {
-            let lookaside = format!("--signature-lookaside={}", crate::packages::ARTCRAFT_SIGNATURE_LOOKASIDE);
+            let lookaside = format!("--signature-lookaside={}", crate::packages::WERDENSMEDIA_SIGNATURE_LOOKASIDE);
             if flatpak(&["remote-modify", &scope_arg, &lookaside, origin])?.status.success() {
                 output = flatpak(&update)?;
             }
@@ -1992,7 +1992,7 @@ pub(crate) mod linux {
         let dest = dir.join(name);
         let ours = previous.is_some_and(|r| r.kind == PackageKind::AppImage && r.path == dest);
         if std::fs::symlink_metadata(&dest).is_ok_and(|m| m.is_dir() || !(replace || ours && m.is_file())) {
-            return Err(format!("{} already exists and wasn't installed by ArtCraft Launcher", dest.display()));
+            return Err(format!("{} already exists and wasn't installed by Werdens Kantoor", dest.display()));
         }
         let staging = super::staging_dir(&dir)?;
         let partial = staging.path().join(name);
@@ -2159,7 +2159,7 @@ pub(crate) mod linux {
 
     /// The app's 128 px icon, as bundled in `assets/app-icons`.
     fn icon_png(app: &CraftApp) -> Option<&'static [u8]> {
-        artcraft_launcher_core::catalog::app_icon_png(app.id)
+        werdenskantoor_core::catalog::app_icon_png(app.id)
     }
 
     fn desktop_path(data: &Path, app: &CraftApp) -> PathBuf {
@@ -2301,7 +2301,7 @@ pub(crate) mod macos_verify;
 pub mod macos {
     use std::time::Duration;
 
-    use artcraft_launcher_core::version::Version;
+    use werdenskantoor_core::version::Version;
 
     use super::{CraftApp, InstallSource, Installed, Path, PathBuf, Paths, Release, process, swap_into_place};
 
@@ -2433,13 +2433,13 @@ pub mod macos {
         if let Some(approved) = approved_replace
             && dest != approved
         {
-            return Err(format!("{} already exists and wasn't installed by ArtCraft Launcher", dest.display()));
+            return Err(format!("{} already exists and wasn't installed by Werdens Kantoor", dest.display()));
         }
         if approved_replace.is_none_or(|approved| approved != dest)
             && std::fs::symlink_metadata(&dest).is_ok()
             && (std::fs::symlink_metadata(&dest).is_ok_and(|m| m.file_type().is_symlink()) || crate::detect::macos::read_bundle(app, &dest).is_none())
         {
-            return Err(format!("{} already exists and wasn't installed by ArtCraft Launcher", dest.display()));
+            return Err(format!("{} already exists and wasn't installed by Werdens Kantoor", dest.display()));
         }
         let staging = super::staging_dir(&dir)?;
         let staged = staging.path().join(&bundle);
@@ -2695,7 +2695,7 @@ pub(crate) mod freebsd {
     // pkg can execute install scripts as root. Read the download as the desktop user and
     // verify the copy in a root-owned temporary directory before handing it to pkg.
     const INSTALL_PACKAGE: &str = r#"set -eu
-dir=$(/usr/bin/mktemp -d /var/tmp/artcraft-pkg.XXXXXXXX)
+dir=$(/usr/bin/mktemp -d /var/tmp/werdensmedia-pkg.XXXXXXXX)
 trap '/bin/rm -rf "$dir"' EXIT
 file="$dir/app.pkg"
 /bin/cat > "$file"
@@ -2950,7 +2950,7 @@ pub(crate) fn msi_path(msi: &Path) -> Result<PathBuf, String> {
 
 #[cfg(windows)]
 pub mod windows {
-    use artcraft_launcher_core::protocol::CANCELLED;
+    use werdenskantoor_core::protocol::CANCELLED;
 
     use super::{
         CraftApp, INSTALLER, JobPhase, MsiScope, Path, PathBuf, Stop, cancelled, elevated, explain, held, msi_command, msi_downgrade,
@@ -3418,7 +3418,7 @@ mod tests {
     #[cfg(windows)]
     #[test]
     fn an_update_takes_the_folder_only_from_the_records_own_scope() {
-        let folder = Some(PathBuf::from(r"C:\Users\a\AppData\Local\Programs\ArtCraft\DeckCraft"));
+        let folder = Some(PathBuf::from(r"C:\Users\a\AppData\Local\Programs\Werdens Media\DeckCraft"));
         assert_eq!(keep_if_in_scope(folder.clone(), true), folder);
         assert_eq!(keep_if_in_scope(folder, false), None);
         assert_eq!(keep_if_in_scope(None, true), None);
@@ -3427,10 +3427,10 @@ mod tests {
     /// The default folder shown in the UI is the one a fresh install really uses.
     #[cfg(windows)]
     #[test]
-    fn the_default_folder_is_the_artcraft_suite_folder_in_program_files() {
+    fn the_default_folder_is_the_werdensmedia_suite_folder_in_program_files() {
         let paths = Paths::under(std::path::Path::new(r"C:\scratch"));
         let program_files = std::env::var_os("ProgramFiles").map(PathBuf::from).unwrap();
-        assert_eq!(default_folder(PackageKind::Msi, Some(Arch::X64), &paths), Some(program_files.join("ArtCraft")));
+        assert_eq!(default_folder(PackageKind::Msi, Some(Arch::X64), &paths), Some(program_files.join("Werdens Media")));
         assert_eq!(default_folder(PackageKind::PortableZip, Some(Arch::X64), &paths), Some(paths.apps()));
         assert_eq!(default_folder(PackageKind::Dmg, Some(Arch::X64), &paths), None);
     }
@@ -3442,7 +3442,7 @@ mod tests {
     fn a_32_bit_package_uses_the_32_bit_program_files_and_an_unknown_architecture_answers_nothing() {
         let paths = Paths::under(std::path::Path::new(r"C:\scratch"));
         let x86 = std::env::var_os("ProgramFiles(x86)").or_else(|| std::env::var_os("ProgramFiles")).map(PathBuf::from).unwrap();
-        assert_eq!(default_folder(PackageKind::Msi, Some(Arch::X86), &paths), Some(x86.join("ArtCraft")));
+        assert_eq!(default_folder(PackageKind::Msi, Some(Arch::X86), &paths), Some(x86.join("Werdens Media")));
         assert_eq!(default_folder(PackageKind::Msi, None, &paths), None);
     }
 
@@ -3479,7 +3479,7 @@ mod tests {
         let system = tempfile::tempdir().unwrap();
         let victim = tempfile::NamedTempFile::new().unwrap();
         std::fs::write(victim.path(), b"keep me").unwrap();
-        std::os::unix::fs::symlink(victim.path(), system.path().join(".artcraft-launcher-write-test")).unwrap();
+        std::os::unix::fs::symlink(victim.path(), system.path().join(".werdenskantoor-write-test")).unwrap();
         assert_eq!(mac_applications_dir(system.path(), None), Some(system.path().to_path_buf()));
         assert_eq!(std::fs::read(victim.path()).unwrap(), b"keep me");
     }
@@ -3704,16 +3704,16 @@ mod tests {
         let old = record("0.5.0", PackageKind::PortableZip, dir.path().join("photocraft/photocraft.exe"), vec![], false);
         assert_eq!(is_occupied(Some(&old)), None);
 
-        let studio = CraftApp { name: "ArtCraft Studio", former_names: &["ArtCraft"], mac_bundle_name: Some("ArtCraft"), ..*app };
-        let dmg_asset = Asset { name: "ArtCraft_0.41.1_universal.dmg".into(), ..Default::default() };
+        let studio = CraftApp { name: "Werdens Media Studio", former_names: &["Werdens Media"], mac_bundle_name: Some("Werdens Media"), ..*app };
+        let dmg_asset = Asset { name: "Werdensmedia_0.41.1_universal.dmg".into(), ..Default::default() };
         assert_eq!(occupied(&studio, &dmg_asset, PackageKind::Dmg, None, None, &locations, &paths).unwrap(), None);
-        std::fs::create_dir(dir.path().join("ArtCraft.app")).unwrap();
-        assert_eq!(occupied(&studio, &dmg_asset, PackageKind::Dmg, None, None, &locations, &paths).unwrap(), Some(dir.path().join("ArtCraft.app")));
-        std::fs::remove_dir(dir.path().join("ArtCraft.app")).unwrap();
-        std::fs::create_dir(dir.path().join("ArtCraft Studio.app")).unwrap();
+        std::fs::create_dir(dir.path().join("Werdens Media.app")).unwrap();
+        assert_eq!(occupied(&studio, &dmg_asset, PackageKind::Dmg, None, None, &locations, &paths).unwrap(), Some(dir.path().join("Werdens Media.app")));
+        std::fs::remove_dir(dir.path().join("Werdens Media.app")).unwrap();
+        std::fs::create_dir(dir.path().join("Werdens Media Studio.app")).unwrap();
         assert_eq!(
             occupied(&studio, &dmg_asset, PackageKind::Dmg, None, None, &locations, &paths).unwrap(),
-            Some(dir.path().join("ArtCraft Studio.app"))
+            Some(dir.path().join("Werdens Media Studio.app"))
         );
     }
 
@@ -4121,7 +4121,7 @@ mod tests {
         let tree_style = dir.path().join("tree.tar.gz");
         tarball(
             &tree_style,
-            &["wordcraft-0.3.0-freebsd-x86_64/bin/wordcraft", "wordcraft-0.3.0-freebsd-x86_64/share/applications/ai.storyteller.wordcraft.desktop"],
+            &["wordcraft-0.3.0-freebsd-x86_64/bin/wordcraft", "wordcraft-0.3.0-freebsd-x86_64/share/applications/nl.werdensmedia.wordcraft.desktop"],
         );
         let flat_style = dir.path().join("flat.tar.gz");
         tarball(
@@ -4130,15 +4130,15 @@ mod tests {
                 "wordcraft-0.3.0-freebsd-x86_64/wordcraft",
                 "wordcraft-0.3.0-freebsd-x86_64/wordcraft-cli",
                 "wordcraft-0.3.0-freebsd-x86_64/README.md",
-                "wordcraft-0.3.0-freebsd-x86_64/ai.storyteller.wordcraft.desktop",
-                "wordcraft-0.3.0-freebsd-x86_64/ai.storyteller.wordcraft.png",
+                "wordcraft-0.3.0-freebsd-x86_64/nl.werdensmedia.wordcraft.desktop",
+                "wordcraft-0.3.0-freebsd-x86_64/nl.werdensmedia.wordcraft.png",
             ],
         );
         for file in [tree_style, flat_style] {
             let root = tree::unpack(app, &file, &dir.path().join("staging")).unwrap();
             let files = tree::files(&root).unwrap();
             assert!(files.contains(&PathBuf::from("bin/wordcraft")), "{files:?}");
-            assert!(files.contains(&PathBuf::from("share/applications/ai.storyteller.wordcraft.desktop")), "{files:?}");
+            assert!(files.contains(&PathBuf::from("share/applications/nl.werdensmedia.wordcraft.desktop")), "{files:?}");
             assert!(!files.iter().any(|f| f.ends_with("README.md")), "{files:?}");
         }
         let bad = dir.path().join("bad.tar.gz");
@@ -4282,7 +4282,7 @@ mod tests {
             &[
                 "wordcraft-0.3.0-linux-x86_64/bin/wordcraft",
                 "wordcraft-0.3.0-linux-x86_64/bin/wordcraft-cli",
-                "wordcraft-0.3.0-linux-x86_64/share/applications/ai.storyteller.wordcraft.desktop",
+                "wordcraft-0.3.0-linux-x86_64/share/applications/nl.werdensmedia.wordcraft.desktop",
             ],
         );
 
@@ -4290,7 +4290,7 @@ mod tests {
         let root = paths.apps().join("wordcraft");
         assert_eq!(bin, root.join("bin").join("wordcraft"));
         assert!(bin.is_file(), "the app's binary wasn't unpacked");
-        assert!(root.join("share/applications/ai.storyteller.wordcraft.desktop").is_file(), "share/ wasn't unpacked");
+        assert!(root.join("share/applications/nl.werdensmedia.wordcraft.desktop").is_file(), "share/ wasn't unpacked");
         assert!(
             !std::fs::read_dir(paths.apps()).unwrap().flatten().any(|e| e.file_name().to_string_lossy().starts_with(".wordcraft.new-")),
             "the staging folder was left behind"
@@ -4410,7 +4410,7 @@ mod tests {
         reg.set_size(2);
         reg.set_mode(0o644);
         reg.set_cksum();
-        b.append_data(&mut reg, "wordcraft-0.3.0-linux-x86_64/share/applications/ai.storyteller.wordcraft.desktop", &b"hi"[..]).unwrap();
+        b.append_data(&mut reg, "wordcraft-0.3.0-linux-x86_64/share/applications/nl.werdensmedia.wordcraft.desktop", &b"hi"[..]).unwrap();
         b.into_inner().unwrap().finish().unwrap();
         drop(std::io::stdout().flush());
 
@@ -4733,8 +4733,8 @@ mod tests {
         let app = CraftApp::by_id("wordcraft").unwrap();
         let root = tempfile::tempdir().unwrap();
         let data = root.path().join("share");
-        let desktop = data.join("applications/ai.storyteller.wordcraft.desktop");
-        let icon = data.join("icons/hicolor/128x128/apps/ai.storyteller.wordcraft.png");
+        let desktop = data.join("applications/nl.werdensmedia.wordcraft.desktop");
+        let icon = data.join("icons/hicolor/128x128/apps/nl.werdensmedia.wordcraft.png");
         let old = root.path().join("My Apps/wordcraft-0.2.0-linux-x86_64.AppImage");
         let new = root.path().join("My Apps/wordcraft-0.3.0-linux-x86_64.AppImage");
         std::fs::create_dir_all(new.parent().unwrap()).unwrap();
@@ -4745,7 +4745,7 @@ mod tests {
         assert_eq!(files, [icon.clone(), desktop.clone()]);
         let text = std::fs::read_to_string(&desktop).unwrap();
         assert!(text.contains("Exec=\"") && text.contains("My Apps/wordcraft-0.3.0-linux-x86_64.AppImage\" %F\n"), "{text}");
-        assert!(text.contains("Icon=ai.storyteller.wordcraft\n"));
+        assert!(text.contains("Icon=nl.werdensmedia.wordcraft\n"));
         assert!(std::fs::read(&icon).unwrap().starts_with(b"\x89PNG"));
         let rec = record("0.3.0", PackageKind::AppImage, new.clone(), files, false);
 
@@ -4787,7 +4787,7 @@ mod tests {
         let app = CraftApp::by_id("wordcraft").unwrap();
         let root = tempfile::tempdir().unwrap();
         let data = root.path().join("share");
-        let desktop = data.join("applications/ai.storyteller.wordcraft.desktop");
+        let desktop = data.join("applications/nl.werdensmedia.wordcraft.desktop");
         let program = root.path().join("wordcraft-0.3.0-linux-x86_64.AppImage");
         std::fs::write(&program, b"").unwrap();
 
@@ -4818,7 +4818,7 @@ mod tests {
         std::fs::write(&new_via_sym, b"").unwrap();
 
         let data = root.path().join("share");
-        let desktop = data.join("applications/ai.storyteller.wordcraft.desktop");
+        let desktop = data.join("applications/nl.werdensmedia.wordcraft.desktop");
         std::fs::create_dir_all(desktop.parent().unwrap()).unwrap();
         // Unmarked desktop entry written by AppRun using canonical `/var/home/...` path.
         let app_run_entry = format!("[Desktop Entry]\nType=Application\nName=WordCraft\nExec=\"{}\" %F\n", old_via_real.display());
@@ -4876,7 +4876,7 @@ mod tests {
             origin: None,
             installation: None,
         };
-        let app = artcraft_launcher_core::CraftApp::by_id("photocraft").unwrap();
+        let app = werdenskantoor_core::CraftApp::by_id("photocraft").unwrap();
         let available = available_kinds();
         if let Some(first) = available.first() {
             assert_eq!(choose_kinds(app, None, None, &[]).first(), Some(first));
@@ -4921,18 +4921,18 @@ mod tests {
             origin: None,
             installation: None,
         };
-        let app = artcraft_launcher_core::CraftApp::by_id("wordcraft").unwrap();
-        assert!(is_release_arch_package(app, &pacman("ai.storyteller.wordcraft")));
+        let app = werdenskantoor_core::CraftApp::by_id("wordcraft").unwrap();
+        assert!(is_release_arch_package(app, &pacman("nl.werdensmedia.wordcraft")));
         for aur in ["wordcraft", "wordcraft-bin", "wordcraft-git"] {
             assert!(!is_release_arch_package(app, &pacman(aur)), "{aur}");
         }
-        assert_eq!(managed_elsewhere_with(app, &pacman("ai.storyteller.wordcraft"), false, |_| None), None);
+        assert_eq!(managed_elsewhere_with(app, &pacman("nl.werdensmedia.wordcraft"), false, |_| None), None);
         assert_eq!(managed_elsewhere_with(app, &pacman("wordcraft-bin"), true, |_| None), None);
     }
 
     #[test]
     fn arch_packages_from_a_repository_are_updated_with_the_system() {
-        let app = artcraft_launcher_core::CraftApp::by_id("wordcraft").unwrap();
+        let app = werdenskantoor_core::CraftApp::by_id("wordcraft").unwrap();
         let hint = pacman_update_hint(app, "wordcraft-bin", Some("omarchy"));
         assert!(hint.starts_with("WordCraft was installed from the omarchy repository or the AUR (wordcraft-bin)."));
         assert!(hint.ends_with("or sudo pacman -Syu"));
@@ -4957,7 +4957,7 @@ mod tests {
             origin: None,
             installation: None,
         };
-        let app = artcraft_launcher_core::CraftApp::by_id("filmcraft").unwrap();
+        let app = werdenskantoor_core::CraftApp::by_id("filmcraft").unwrap();
         let installed = pacman("filmcraft-bin");
         assert!(managed_elsewhere_with(app, &installed, false, |_| None).is_some());
         assert_eq!(choose_kinds_with(app, Some(&installed), None, &[], &[], false), Vec::<PackageKind>::new());
@@ -4966,11 +4966,11 @@ mod tests {
 
     #[test]
     fn a_macos_build_installs_only_when_its_team_is_known() {
-        let sc = artcraft_launcher_core::CraftApp::by_id("solidcraft").unwrap();
+        let sc = werdenskantoor_core::CraftApp::by_id("solidcraft").unwrap();
         assert_eq!(choose_kinds_with(sc, None, None, &[], &[PackageKind::Dmg], false), [PackageKind::Dmg]);
-        let unsigned = artcraft_launcher_core::CraftApp { mac_team: None, ..*sc };
+        let unsigned = werdenskantoor_core::CraftApp { mac_team: None, ..*sc };
         assert_eq!(choose_kinds_with(&unsigned, None, None, &[], &[PackageKind::Dmg], false), Vec::<PackageKind>::new());
-        let photo = artcraft_launcher_core::CraftApp::by_id("photocraft").unwrap();
+        let photo = werdenskantoor_core::CraftApp::by_id("photocraft").unwrap();
         assert_eq!(choose_kinds_with(photo, None, None, &[], &[PackageKind::Dmg], false), [PackageKind::Dmg]);
     }
 
@@ -4987,11 +4987,11 @@ mod tests {
             origin: None,
             installation: None,
         };
-        let sc = artcraft_launcher_core::CraftApp::by_id("solidcraft").unwrap();
-        let old = flatpak("ai.storyteller.solvecraft");
-        assert_eq!(former_flatpak(sc, Some(&old)), Some("ai.storyteller.solvecraft"));
+        let sc = werdenskantoor_core::CraftApp::by_id("solidcraft").unwrap();
+        let old = flatpak("nl.werdensmedia.solvecraft");
+        assert_eq!(former_flatpak(sc, Some(&old)), Some("nl.werdensmedia.solvecraft"));
         assert_eq!(former_flatpak(sc, Some(&flatpak("io.tangencylabs.solidcraft"))), None);
-        assert_eq!(former_flatpak(sc, Some(&flatpak("ai.storyteller.cadcraft"))), None);
+        assert_eq!(former_flatpak(sc, Some(&flatpak("nl.werdensmedia.cadcraft"))), None);
         assert_eq!(former_flatpak(sc, None), None);
         let deb = Installed { source: InstallSource::Deb, ..old.clone() };
         assert_eq!(former_flatpak(sc, Some(&deb)), None);
@@ -5008,8 +5008,8 @@ mod tests {
             origin: None,
             installation: None,
         };
-        let app = artcraft_launcher_core::CraftApp::by_id("filmcraft").unwrap();
-        let installed = pacman("ai.storyteller.filmcraft");
+        let app = werdenskantoor_core::CraftApp::by_id("filmcraft").unwrap();
+        let installed = pacman("nl.werdensmedia.filmcraft");
         assert_eq!(managed_elsewhere_with(app, &installed, false, |_| None), None);
         assert_eq!(choose_kinds_with(app, Some(&installed), None, &[], &[], true), vec![PackageKind::ArchPkg]);
         assert_eq!(choose_kinds_with(app, Some(&installed), None, &[], &[PackageKind::ArchPkg], false), vec![PackageKind::ArchPkg]);
@@ -5017,12 +5017,12 @@ mod tests {
 
     #[test]
     fn flatpark_flatpaks_are_externally_managed_and_not_updated_via_bundle() {
-        let app = artcraft_launcher_core::CraftApp::by_id("photocraft").unwrap();
+        let app = werdenskantoor_core::CraftApp::by_id("photocraft").unwrap();
         let flatpark_installed = Installed {
             version: version::parse("0.19.0"),
             source: InstallSource::Flatpak,
-            location: "ai.storyteller.photocraft".into(),
-            package: Some("ai.storyteller.photocraft".into()),
+            location: "nl.werdensmedia.photocraft".into(),
+            package: Some("nl.werdensmedia.photocraft".into()),
             externally_managed: true,
             origin: Some("flatpark".into()),
             installation: Some("user".into()),
@@ -5032,7 +5032,7 @@ mod tests {
         let hint = managed_elsewhere_with(app, &flatpark_installed, false, |_| None);
         assert_eq!(
             hint.as_deref(),
-            Some("PhotoCraft was installed from a Flatpak repository. Update it with flatpak update --user ai.storyteller.photocraft")
+            Some("PhotoCraft was installed from a Flatpak repository. Update it with flatpak update --user nl.werdensmedia.photocraft")
         );
         // During uninstall, managed_elsewhere returns None so it can be removed
         assert_eq!(managed_elsewhere_with(app, &flatpark_installed, true, |_| None), None);
@@ -5041,8 +5041,8 @@ mod tests {
         let former_installed = Installed {
             version: version::parse("0.19.0"),
             source: InstallSource::Flatpak,
-            location: "ai.storyteller.photocraft-old".into(),
-            package: Some("ai.storyteller.photocraft-old".into()),
+            location: "nl.werdensmedia.photocraft-old".into(),
+            package: Some("nl.werdensmedia.photocraft-old".into()),
             externally_managed: true,
             origin: Some("flatpark".into()),
             installation: Some("system".into()),
@@ -5050,14 +5050,14 @@ mod tests {
         let hint_former = managed_elsewhere_with(app, &former_installed, false, |_| None);
         assert_eq!(
             hint_former.as_deref(),
-            Some("PhotoCraft was installed from a Flatpak repository. Update it with flatpak update --system ai.storyteller.photocraft-old")
+            Some("PhotoCraft was installed from a Flatpak repository. Update it with flatpak update --system nl.werdensmedia.photocraft-old")
         );
 
         let bundle_installed = Installed {
             version: version::parse("0.19.0"),
             source: InstallSource::Flatpak,
-            location: "ai.storyteller.photocraft".into(),
-            package: Some("ai.storyteller.photocraft".into()),
+            location: "nl.werdensmedia.photocraft".into(),
+            package: Some("nl.werdensmedia.photocraft".into()),
             externally_managed: false,
             origin: Some("photocraft-origin".into()),
             installation: Some("user".into()),
@@ -5070,16 +5070,16 @@ mod tests {
     #[test]
     #[cfg(target_os = "linux")]
     fn update_flatpak_app_respects_cancellation() {
-        let app = artcraft_launcher_core::CraftApp::by_id("photocraft").unwrap();
+        let app = werdenskantoor_core::CraftApp::by_id("photocraft").unwrap();
         let stop = Stop::default();
         stop.cancel();
         let mut phase = |_| ();
-        assert_eq!(linux::update_flatpak_app(app, "ai.storyteller.photocraft", Some("user"), None, &stop, &mut phase), Err(CANCELLED.into()));
+        assert_eq!(linux::update_flatpak_app(app, "nl.werdensmedia.photocraft", Some("user"), None, &stop, &mut phase), Err(CANCELLED.into()));
     }
 
     #[test]
     fn unavailable_arch_package_not_selected_for_new_install() {
-        let app = artcraft_launcher_core::CraftApp::by_id("filmcraft").unwrap();
+        let app = werdenskantoor_core::CraftApp::by_id("filmcraft").unwrap();
         assert_eq!(choose_kinds_with(app, None, None, &[PackageKind::ArchPkg], &[], true), Vec::<PackageKind>::new());
         assert_eq!(choose_kinds_with(app, None, None, &[PackageKind::ArchPkg], &[], false), Vec::<PackageKind>::new());
         assert_eq!(choose_kinds_with(app, None, None, &[PackageKind::ArchPkg], &[PackageKind::ArchPkg], false), vec![PackageKind::ArchPkg]);
@@ -5272,11 +5272,11 @@ mod tests {
 
     #[cfg(target_os = "macos")]
     mod macos_checks {
-        use artcraft_launcher_core::{SUITE, version};
+        use werdenskantoor_core::{SUITE, version};
 
         use super::macos::{Expect, install_dmg, signed_by};
         use super::*;
-        use artcraft_launcher_core::catalog::ARTCRAFT_TEAM_ID as TEAM_ID;
+        use werdenskantoor_core::catalog::WERDENSMEDIA_TEAM_ID as TEAM_ID;
 
         fn photocraft() -> &'static CraftApp {
             SUITE.iter().find(|a| a.id == "photocraft").unwrap()
@@ -5291,7 +5291,7 @@ mod tests {
                 contents.join("Info.plist"),
                 format!(
                     "<?xml version=\"1.0\" encoding=\"UTF-8\"?><plist version=\"1.0\"><dict>\
-                     <key>CFBundleIdentifier</key><string>ai.storyteller.photocraft</string>\
+                     <key>CFBundleIdentifier</key><string>nl.werdensmedia.photocraft</string>\
                      <key>CFBundleExecutable</key><string>PhotoCraft</string>\
                      <key>CFBundleShortVersionString</key><string>{version}</string></dict></plist>"
                 ),
@@ -5366,7 +5366,7 @@ mod tests {
             let dir = tempfile::tempdir().unwrap();
             let placed = bundle(dir.path(), "0.5.0");
             let plist = placed.join("Contents/Info.plist");
-            let unrelated = std::fs::read_to_string(&plist).unwrap().replace("ai.storyteller.photocraft", "com.example.other");
+            let unrelated = std::fs::read_to_string(&plist).unwrap().replace("nl.werdensmedia.photocraft", "com.example.other");
             std::fs::write(&plist, &unrelated).unwrap();
             let image = dmg(dir.path(), "0.6.0");
             let result =
@@ -5475,7 +5475,7 @@ mod tests {
         }
 
         /// A real release passes. Run with `CRAFT_APP=/path/to/PhotoCraft.app cargo test -p
-        /// artcraft-launcher-native -- --ignored a_real_craft_app`.
+        /// werdenskantoor-native -- --ignored a_real_craft_app`.
         #[test]
         #[ignore = "needs a Craft App from a real release"]
         fn a_real_craft_app_carries_the_teams_signature() {
@@ -5532,7 +5532,7 @@ mod shared_selection_cleanup_tests {
         let version = "1.0.0-nightly.20261120.1.1.gabcdefabcdef";
         let fp = nightly_package_record(adapter, PackageKind::Flatpak, version).unwrap();
         assert_eq!(fp.kind, PackageKind::Flatpak);
-        assert_eq!(fp.path, PathBuf::from("ai.storyteller.photocraft.nightly"));
+        assert_eq!(fp.path, PathBuf::from("nl.werdensmedia.photocraft.nightly"));
         assert!(!fp.needs_root);
         assert!(fp.files.is_empty());
         for kind in [PackageKind::Deb, PackageKind::Rpm, PackageKind::ArchPkg] {
@@ -5559,7 +5559,7 @@ mod shared_selection_cleanup_tests {
     #[test]
     fn install_linux_nightly_package_persists_pending_op_on_commit_failure_and_clears_on_success() {
         let temp = tempfile::tempdir().unwrap();
-        let paths = Paths::under(&temp.path().canonicalize().unwrap()).for_channel(artcraft_launcher_core::nightly::InstallChannel::Nightly);
+        let paths = Paths::under(&temp.path().canonicalize().unwrap()).for_channel(werdenskantoor_core::nightly::InstallChannel::Nightly);
         let adapter = crate::nightly_profile::Adapter::PhotoCraftLinuxV1;
         let version = "1.0.0-nightly.20261120.1.1.gabcdefabcdef";
 

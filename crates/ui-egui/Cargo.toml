@@ -1,6 +1,6 @@
 [package]
-name = "artcraft-launcher-ui-egui"
-description = "ArtCraft Launcher's egui interface, shared by the desktop and web builds"
+name = "werdenskantoor-ui-egui"
+description = "Werdens Kantoor's egui interface, shared by the desktop and web builds"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
@@ -11,7 +11,7 @@ publish = false
 workspace = true
 
 [dependencies]
-artcraft-launcher-core = { workspace = true }
+werdenskantoor-core = { workspace = true }
 egui = { workspace = true }
 egui_extras = { workspace = true, features = ["image", "svg"] }
 # webp: the Extensions thumbnails craft.ing serves are WebP.
@@ -56,4 +56,4 @@ epaint_default_fonts = "0.37"
 # Test infrastructure only (never a normal or wasm dependency): Developer Builds UI tests driven by
 # a real Native backend's events through its `test-support` bridge.
 [target.'cfg(not(target_arch = "wasm32"))'.dev-dependencies]
-artcraft-launcher-native = { workspace = true, features = ["test-support"] }
+werdenskantoor-native = { workspace = true, features = ["test-support"] }

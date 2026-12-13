@@ -11,7 +11,7 @@ use std::path::Path;
 // can briefly inherit one until exec closes CLOEXEC descriptors. Run each probe in its own
 // test process, still with its real worker/child-process boundaries and all assertions.
 fn isolated_probe(name: &str) -> bool {
-    const ISOLATED: &str = "ARTCRAFT_REVIEW_ISOLATED_PROBE";
+    const ISOLATED: &str = "WERDENSMEDIA_REVIEW_ISOLATED_PROBE";
     if std::env::var(ISOLATED).as_deref() == Ok(name) {
         return false;
     }
@@ -59,7 +59,7 @@ fn assert_writes_denied(directory: &Path) {
 }
 
 fn fresh_backend(paths: &Paths) -> NativeBackend {
-    let mut backend = NativeBackend::with_paths(artcraft_launcher_core::nightly::InstallChannel::Nightly, || {}, paths.clone());
+    let mut backend = NativeBackend::with_paths(werdenskantoor_core::nightly::InstallChannel::Nightly, || {}, paths.clone());
     backend.spawn = Arc::new(|task| task());
     let deadline = Instant::now() + Duration::from_secs(5);
     while backend.shared.detecting.load(Ordering::SeqCst) {
@@ -91,7 +91,7 @@ fn review_probe_abrupt_replace_can_restart_with_old_record() {
     if isolated_probe("review_probe_abrupt_replace_can_restart_with_old_record") {
         return;
     }
-    const CHILD_ROOT: &str = "ARTCRAFT_LAUNCHER_REVIEW_CRASH_TEST_ROOT";
+    const CHILD_ROOT: &str = "WERDENSKANTOOR_REVIEW_CRASH_TEST_ROOT";
     if let Some(root) = std::env::var_os(CHILD_ROOT) {
         let root = std::path::PathBuf::from(root);
         let paths = paths(&root);
@@ -243,8 +243,8 @@ fn synthetic_update(
 fn run_review_child(test: &str, root: &Path, phase: &str) {
     let status = std::process::Command::new(std::env::current_exe().unwrap())
         .args(["--exact", &format!("backend::nightly_review_tests::{test}"), "--nocapture"])
-        .env("ARTCRAFT_REVIEW_MATRIX_ROOT", root)
-        .env("ARTCRAFT_REVIEW_MATRIX_PHASE", phase)
+        .env("WERDENSMEDIA_REVIEW_MATRIX_ROOT", root)
+        .env("WERDENSMEDIA_REVIEW_MATRIX_PHASE", phase)
         .status()
         .unwrap();
     assert_eq!(status.code(), Some(47), "child must exit at the actual boundary, without Rust unwinding");
@@ -262,7 +262,7 @@ fn review_probe_preplan_interruptions_keep_one_preparation_and_restart() {
     if isolated_probe("review_probe_preplan_interruptions_keep_one_preparation_and_restart") {
         return;
     }
-    if let Some(root) = std::env::var_os("ARTCRAFT_REVIEW_MATRIX_ROOT") {
+    if let Some(root) = std::env::var_os("WERDENSMEDIA_REVIEW_MATRIX_ROOT") {
         let root = std::path::PathBuf::from(root);
         let paths = paths(&root);
         let backend = fresh_backend(&paths);
@@ -295,11 +295,11 @@ fn review_probe_after_commit_and_cleanup_exit_keep_committed_authority() {
     if isolated_probe("review_probe_after_commit_and_cleanup_exit_keep_committed_authority") {
         return;
     }
-    if let Some(root) = std::env::var_os("ARTCRAFT_REVIEW_MATRIX_ROOT") {
+    if let Some(root) = std::env::var_os("WERDENSMEDIA_REVIEW_MATRIX_ROOT") {
         let root = std::path::PathBuf::from(root);
         let paths = paths(&root);
         let backend = fresh_backend(&paths);
-        let phase = std::env::var("ARTCRAFT_REVIEW_MATRIX_PHASE").unwrap();
+        let phase = std::env::var("WERDENSMEDIA_REVIEW_MATRIX_PHASE").unwrap();
         if phase == "stage-removed" {
             REVIEW_AFTER_STAGE_REMOVED.with(|hook| *hook.borrow_mut() = Some(Box::new(|| std::process::exit(47))));
         }
@@ -335,7 +335,7 @@ fn review_probe_uninstall_exit_after_commit_keeps_uninstalled_state() {
     if isolated_probe("review_probe_uninstall_exit_after_commit_keeps_uninstalled_state") {
         return;
     }
-    if let Some(root) = std::env::var_os("ARTCRAFT_REVIEW_MATRIX_ROOT") {
+    if let Some(root) = std::env::var_os("WERDENSMEDIA_REVIEW_MATRIX_ROOT") {
         let root = std::path::PathBuf::from(root);
         let paths = paths(&root);
         let lease = crate::nightly_transaction::Lease::acquire(&paths, ADAPTER).unwrap();
@@ -372,7 +372,7 @@ fn review_probe_preexisting_backend_reloads_new_record_and_preserves_other_apps(
         path: temp.path().join("other-app/program"),
         files: vec![],
         version: "2.0.0".into(),
-        kind: artcraft_launcher_core::PackageKind::AppImage,
+        kind: werdenskantoor_core::PackageKind::AppImage,
         installed_at: 1,
         needs_root: false,
     };
@@ -495,7 +495,7 @@ fn review_probe_unregistered_manifest_scratch_exit_is_preserved_and_retry_is_act
     if isolated_probe(TEST) {
         return;
     }
-    if let Some(root) = std::env::var_os("ARTCRAFT_REVIEW_MATRIX_ROOT") {
+    if let Some(root) = std::env::var_os("WERDENSMEDIA_REVIEW_MATRIX_ROOT") {
         let paths = paths(&std::path::PathBuf::from(root));
         let backend = fresh_backend(&paths);
         REVIEW_AFTER_MANIFEST_SCRATCH_CREATED.with(|hook| *hook.borrow_mut() = Some(Box::new(|| std::process::exit(47))));
@@ -567,7 +567,7 @@ fn nested_install_with_action(
         files: payload.iter().map(|(path, _)| root.join(path)).collect(),
         version: if previous.is_some() { "1.0.0-nightly.20261122.123456.1.gabcdefabcdef" } else { "1.0.0-nightly.20261121.123456.1.gabcdefabcdef" }
             .into(),
-        kind: artcraft_launcher_core::PackageKind::PortableZip,
+        kind: werdenskantoor_core::PackageKind::PortableZip,
         installed_at: 1,
         needs_root: false,
     };
@@ -612,9 +612,9 @@ fn review_probe_nested_unmoved_parents_restore_fresh_and_update_after_real_exit(
     if isolated_probe(TEST) {
         return;
     }
-    if let Some(root) = std::env::var_os("ARTCRAFT_REVIEW_MATRIX_ROOT") {
+    if let Some(root) = std::env::var_os("WERDENSMEDIA_REVIEW_MATRIX_ROOT") {
         let paths = paths(&std::path::PathBuf::from(root));
-        let fresh = std::env::var("ARTCRAFT_REVIEW_MATRIX_PHASE").unwrap() == "fresh-root";
+        let fresh = std::env::var("WERDENSMEDIA_REVIEW_MATRIX_PHASE").unwrap() == "fresh-root";
         let _ = nested_install(&paths, true, Some(if fresh { Checkpoint::RootReserved } else { Checkpoint::BackupsSaved }), true, false);
         panic!("nested exit boundary not reached");
     }
@@ -801,7 +801,7 @@ fn review_startup_refresh_reports_each_apps_own_failure() {
     std::fs::write(paths.manifest(), b"{ unreadable").unwrap();
     let backend = fresh_backend(&paths);
     let platform = backend.platform.unwrap();
-    let expected: Vec<&str> = artcraft_launcher_core::hosted_catalog::apps()
+    let expected: Vec<&str> = werdenskantoor_core::hosted_catalog::apps()
         .iter()
         .filter(|app| app.has_separate_nightly_channel() && app.runs_on(platform.os))
         .filter(|app| crate::nightly_profile::for_app(app, platform).is_ok())

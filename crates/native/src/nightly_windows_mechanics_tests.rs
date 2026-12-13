@@ -5,8 +5,8 @@ use crate::nightly_fs::Dir;
 use crate::nightly_profile::Adapter;
 use crate::nightly_transaction::{self, Checkpoint, Lease};
 use crate::paths::Paths;
-use artcraft_launcher_core::PackageKind;
-use artcraft_launcher_core::nightly::InstallChannel;
+use werdenskantoor_core::PackageKind;
+use werdenskantoor_core::nightly::InstallChannel;
 use std::path::Path;
 
 const APP: &str = "photocraft";
@@ -140,8 +140,8 @@ fn common_removal_partial_error_restores_owned_files_then_retries_and_cleans() {
 #[test]
 fn common_removal_recovers_native_process_exit_before_and_after_commit() {
     const TEST: &str = "nightly_windows_mechanics_tests::common_removal_recovers_native_process_exit_before_and_after_commit";
-    const ROOT: &str = "ARTCRAFT_WINDOWS_MECHANICS_ROOT";
-    const PHASE: &str = "ARTCRAFT_WINDOWS_MECHANICS_PHASE";
+    const ROOT: &str = "WERDENSMEDIA_WINDOWS_MECHANICS_ROOT";
+    const PHASE: &str = "WERDENSMEDIA_WINDOWS_MECHANICS_PHASE";
     if let Some(root) = std::env::var_os(ROOT) {
         let paths = Paths::under(Path::new(&root)).for_channel(InstallChannel::Nightly);
         let lease = Lease::acquire(&paths, ADAPTER).unwrap();
@@ -189,7 +189,7 @@ fn removal_accepts_the_record_the_portable_installer_produces_with_ordinary_path
     // Ordinary drive-letter Paths, as the launcher builds them; the installer canonicalizes.
     let paths = Paths::under(temp.path()).for_channel(InstallChannel::Nightly);
     assert!(!paths.apps().to_string_lossy().starts_with(r"\\?\"));
-    let app = artcraft_launcher_core::CraftApp::by_id(APP).unwrap();
+    let app = werdenskantoor_core::CraftApp::by_id(APP).unwrap();
     let file = crate::portable::tests::archive(
         temp.path(),
         "synthetic-nightly.zip",

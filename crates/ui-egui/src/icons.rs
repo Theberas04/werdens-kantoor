@@ -2,15 +2,15 @@
 
 use egui::ImageSource;
 
-/// The 128 px icon of a Craft App ([`catalog::app_icon_png`](artcraft_launcher_core::catalog::app_icon_png)).
+/// The 128 px icon of a Craft App ([`catalog::app_icon_png`](werdenskantoor_core::catalog::app_icon_png)).
 pub fn app(id: &str) -> Option<ImageSource<'static>> {
-    let png = artcraft_launcher_core::catalog::app_icon_png(id)?;
+    let png = werdenskantoor_core::catalog::app_icon_png(id)?;
     let revision = icon_revision(id);
     Some(ImageSource::Bytes { uri: format!("bytes://app-icons/{id}/{revision}.png").into(), bytes: png.into() })
 }
 
 fn icon_revision(id: &str) -> &'static str {
-    artcraft_launcher_core::hosted_catalog::metadata(id).map_or("bundled", |m| m.icon_sha256.as_str())
+    werdenskantoor_core::hosted_catalog::metadata(id).map_or("bundled", |m| m.icon_sha256.as_str())
 }
 
 pub(crate) fn custom(ctx: &egui::Context, id: &str) -> Option<egui::TextureHandle> {
@@ -66,17 +66,17 @@ fn desaturate(pixels: &mut [u8]) {
     }
 }
 
-/// The ArtCraft wordmark, as supplied: dark ink for light backgrounds, white for dark ones.
-/// An ArtCraft trademark, not covered by the MIT/Apache license (`docs/brand/LICENSE-brand.txt`).
-pub fn artcraft_logo(dark_background: bool) -> ImageSource<'static> {
+/// The Werdens Media wordmark, as supplied: dark ink for light backgrounds, white for dark ones.
+/// An Werdens Media trademark, not covered by the MIT/Apache license (`docs/brand/LICENSE-brand.txt`).
+pub fn werdensmedia_logo(dark_background: bool) -> ImageSource<'static> {
     if dark_background {
-        egui::include_image!("../../../docs/brand/artcraft-logo-white.svg")
+        egui::include_image!("../../../docs/brand/werdensmedia-logo-white.svg")
     } else {
-        egui::include_image!("../../../docs/brand/artcraft-logo.svg")
+        egui::include_image!("../../../docs/brand/werdensmedia-logo.svg")
     }
 }
 
-/// A part of the ArtCraft logo in white, for tinting (`assets/logo-parts/README.md`).
+/// A part of the Werdens Media logo in white, for tinting (`assets/logo-parts/README.md`).
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum LogoPart {
     /// The "A" alone, in the mark's square view box.
@@ -87,7 +87,7 @@ pub enum LogoPart {
     WordmarkLetters,
 }
 
-/// The picture of `part`. ArtCraft trademarks, like [`artcraft_logo`].
+/// The picture of `part`. Werdens Media trademarks, like [`werdensmedia_logo`].
 pub fn logo_part(part: LogoPart) -> ImageSource<'static> {
     match part {
         LogoPart::A => egui::include_image!("../../../assets/logo-parts/a.svg"),
@@ -96,8 +96,8 @@ pub fn logo_part(part: LogoPart) -> ImageSource<'static> {
     }
 }
 
-/// The ArtCraft wordmark's width / height (its SVG view box: 1038.05 × 108).
-pub const ARTCRAFT_LOGO_ASPECT: f32 = 1038.05 / 108.0;
+/// The Werdens Media wordmark's width / height (its SVG view box: 1038.05 × 108).
+pub const WERDENSMEDIA_LOGO_ASPECT: f32 = 1038.05 / 108.0;
 
 /// A social service's logo (Simple Icons, white, for tinting), by its name in `catalog::SOCIAL`.
 pub fn social(service: &str) -> Option<ImageSource<'static>> {
@@ -168,20 +168,20 @@ pub(crate) fn platform(name: &str) -> Option<ImageSource<'static>> {
     })
 }
 
-/// The ArtCraft "A" mark in blue, as supplied: the launcher's app icon and getartcraft.com's favicon.
-pub fn artcraft_mark() -> ImageSource<'static> {
-    egui::include_image!("../../../docs/brand/artcraft-mark.svg")
+/// The Werdens Media "A" mark in blue, as supplied: the launcher's app icon and github.com/Theberas04/werdens-kantoor's favicon.
+pub fn werdensmedia_mark() -> ImageSource<'static> {
+    egui::include_image!("../../../docs/brand/werdensmedia-mark.svg")
 }
 
 fn nightly_icon_revision(id: &str) -> &'static str {
-    artcraft_launcher_core::hosted_catalog::metadata(id).and_then(|m| m.nightly_icon_sha256.as_deref()).unwrap_or("bundled")
+    werdenskantoor_core::hosted_catalog::metadata(id).and_then(|m| m.nightly_icon_sha256.as_deref()).unwrap_or("bundled")
 }
 
 /// Deep-background nightly artwork: prefers the signed hosted catalog's nightly icon from
-/// `getartcraft.com/launcher-nightly-icons/`, falling back to bundled artwork for offline use.
+/// `github.com/Theberas04/werdens-kantoor/launcher-nightly-icons/`, falling back to bundled artwork for offline use.
 /// Community or future unknown brands retain their supplied artwork, never a runtime tint.
 fn nightly_app(id: &str) -> Option<ImageSource<'static>> {
-    if let Some(png) = artcraft_launcher_core::hosted_catalog::nightly_icon(id) {
+    if let Some(png) = werdenskantoor_core::hosted_catalog::nightly_icon(id) {
         let revision = nightly_icon_revision(id);
         return Some(ImageSource::Bytes { uri: format!("bytes://nightly-icons/{id}/{revision}.png").into(), bytes: png.into() });
     }
@@ -203,7 +203,7 @@ fn nightly_app(id: &str) -> Option<ImageSource<'static>> {
         "texturecraft" => egui::include_image!("../../../assets/nightly-icons/texturecraft.png"),
         "materialcraft" => egui::include_image!("../../../assets/nightly-icons/materialcraft.png"),
         "craft-anything" => egui::include_image!("../../../assets/nightly-icons/craft-anything.png"),
-        artcraft_launcher_core::catalog::LAUNCHER_ID => egui::include_image!("../../../assets/nightly-icons/artcraft-launcher.png"),
+        werdenskantoor_core::catalog::LAUNCHER_ID => egui::include_image!("../../../assets/nightly-icons/werdenskantoor.png"),
         _ => return app(id),
     })
 }

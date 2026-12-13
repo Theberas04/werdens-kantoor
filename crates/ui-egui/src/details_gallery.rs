@@ -6,7 +6,7 @@
 //! columns end on the same line. The layout is a pure function of the count and the width
 //! ([`bento`]), so it is tested without a window.
 
-use artcraft_launcher_core::details::AppDetails;
+use werdenskantoor_core::details::AppDetails;
 use egui::{CornerRadius, Id, Rect, Sense, Stroke, Ui, pos2, vec2};
 
 use crate::app::LauncherUi;

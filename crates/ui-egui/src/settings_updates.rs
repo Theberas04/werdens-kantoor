@@ -5,8 +5,8 @@
 //! The card beside the page shows only what the launcher's published releases say. It is left
 //! out when the running version's release is not known, so nothing is invented.
 
-use artcraft_launcher_core::catalog::{LAUNCHER, LAUNCHER_ID};
-use artcraft_launcher_core::protocol::Command;
+use werdenskantoor_core::catalog::{LAUNCHER, LAUNCHER_ID};
+use werdenskantoor_core::protocol::Command;
 use egui::{RichText, Ui};
 
 use crate::app::LauncherUi;
@@ -103,7 +103,7 @@ impl LauncherUi {
 
         group_heading(ui, tl!("Launcher"));
         rows_card(ui, |ui| {
-            let name = format!("ArtCraft Launcher {}", env!("CARGO_PKG_VERSION"));
+            let name = format!("Werdens Kantoor {}", env!("CARGO_PKG_VERSION"));
             let status = self.launcher_check_status();
             setting_row(ui, &name, &status, |ui, _| {
                 let busy = self.checking;
@@ -143,7 +143,7 @@ impl LauncherUi {
     /// The card beside Updates: the running version's release, with its date and notes. Returns
     /// `false`, drawing nothing, until that release is known.
     pub(crate) fn settings_whats_new_card(&mut self, ui: &mut Ui) -> bool {
-        let running = artcraft_launcher_core::version::parse(env!("CARGO_PKG_VERSION"));
+        let running = werdenskantoor_core::version::parse(env!("CARGO_PKG_VERSION"));
         let Some(release) = self
             .version_lists
             .get(LAUNCHER_ID)

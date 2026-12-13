@@ -9,7 +9,7 @@
 //! - No text is lost. A mark with no partner (`**` with no closing `**`) stays as plain text.
 //! - A link is only clickable when [`safe_web_link`] accepts it; otherwise its text shows alone.
 
-use artcraft_launcher_core::release::safe_web_link;
+use werdenskantoor_core::release::safe_web_link;
 use egui::{Color32, RichText, Ui};
 
 use crate::theme::{self, Tokens};

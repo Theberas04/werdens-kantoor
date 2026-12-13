@@ -1,7 +1,7 @@
 //! The Craft app tiles of the Extensions storefront: one per Craft app that listings work with.
 //! Pressing a tile sets that filter, as the Filters popover does, so a tile changes nothing it
 //! cannot.
-use artcraft_launcher_core::extensions::Listing;
+use werdenskantoor_core::extensions::Listing;
 use egui::Ui;
 
 use super::Extensions;
@@ -71,7 +71,7 @@ struct AppTile<'a> {
 /// the results filter matches it. Pressing a tile keeps the filters that chose `visible`, so the
 /// count is what pressing it shows.
 fn app_tiles<'a>(visible: &[&'a Listing]) -> Vec<AppTile<'a>> {
-    let mut tiles: Vec<_> = artcraft_launcher_core::SUITE
+    let mut tiles: Vec<_> = werdenskantoor_core::SUITE
         .iter()
         .filter_map(|app| {
             let named = |host: &str| app.name.eq_ignore_ascii_case(host);
@@ -107,7 +107,7 @@ impl Extensions {
 
 #[cfg(test)]
 mod tests {
-    use artcraft_launcher_core::extensions::Compatibility;
+    use werdenskantoor_core::extensions::Compatibility;
 
     use super::*;
 

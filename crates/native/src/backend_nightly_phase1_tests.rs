@@ -4,11 +4,11 @@ use crate::nightly_lookup::{self, Outcome};
 
 fn fixture() -> (tempfile::TempDir, Arc<Shared>, Paths, Platform) {
     let temp = tempfile::tempdir().unwrap();
-    let paths = Paths::under(&temp.path().canonicalize().unwrap()).for_channel(artcraft_launcher_core::nightly::InstallChannel::Nightly);
+    let paths = Paths::under(&temp.path().canonicalize().unwrap()).for_channel(werdenskantoor_core::nightly::InstallChannel::Nightly);
     let mut shared = tests::shared();
-    shared.channel = artcraft_launcher_core::nightly::InstallChannel::Nightly;
+    shared.channel = werdenskantoor_core::nightly::InstallChannel::Nightly;
     shared.options.lock().unwrap().nightly_enabled = true;
-    (temp, Arc::new(shared), paths, Platform { os: Os::Linux, arch: artcraft_launcher_core::Arch::X64 })
+    (temp, Arc::new(shared), paths, Platform { os: Os::Linux, arch: werdenskantoor_core::Arch::X64 })
 }
 fn app() -> &'static CraftApp {
     CraftApp::by_id("photocraft").unwrap()
@@ -112,7 +112,7 @@ fn actual_backend_fresh_off_schedules_nothing_and_later_off_cancels_queued_sweep
     // The signed catalog sweep schedules the whole due roster, but withdrawing consent
     // before the worker starts still prevents every lookup and verified promotion.
     let state = shared.nightly_state.lock().unwrap();
-    let attempted: Vec<_> = artcraft_launcher_core::hosted_catalog::apps()
+    let attempted: Vec<_> = werdenskantoor_core::hosted_catalog::apps()
         .iter()
         .filter(|app| app.has_separate_nightly_channel() && app.runs_on(platform.os))
         .filter(|app| state.record(&nightly_lookup::key(app, platform)).attempted_at.is_some())
@@ -255,7 +255,7 @@ fn unreadable_existing_metadata_blocks_restart_without_replacement_until_valid_r
         "fixture must run as an ordinary owner, like Launcher"
     );
     let mut restarted = tests::shared();
-    restarted.channel = artcraft_launcher_core::nightly::InstallChannel::Nightly;
+    restarted.channel = werdenskantoor_core::nightly::InstallChannel::Nightly;
     restarted.options.lock().unwrap().nightly_enabled = true;
     *restarted.nightly_state.get_mut().unwrap() = nightly_lookup::State::load(&paths);
     let restarted = Arc::new(restarted);
@@ -289,19 +289,19 @@ fn unreadable_existing_metadata_blocks_restart_without_replacement_until_valid_r
 #[test]
 fn catalog_verified_nightly_publishes_the_same_install_gate_with_feed_origin() {
     let (_temp, shared, paths, platform) = fixture();
-    finish_nightly_result(app(), platform, 0, Outcome::Verified(Box::new(nightly_lookup::tests::verified(20))), Origin::ArtCraftApi, &shared, &paths);
+    finish_nightly_result(app(), platform, 0, Outcome::Verified(Box::new(nightly_lookup::tests::verified(20))), Origin::WerdensmediaApi, &shared, &paths);
     let events = shared.events.lock().unwrap();
     assert!(
         events
             .iter()
-            .any(|event| matches!(event, Event::Latest {app, latest: LatestRelease::Found(_), from: Origin::ArtCraftApi} if app == "photocraft"))
+            .any(|event| matches!(event, Event::Latest {app, latest: LatestRelease::Found(_), from: Origin::WerdensmediaApi} if app == "photocraft"))
     );
     assert!(events.iter().any(|event| matches!(event, Event::Installable { app, installable: true } if app == "photocraft")));
 }
 
 #[test]
 fn nightly_catalog_fetches_one_signed_snapshot_and_reverifies_held_cache() {
-    use artcraft_launcher_core::hosted_catalog::{BUILD_CATALOG_SIG, BUILD_CATALOG_TOML, CATALOG_URL, SIGNATURE_URL};
+    use werdenskantoor_core::hosted_catalog::{BUILD_CATALOG_SIG, BUILD_CATALOG_TOML, CATALOG_URL, SIGNATURE_URL};
     let (_temp, _shared, paths, _) = fixture();
     let http = Http::new().unwrap();
     let throttle = Mutex::new(FeedThrottle::new());
@@ -327,7 +327,7 @@ fn nightly_catalog_fetches_one_signed_snapshot_and_reverifies_held_cache() {
 
 #[test]
 fn nightly_catalog_fetch_stops_before_signature_if_consent_is_withdrawn() {
-    use artcraft_launcher_core::hosted_catalog::{BUILD_CATALOG_TOML, CATALOG_URL};
+    use werdenskantoor_core::hosted_catalog::{BUILD_CATALOG_TOML, CATALOG_URL};
     let (_temp, _shared, paths, _) = fixture();
     let http = Http::new().unwrap();
     let throttle = Mutex::new(FeedThrottle::new());
@@ -387,7 +387,7 @@ fn real_sweep_lists_catalog_even_when_the_github_budget_is_spent() {
     assert!(state.record(&nightly_lookup::key(app(), platform)).complete, "cached verified candidate still completes after quota refusal");
     assert!(state.record(&nightly_lookup::key(app(), platform)).attempted_at.is_some());
     let events = shared.events.lock().unwrap();
-    assert!(events.iter().any(|e| matches!(e,Event::Latest {app,from:Origin::ArtCraftApi,latest:LatestRelease::Found(_)} if app=="photocraft")));
+    assert!(events.iter().any(|e| matches!(e,Event::Latest {app,from:Origin::WerdensmediaApi,latest:LatestRelease::Found(_)} if app=="photocraft")));
     assert!(events.iter().any(|e| matches!(e, Event::CheckFinished { source: Source::Feed, .. })));
 }
 
@@ -464,12 +464,12 @@ fn persisted_absence_replays_the_live_ui_contract_only_while_fresh_and_consented
     assert!(!events.iter().any(|event| matches!(event, Event::Latest { .. })), "first opt-in must not promote saved answers");
 
     let generation = shared.nightly_state.lock().unwrap().generation;
-    finish_nightly_result(app(), platform, generation, Outcome::NotListed { published_at: now }, Origin::ArtCraftApi, &shared, &paths);
+    finish_nightly_result(app(), platform, generation, Outcome::NotListed { published_at: now }, Origin::WerdensmediaApi, &shared, &paths);
     let live = for_photo(backend.poll());
     let Some(expected) = live.windows(3).find(|events| {
         matches!(events, [
         Event::Installable { installable: false, .. },
-        Event::Latest { latest: LatestRelease::None, from: Origin::ArtCraftApi, .. },
+        Event::Latest { latest: LatestRelease::None, from: Origin::WerdensmediaApi, .. },
         Event::NightlyStatus { status, .. },
     ] if !status.stale)
     }) else {
@@ -673,7 +673,7 @@ fn deferred_sweep_restores_installability_without_bypassing_signed_source_or_for
             );
             Some(Installed {
                 version: Some(version),
-                source: artcraft_launcher_core::InstallSource::Launcher,
+                source: werdenskantoor_core::InstallSource::Launcher,
                 location: path.display().to_string(),
                 package: None,
                 externally_managed: false,
@@ -691,7 +691,7 @@ fn deferred_sweep_restores_installability_without_bypassing_signed_source_or_for
                 shared.nightly_listings.lock().unwrap().clear();
             }
             "no build" => {
-                finish_nightly_result(app(), platform, 0, Outcome::NotListed { published_at: crate::now() }, Origin::ArtCraftApi, &shared, &paths);
+                finish_nightly_result(app(), platform, 0, Outcome::NotListed { published_at: crate::now() }, Origin::WerdensmediaApi, &shared, &paths);
             }
             _ => {}
         }
@@ -733,7 +733,7 @@ fn nightly_install_plan_and_planned_download_honor_settings_and_flatpak_first_de
 
     let (_temp, shared, paths, platform) = fixture();
     let tag = "v1.0.0-nightly.20261120.42.1.gabcdefabcdef";
-    let ver = artcraft_launcher_core::version::parse(tag).unwrap();
+    let ver = werdenskantoor_core::version::parse(tag).unwrap();
     let prefix = format!("https://github.com/{}/releases/download/{tag}/", app().repo);
     let sha_a = "a".repeat(64);
     let sha_b = "b".repeat(64);
@@ -753,7 +753,7 @@ fn nightly_install_plan_and_planned_download_honor_settings_and_flatpak_first_de
             "target": {"os": "linux", "arch": "x86_64", "format": format},
             "asset": {"name": name, "url": url, "size": size, "sha256": sha_a},
             "signature": {"name": sig_name, "url": sig_url, "size": 64, "sha256": sha_b},
-            "isolation": {"package_identity": "ai.storyteller.photocraft.nightly", "profile_contract": "nightly", "profile_version": 1, "associations": "none"}
+            "isolation": {"package_identity": "nl.werdensmedia.photocraft.nightly", "profile_contract": "nightly", "profile_version": 1, "associations": "none"}
         }));
         assets.push(Asset { name, url, size, sha256: Some(sha_a.clone()) });
         assets.push(Asset { name: sig_name, url: sig_url, size: 64, sha256: Some(sha_b.clone()) });

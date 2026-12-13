@@ -1,5 +1,5 @@
 //! The release feed from the signed website catalog:
-//! `GET https://getartcraft.com/launcher-catalog.toml` and `.sig`.
+//! `GET https://github.com/Theberas04/werdens-kantoor/blob/main/crates/core/assets/werdens-catalog.toml` and `.sig`.
 //!
 //! The website build statically generates each app's stable, prerelease, and nightly release
 //! metadata into `launcher-catalog.toml` and signs it with the pinned Ed25519 key, so the
@@ -28,7 +28,7 @@ pub const FEED_URL: &str = CATALOG_URL;
 /// Detached Ed25519 signature over [`FEED_URL`].
 pub const FEED_SIGNATURE_URL: &str = SIGNATURE_URL;
 
-/// An app's entry is trusted for this long after storyteller-web fetched it.
+/// An app's entry is trusted for this long after werdensmedia-web fetched it.
 pub const MAX_AGE: i64 = 24 * 3600;
 
 /// The feed, read leniently.
@@ -129,7 +129,7 @@ impl Feed {
         let mut nightly_absences = BTreeMap::new();
         let mut seen = BTreeSet::new();
         if let Some(launcher) = doc.launcher {
-            let id = launcher.id.unwrap_or_else(|| "artcraft-launcher".into()).to_lowercase();
+            let id = launcher.id.unwrap_or_else(|| "werdenskantoor".into()).to_lowercase();
             seen.insert(id.clone());
             if let Some(entry) = launcher.releases.and_then(|r| r.into_feed_app(launcher.repo, generated_at)) {
                 apps.insert(id, entry);
@@ -185,7 +185,7 @@ impl Feed {
     }
 
     /// The repo to ask GitHub about for `app`, following the feed's repo renames. Always under
-    /// [`GITHUB_OWNER`]: the feed can move an app within ArtCraft's account, never out of it.
+    /// [`GITHUB_OWNER`]: the feed can move an app within Werdens Media's account, never out of it.
     pub fn repo_for(&self, app: &CraftApp) -> String {
         let mut repo = app.repo.to_string();
         // Follow a chain of moves (a → b → c), without looping forever.
@@ -653,7 +653,7 @@ repo = "storytold/photocraft"
         }
     }
 
-    /// What storyteller-web serves (its `GetCraftAppsReleaseInfoResponse`), abridged.
+    /// What werdensmedia-web serves (its `GetCraftAppsReleaseInfoResponse`), abridged.
     fn sample() -> String {
         format!(
             r#"{{
@@ -790,7 +790,7 @@ repo = "storytold/photocraft"
     }
 
     #[test]
-    fn a_rename_out_of_storytold_is_dropped() {
+    fn a_rename_out_of_Theberas04_is_dropped() {
         // Even a feed that vouches for the new repository, with matching links and checksums,
         // can't send an app's downloads to another account (#90).
         let moved = sample()
@@ -798,7 +798,7 @@ repo = "storytold/photocraft"
                 "\"repo_renames\": []",
                 r#""repo_renames": [{"old_name": "storytold/photocraft", "new_name": "art/photocraft", "renamed_at": null},
                                   {"old_name": "art/photocraft", "new_name": "storytold/photocraft", "renamed_at": null},
-                                  {"old_name": "storytold/photocraft", "new_name": "storytold.evil.example/photocraft", "renamed_at": null}]"#,
+                                  {"old_name": "storytold/photocraft", "new_name": "Theberas04.evil.example/photocraft", "renamed_at": null}]"#,
             )
             .replace("\"name\": \"PhotoCraft\", \"repo\": \"storytold/photocraft\"", "\"name\": \"PhotoCraft\", \"repo\": \"art/photocraft\"")
             .replace("github.com/storytold/photocraft/releases", "github.com/art/photocraft/releases");
@@ -847,11 +847,11 @@ repo = "storytold/photocraft"
         assert_eq!(Feed::default().with_mirror("http://127.0.0.1:8787").mirror, None);
     }
 
-    /// Contract check against what storyteller-web really serves: point `CRAFT_APPS_FEED_SAMPLE`
+    /// Contract check against what werdensmedia-web really serves: point `CRAFT_APPS_FEED_SAMPLE`
     /// at a response it produced (its `live_round_fetches_real_releases` test writes one).
     #[test]
-    #[ignore = "needs a sample written by storyteller-web"]
-    fn reads_what_storyteller_web_serves() {
+    #[ignore = "needs a sample written by werdensmedia-web"]
+    fn reads_what_werdensmedia_web_serves() {
         let Ok(path) = std::env::var("CRAFT_APPS_FEED_SAMPLE") else { return };
         let json = std::fs::read_to_string(path).unwrap();
         let feed = Feed::parse(&json).unwrap();
@@ -901,16 +901,16 @@ repo = "storytold/photocraft"
             r#"generated_at = "2026-10-09T13:00:00Z"
 
 [launcher]
-id = "artcraft-launcher"
-repo = "storytold/craft-launcher"
+id = "werdenskantoor"
+repo = "Theberas04/werdens-kantoor"
 [launcher.releases.stable]
 tag = "v0.20.4"
 version = "0.20.4"
-html_url = "https://github.com/storytold/craft-launcher/releases/tag/v0.20.4"
+html_url = "https://github.com/Theberas04/werdens-kantoor/releases/tag/v0.20.4"
 prerelease = false
 [[launcher.releases.stable.assets]]
-name = "artcraft-launcher-0.20.4-macos-universal.dmg"
-download_url = "https://github.com/storytold/craft-launcher/releases/download/v0.20.4/artcraft-launcher-0.20.4-macos-universal.dmg"
+name = "werdenskantoor-0.20.4-macos-universal.dmg"
+download_url = "https://github.com/Theberas04/werdens-kantoor/releases/download/v0.20.4/werdenskantoor-0.20.4-macos-universal.dmg"
 sha256 = "{HASH}"
 
 [[apps]]

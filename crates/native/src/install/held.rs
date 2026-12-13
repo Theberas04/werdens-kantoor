@@ -11,7 +11,7 @@
 
 use std::path::Path;
 
-use artcraft_launcher_core::catalog::{AppKind, CraftApp};
+use werdenskantoor_core::catalog::{AppKind, CraftApp};
 
 use super::elevated::{hash_through, open_unchangeable};
 

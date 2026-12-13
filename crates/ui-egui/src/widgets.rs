@@ -1,4 +1,4 @@
-//! Small building blocks in getartcraft.com's style: mono labels, square buttons, badges and
+//! Small building blocks in github.com/Theberas04/werdens-kantoor's style: mono labels, square buttons, badges and
 //! hairline cell groups.
 //!
 //! Upper-case text is drawn upper case but announced to screen readers as written.
@@ -447,12 +447,12 @@ pub fn window_edges(ctx: &egui::Context) {
 /// Whether `url` may be handed to the system/browser opener.
 ///
 /// Release assets, release pages and feed links all come from the network, so every external
-/// opener goes through the same check as [`release::safe_web_link`](artcraft_launcher_core::release::safe_web_link).
+/// opener goes through the same check as [`release::safe_web_link`](werdenskantoor_core::release::safe_web_link).
 /// The one intentional non-https target is the exact Discord app deep link, which the desktop
 /// shell intercepts and opens through the system opener with a web fallback; arbitrary custom
 /// schemes stay refused.
 pub(crate) fn external_link_allowed(url: &str) -> bool {
-    artcraft_launcher_core::release::safe_web_link(url) || url == artcraft_launcher_core::catalog::DISCORD_APP_URL
+    werdenskantoor_core::release::safe_web_link(url) || url == werdenskantoor_core::catalog::DISCORD_APP_URL
 }
 
 /// Opens a UI link only after [`external_link_allowed`]; anything else is logged and dropped.
@@ -1273,16 +1273,16 @@ fn icon_link(ui: &mut Ui, size: f32, link: &IconLink<'_>) {
 }
 
 /// An app name with its Craft suffix in the app colour.
-pub fn wordmark(ui: &mut Ui, app: &artcraft_launcher_core::CraftApp, size: f32) -> Response {
+pub fn wordmark(ui: &mut Ui, app: &werdenskantoor_core::CraftApp, size: f32) -> Response {
     wordmark_in(ui, app, size, true)
 }
 
 /// [`wordmark`], with "Craft" in the app's colour or, when `in_colour` is false, in grey.
-pub fn wordmark_in(ui: &mut Ui, app: &artcraft_launcher_core::CraftApp, size: f32, in_colour: bool) -> Response {
+pub fn wordmark_in(ui: &mut Ui, app: &werdenskantoor_core::CraftApp, size: f32, in_colour: bool) -> Response {
     ui.add(egui::Label::new(wordmark_text(ui, app, size, in_colour)).selectable(false))
 }
 
-pub(crate) fn wordmark_text(ui: &Ui, app: &artcraft_launcher_core::CraftApp, size: f32, in_colour: bool) -> egui::text::LayoutJob {
+pub(crate) fn wordmark_text(ui: &Ui, app: &werdenskantoor_core::CraftApp, size: f32, in_colour: bool) -> egui::text::LayoutJob {
     let t = Tokens::get(ui.ctx());
     let (prefix, craft) = app.name.strip_suffix("Craft").map_or((app.name, ""), |p| (p, "Craft"));
     let mut job = egui::text::LayoutJob::default();
@@ -1661,14 +1661,14 @@ mod tests {
             "javascript:alert(1)",
             "file:///C:/Windows/System32/calc.exe",
             "ms-msdt:/id",
-            "discord://-/invite/not-artcraft",
+            "discord://-/invite/not-werdensmedia",
         ] {
             open_external_link(&ctx, hostile);
         }
         assert!(opened_urls(&ctx).is_empty(), "hostile URLs reached the opener: {:?}", opened_urls(&ctx));
 
-        open_external_link(&ctx, artcraft_launcher_core::catalog::DISCORD_APP_URL);
-        assert_eq!(opened_urls(&ctx), vec![artcraft_launcher_core::catalog::DISCORD_APP_URL.to_string()]);
+        open_external_link(&ctx, werdenskantoor_core::catalog::DISCORD_APP_URL);
+        assert_eq!(opened_urls(&ctx), vec![werdenskantoor_core::catalog::DISCORD_APP_URL.to_string()]);
     }
 
     /// Each glyph must be distinct geometry, not the same fallback shape for every variant.
@@ -1700,7 +1700,7 @@ mod tests {
     fn upper_keeps_georgian_unless_the_face_has_capitals() {
         // The capability is passed in: `GEORGIAN_CAPS` is shared with tests that load a face.
         assert_eq!(super::upper_with("Update all (2)", false), "UPDATE ALL (2)");
-        assert_eq!(super::upper_with("ყველას განახლება (2) · ArtCraft", false), "ყველას განახლება (2) · ARTCRAFT");
-        assert_eq!(super::upper_with("ყველას განახლება · ArtCraft", true), "ᲧᲕᲔᲚᲐᲡ ᲒᲐᲜᲐᲮᲚᲔᲑᲐ · ARTCRAFT");
+        assert_eq!(super::upper_with("ყველას განახლება (2) · Werdens Media", false), "ყველას განახლება (2) · WERDENSMEDIA");
+        assert_eq!(super::upper_with("ყველას განახლება · Werdens Media", true), "ᲧᲕᲔᲚᲐᲡ ᲒᲐᲜᲐᲮᲚᲔᲑᲐ · WERDENSMEDIA");
     }
 }

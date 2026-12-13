@@ -14,8 +14,8 @@
 //! one its request asked for, however few listings it brought, and an empty reply always ends
 //! the catalog, so the offsets asked for only rise and none is asked for twice. A failure after listings arrived keeps them: loading halts
 //! until Retry, and a halted window is never saved as a whole catalog.
-use artcraft_launcher_core::extensions::CatalogPage;
-use artcraft_launcher_core::protocol::Backend;
+use werdenskantoor_core::extensions::CatalogPage;
+use werdenskantoor_core::protocol::Backend;
 
 use super::Extensions;
 
@@ -223,8 +223,8 @@ mod tests {
     use std::rc::Rc;
     use std::sync::mpsc::{SyncSender, sync_channel};
 
-    use artcraft_launcher_core::extensions::{CatalogPage, CatalogReply, Listing, Publisher};
-    use artcraft_launcher_core::protocol::{Backend, Capabilities, Command, Event};
+    use werdenskantoor_core::extensions::{CatalogPage, CatalogReply, Listing, Publisher};
+    use werdenskantoor_core::protocol::{Backend, Capabilities, Command, Event};
     use egui_kittest::kittest::Queryable;
 
     use super::Extensions;
@@ -252,7 +252,7 @@ mod tests {
         fn capabilities(&self) -> Capabilities {
             Capabilities { manage_apps: false, reveal_label: "Show", self_update: false, desktop_shortcuts: false }
         }
-        fn platform(&self) -> Option<artcraft_launcher_core::Platform> {
+        fn platform(&self) -> Option<werdenskantoor_core::Platform> {
             None
         }
         fn now(&self) -> i64 {

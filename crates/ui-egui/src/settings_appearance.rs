@@ -129,15 +129,15 @@ impl LauncherUi {
             });
             setting_row(ui, tl!("Theme"), tl!("Launcher color palette."), |ui, label| {
                 if self.flags.themecraft_sync {
-                    let mut selected = "ArtCraft";
+                    let mut selected = "Werdens Media";
                     crate::settings_dialog::picker(ui, "appearance-theme", selected, PICKER_W, label, |ui| {
-                        ui.selectable_value(&mut selected, "ArtCraft", "ArtCraft");
+                        ui.selectable_value(&mut selected, "Werdens Media", "Werdens Media");
                     });
                 } else {
-                    ui.label("ArtCraft");
+                    ui.label("Werdens Media");
                 }
             });
-            crate::settings_dialog::stacked_row(ui, tl!("Logo"), tl!("The ArtCraft logo in the header."), 10.0, |ui, _| {
+            crate::settings_dialog::stacked_row(ui, tl!("Logo"), tl!("The Werdens Media logo in the header."), 10.0, |ui, _| {
                 logo_grid(ui, &mut self.settings.logo);
             });
             setting_row(ui, tl!("Density"), tl!("Comfortable gives controls more room."), |ui, _| {
@@ -203,7 +203,7 @@ impl LauncherUi {
 
     /// Puts the shortcuts of `apps` back as they were before their custom icons. Whether every
     /// one was put back; a failure is shown as a toast.
-    fn restore_app_shortcuts(&mut self, apps: &[&'static artcraft_launcher_core::CraftApp], host: &mut dyn Host) -> bool {
+    fn restore_app_shortcuts(&mut self, apps: &[&'static werdenskantoor_core::CraftApp], host: &mut dyn Host) -> bool {
         let mut failures = Vec::new();
         for app in apps {
             let location = self.entry(app.id).and_then(|entry| entry.installed.as_ref()).map(|installed| installed.location.clone());
@@ -228,7 +228,7 @@ impl LauncherUi {
         done
     }
 
-    /// One row per ArtCraft app: its icon, whether that icon is the person's own, and the buttons
+    /// One row per Werdens Media app: its icon, whether that icon is the person's own, and the buttons
     /// that set, change or reset it. Community apps keep the icons they ship.
     pub(crate) fn settings_app_icons(&mut self, ui: &mut Ui, host: &mut dyn Host) {
         let t = Tokens::get(ui.ctx());
@@ -236,7 +236,7 @@ impl LauncherUi {
         ui.horizontal(|ui| {
             ui.label(widgets::heading(tl!("Custom app icons"), crate::settings_dialog::scaled(ui, 15.0), t.ink));
             ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                let note = tl!("ArtCraft apps only · Community apps keep their own icons");
+                let note = tl!("Werdens Media apps only · Community apps keep their own icons");
                 ui.add(egui::Label::new(RichText::new(note).size(crate::settings_dialog::scaled(ui, 12.0)).color(t.muted)).truncate());
             });
         });
@@ -257,7 +257,7 @@ impl LauncherUi {
                     let app = entry.app;
                     // The same apps the Apps page lists: not ones hidden there, and not ones that
                     // only have a Nightly build (they have no card to show the icon on).
-                    if app.kind != artcraft_launcher_core::catalog::AppKind::Official || !self.in_filter(entry, crate::settings::Filter::All) {
+                    if app.kind != werdenskantoor_core::catalog::AppKind::Official || !self.in_filter(entry, crate::settings::Filter::All) {
                         continue;
                     }
                     let (rect, _) =
@@ -338,7 +338,7 @@ impl LauncherUi {
     /// The cards beside Appearance: a sample app card that follows the choices, then ThemeCraft.
     pub(crate) fn settings_appearance_cards(&mut self, ui: &mut Ui) {
         context_card(ui, tl!("Live preview"), 0.0, |ui| {
-            let Some(app) = artcraft_launcher_core::CraftApp::by_id("photocraft") else { return };
+            let Some(app) = werdenskantoor_core::CraftApp::by_id("photocraft") else { return };
             let t = Tokens::get(ui.ctx());
             ui.horizontal_wrapped(|ui| {
                 ui.spacing_mut().item_spacing.x = 0.0;
@@ -403,7 +403,7 @@ impl LauncherUi {
         });
         context_card(ui, "ThemeCraft", 0.0, |ui| {
             let t = Tokens::get(ui.ctx());
-            ui.label("ArtCraft");
+            ui.label("Werdens Media");
             ui.horizontal(|ui| {
                 for fill in [t.bg, t.surface, t.control, t.line, t.accent, t.ink] {
                     let (rect, _) = ui.allocate_exact_size(vec2(24.0, 24.0), egui::Sense::hover());

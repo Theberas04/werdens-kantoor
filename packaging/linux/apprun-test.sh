@@ -8,28 +8,28 @@ set -euo pipefail
 
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 ROOT="$(cd "$HERE/../.." && pwd)"
-APP_ID=ai.storyteller.artcraft-launcher
+APP_ID=nl.werdensmedia.werdenskantoor
 
 TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
 
 # Fake AppDir with the real AppRun, .desktop template, icons, and a stub binary.
-APPDIR="$TMP/ArtCraftLauncher.AppDir"
+APPDIR="$TMP/WerdensmediaLauncher.AppDir"
 mkdir -p "$APPDIR/usr/bin"
 install -Dm755 "$HERE/AppRun" "$APPDIR/AppRun"
 install -Dm644 "$HERE/$APP_ID.desktop" "$APPDIR/usr/share/applications/$APP_ID.desktop"
 mkdir -p "$APPDIR/usr/share/icons"
 cp -R "$ROOT/assets/app-icon/hicolor" "$APPDIR/usr/share/icons/"
-printf '#!/bin/sh\necho "stub: $*"\n' >"$APPDIR/usr/bin/artcraft-launcher"
-chmod +x "$APPDIR/usr/bin/artcraft-launcher"
+printf '#!/bin/sh\necho "stub: $*"\n' >"$APPDIR/usr/bin/werdenskantoor"
+chmod +x "$APPDIR/usr/bin/werdenskantoor"
 
-APPIMAGE="$TMP/artcraft-launcher test.AppImage" # spaces on purpose: Exec must stay quoted
+APPIMAGE="$TMP/werdenskantoor test.AppImage" # spaces on purpose: Exec must stay quoted
 : >"$APPIMAGE"
 export APPIMAGE
 export HOME="$TMP/home"
 export XDG_DATA_HOME="$HOME/.local/share"
 mkdir -p "$HOME"
-unset DESKTOPINTEGRATION ARTCRAFT_LAUNCHER_NO_DESKTOP_INTEGRATION
+unset DESKTOPINTEGRATION WERDENSKANTOOR_NO_DESKTOP_INTEGRATION
 
 # Record cache refreshes without needing a desktop or GTK installation.
 export REAL_CACHE_UPDATER
@@ -96,7 +96,7 @@ cp "$DESKTOP" "$TMP/generated-entry"
 
 # 6. Opt-out installs nothing.
 rm -rf "$XDG_DATA_HOME"
-ARTCRAFT_LAUNCHER_NO_DESKTOP_INTEGRATION=1 "$APPDIR/AppRun" >/dev/null || fail "opt-out launch exited non-zero"
+WERDENSKANTOOR_NO_DESKTOP_INTEGRATION=1 "$APPDIR/AppRun" >/dev/null || fail "opt-out launch exited non-zero"
 [[ ! -e "$XDG_DATA_HOME" ]] || fail "opt-out still integrated"
 
 # 7. An unwritable data dir never blocks the launch.
@@ -150,13 +150,13 @@ cmp -s "$DESKTOP" "$TMP/custom-wrapper-entry" || fail "quoted absolute wrapper o
 # 12b. Unmarked legacy entries cannot establish ownership, even with a plain Exec.
 legacy="$TMP/legacy.AppImage"
 : >"$legacy"
-sed -e '/^X-ArtCraft-Launcher-Generated-Exec=/d' -e "s|^Exec=.*|Exec=\"$legacy\"|" "$TMP/generated-entry" >"$DESKTOP"
+sed -e '/^X-Werdens Media-Launcher-Generated-Exec=/d' -e "s|^Exec=.*|Exec=\"$legacy\"|" "$TMP/generated-entry" >"$DESKTOP"
 cp "$DESKTOP" "$TMP/legacy-entry"
 "$APPDIR/AppRun" >/dev/null || fail "launch with legacy entry failed"
 cmp -s "$DESKTOP" "$TMP/legacy-entry" || fail "ambiguous legacy entry overwritten"
 
 # 12c. Duplicate executable or ownership keys are ambiguous and stay untouched.
-for key in Exec X-ArtCraft-Launcher-Generated-Exec; do
+for key in Exec X-Werdens Media-Launcher-Generated-Exec; do
   cp "$TMP/generated-entry" "$DESKTOP"
   grep "^$key=" "$TMP/generated-entry" >>"$DESKTOP"
   cp "$DESKTOP" "$TMP/duplicate-entry"
@@ -165,7 +165,7 @@ for key in Exec X-ArtCraft-Launcher-Generated-Exec; do
 done
 
 # The uncustomized entry refreshed after the move keeps a matching ownership marker.
-grep -Fxq "X-ArtCraft-Launcher-Generated-Exec=\"$(readlink -f "$APPIMAGE")\"" "$TMP/generated-entry" || fail "generated executable marker missing or stale"
+grep -Fxq "X-Werdens Media-Launcher-Generated-Exec=\"$(readlink -f "$APPIMAGE")\"" "$TMP/generated-entry" || fail "generated executable marker missing or stale"
 
 # 13. Refresh a changed icon, and tolerate a cache updater that fails.
 printf '#!/bin/sh\nexit 1\n' >"$TMP/tools/gtk-update-icon-cache"
@@ -186,7 +186,7 @@ rm -rf "$XDG_DATA_HOME"
 "$APPDIR/AppRun" >/dev/null || fail "launch before appimaged failed"
 apps="$XDG_DATA_HOME/applications"
 real="$(readlink -f "$APPIMAGE")"
-printf '[Desktop Entry]\nName=ArtCraft Launcher\nExec="/usr/bin/appimaged" wrap "%s" %%F\nStartupWMClass=%s\nActions=Trash;\n\n[Desktop Action Trash]\nName=Move to Trash\nExec=gio trash "%s"\n' "$real" "$APP_ID" "$real" >"$apps/appimagekit_0123abcd.desktop"
+printf '[Desktop Entry]\nName=Werdens Kantoor\nExec="/usr/bin/appimaged" wrap "%s" %%F\nStartupWMClass=%s\nActions=Trash;\n\n[Desktop Action Trash]\nName=Move to Trash\nExec=gio trash "%s"\n' "$real" "$APP_ID" "$real" >"$apps/appimagekit_0123abcd.desktop"
 rm -rf "$XDG_DATA_HOME/icons"
 out="$("$APPDIR/AppRun" managed)" || fail "launch beside appimaged failed"
 [[ "$out" = "stub: managed" ]] || fail "launch beside appimaged lost arguments"
@@ -197,13 +197,13 @@ out="$("$APPDIR/AppRun" managed)" || fail "launch beside appimaged failed"
 rm -rf "$XDG_DATA_HOME" && mkdir -p "$apps"
 spaced="$TMP/Art Craft.AppImage"
 : >"$spaced"
-printf "[Desktop Entry]\nName=ArtCraft Launcher\nStartupWMClass=%s\nExec=env DESKTOPINTEGRATION=1 '%s'" "$APP_ID" "$(readlink -f "$spaced")" >"$apps/artcraft_launcher.desktop"
+printf "[Desktop Entry]\nName=Werdens Kantoor\nStartupWMClass=%s\nExec=env DESKTOPINTEGRATION=1 '%s'" "$APP_ID" "$(readlink -f "$spaced")" >"$apps/werdenskantoor.desktop"
 APPIMAGE="$spaced" "$APPDIR/AppRun" >/dev/null || fail "launch beside Gear Lever failed"
 [[ ! -e "$DESKTOP" ]] || fail "integrated beside Gear Lever's entry"
 
 # 15b. Our entry with user changes stays beside a manager's entry.
-cp "$apps/artcraft_launcher.desktop" "$TMP/gear-lever-entry"
-sed "s|^Exec=.*|Exec=\"$(readlink -f "$APPIMAGE")\"|" "$TMP/gear-lever-entry" >"$apps/artcraft_launcher.desktop"
+cp "$apps/werdenskantoor.desktop" "$TMP/gear-lever-entry"
+sed "s|^Exec=.*|Exec=\"$(readlink -f "$APPIMAGE")\"|" "$TMP/gear-lever-entry" >"$apps/werdenskantoor.desktop"
 sed 's/^Name=.*/Name=My Launcher/' "$TMP/generated-entry" >"$DESKTOP"
 cp "$DESKTOP" "$TMP/renamed-entry"
 "$APPDIR/AppRun" >/dev/null || fail "launch with renamed entry failed"
@@ -216,10 +216,10 @@ printf '[Desktop Entry]\nStartupWMClass=%s\nExec="%s.old"\n' "$APP_ID" "$(readli
 [[ -f "$DESKTOP" ]] || fail "an entry for another file blocked integration"
 
 # 15d. An entry from a release with the old StartupWMClass is ours: refreshed, and dropped beside appimaged's.
-sed 's/^StartupWMClass=.*/StartupWMClass=artcraft-launcher/' "$TMP/generated-entry" >"$DESKTOP"
+sed 's/^StartupWMClass=.*/StartupWMClass=werdenskantoor/' "$TMP/generated-entry" >"$DESKTOP"
 "$APPDIR/AppRun" >/dev/null || fail "launch over an older release's entry failed"
 cmp -s "$DESKTOP" "$TMP/generated-entry" || fail "older release's entry not refreshed"
-sed 's/^StartupWMClass=.*/StartupWMClass=artcraft-launcher/' "$TMP/generated-entry" >"$DESKTOP"
+sed 's/^StartupWMClass=.*/StartupWMClass=werdenskantoor/' "$TMP/generated-entry" >"$DESKTOP"
 printf '[Desktop Entry]\nExec="/usr/bin/appimaged" wrap "%s" %%F\nStartupWMClass=%s\n' "$real" "$APP_ID" >"$apps/appimagekit_0123abcd.desktop"
 "$APPDIR/AppRun" >/dev/null || fail "launch over an older release's entry beside appimaged failed"
 [[ ! -e "$DESKTOP" ]] || fail "older release's entry kept beside appimaged's"
@@ -232,7 +232,7 @@ for key in NoDisplay Hidden; do
 done
 
 # 15f. A manager's entry left with the old window class by an in-place update: ours stays.
-printf '[Desktop Entry]\nExec="/usr/bin/appimaged" wrap "%s" %%F\nStartupWMClass=artcraft-launcher\n' "$real" >"$apps/appimagekit_0123abcd.desktop"
+printf '[Desktop Entry]\nExec="/usr/bin/appimaged" wrap "%s" %%F\nStartupWMClass=werdenskantoor\n' "$real" >"$apps/appimagekit_0123abcd.desktop"
 "$APPDIR/AppRun" >/dev/null || fail "launch beside an old-class manager entry failed"
 [[ -f "$DESKTOP" ]] || fail "own entry dropped beside a manager entry with the old class"
 

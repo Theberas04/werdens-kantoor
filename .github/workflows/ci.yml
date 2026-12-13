@@ -33,7 +33,7 @@ jobs:
       packages: libxkbcommon-dev libwayland-dev libx11-dev libxrandr-dev libxi-dev libgl1-mesa-dev
       # Windows checks what differs by platform: clippy and the tests.
       windows-command: |
-        fixture_directory="$(cygpath -aw "$RUNNER_TEMP/craft-launcher-signed-fixture")"
+        fixture_directory="$(cygpath -aw "$RUNNER_TEMP/werdens-kantoor-signed-fixture")"
         export CRAFT_NIGHTLY_SIGNED_FIXTURE="$fixture_directory\pwsh.exe"
         export CRAFT_NIGHTLY_SIGNED_FIXTURE_REQUIRED=1
         pwsh -NoLogo -NoProfile -NonInteractive -File packaging/windows/test-signed-test-fixture.ps1 -OutputDirectory "$fixture_directory.checks"
@@ -51,5 +51,5 @@ jobs:
       craft-fonts-ref: ""
       tools: trunk@0.21.14
       command: |
-        cargo clippy -p artcraft-launcher-core -p artcraft-launcher-web --target wasm32-unknown-unknown --locked -- -D warnings
+        cargo clippy -p werdenskantoor-core -p werdenskantoor-web --target wasm32-unknown-unknown --locked -- -D warnings
         packaging/web/package.sh

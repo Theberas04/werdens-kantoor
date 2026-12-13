@@ -56,13 +56,13 @@ pub(crate) fn lookup_prefer_catalog<'a>(
     let mut catalog_failure = None;
     if let Some(release) = policy.candidate {
         if let Err(error) = (policy.before_lookup)() {
-            return Some((Outcome::Indeterminate(error), Origin::ArtCraftApi));
+            return Some((Outcome::Indeterminate(error), Origin::WerdensmediaApi));
         }
         started = true;
         match verify_catalog_candidate(app, platform, (release, policy.previous), &mut budget) {
-            Ok(Some(verified)) => return Some((Outcome::Verified(Box::new(verified)), Origin::ArtCraftApi)),
+            Ok(Some(verified)) => return Some((Outcome::Verified(Box::new(verified)), Origin::WerdensmediaApi)),
             Ok(None) => {}
-            Err(error) if error.over_budget || error.retry_at.is_some() => return Some((Outcome::Indeterminate(error), Origin::ArtCraftApi)),
+            Err(error) if error.over_budget || error.retry_at.is_some() => return Some((Outcome::Indeterminate(error), Origin::WerdensmediaApi)),
             Err(error) => {
                 log::info!("{}: catalog Nightly could not be verified; falling back: {}", app.id, error.why);
                 if budget.requests > 0 {
@@ -73,7 +73,7 @@ pub(crate) fn lookup_prefer_catalog<'a>(
     }
     if policy.github_blocked || !reserve_fallback(policy.manual, policy.installed, policy.fallback_used) {
         // A failed descriptor request is a real attempt, even if enumeration is withheld.
-        return catalog_failure.map(|error| (Outcome::Indeterminate(error), Origin::ArtCraftApi));
+        return catalog_failure.map(|error| (Outcome::Indeterminate(error), Origin::WerdensmediaApi));
     }
     if !started && let Err(error) = (policy.before_lookup)() {
         return Some((Outcome::Indeterminate(error), Origin::GitHub));
@@ -107,12 +107,12 @@ fn scan(app: &CraftApp, platform: Platform, budget: &mut Budget<'_>) -> Result<O
             if item["prerelease"].as_bool().is_none() {
                 return Err(failure("The Nightly page has indeterminate channel state."));
             }
-            let release = artcraft_launcher_core::release::parse_github_release(&item.to_string(), app.repo).map_err(failure)?;
+            let release = werdenskantoor_core::release::parse_github_release(&item.to_string(), app.repo).map_err(failure)?;
             let declared_nightly = release.prerelease && release.tag.split(['.', '-']).any(|part| part.eq_ignore_ascii_case("nightly"));
-            if !declared_nightly && !artcraft_launcher_core::release::is_nightly(&release) {
+            if !declared_nightly && !werdenskantoor_core::release::is_nightly(&release) {
                 continue;
             }
-            artcraft_launcher_core::release::canonical_nightly_version(&release)
+            werdenskantoor_core::release::canonical_nightly_version(&release)
                 .ok_or_else(|| failure("A Nightly candidate has a noncanonical or mismatched SemVer identity."))?;
             if !seen.insert(release.tag.clone()) {
                 return Err(failure("The Nightly pages repeated a release; coverage is indeterminate."));
@@ -131,7 +131,7 @@ fn scan(app: &CraftApp, platform: Platform, budget: &mut Budget<'_>) -> Result<O
     // Candidate identity errors above stay indeterminate; unlike ordinary selection, missing
     // checksum/descriptor evidence must reach verification instead of silently disappearing.
     for release in
-        artcraft_launcher_core::release::ranked_nightly_candidates(&candidates, artcraft_launcher_core::release::NightlySelection::Canonical)
+        werdenskantoor_core::release::ranked_nightly_candidates(&candidates, werdenskantoor_core::release::NightlySelection::Canonical)
     {
         if let Some(verified) = budget.verify(app, release.clone(), platform, true)? {
             budget.coverage_complete()?;

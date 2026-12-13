@@ -25,7 +25,7 @@
           "asset_pattern": "anicraft-{version}-windows-x86_64-nightly.zip",
           "isolation": {
             "associations": "none",
-            "package_identity": "ai.storyteller.anicraft.nightly",
+            "package_identity": "nl.werdensmedia.anicraft.nightly",
             "profile_contract": "nightly",
             "profile_version": 1
           },
@@ -39,7 +39,7 @@
           "asset_pattern": "anicraft-{version}-linux-x86_64-nightly.tar.gz",
           "isolation": {
             "associations": "none",
-            "package_identity": "ai.storyteller.anicraft.nightly",
+            "package_identity": "nl.werdensmedia.anicraft.nightly",
             "profile_contract": "nightly",
             "profile_version": 1
           },
@@ -53,7 +53,7 @@
           "asset_pattern": "anicraft-{version}-macos-aarch64-nightly.zip",
           "isolation": {
             "associations": "none",
-            "package_identity": "ai.storyteller.anicraft.nightly",
+            "package_identity": "nl.werdensmedia.anicraft.nightly",
             "profile_contract": "nightly",
             "profile_version": 1
           },
@@ -65,10 +65,10 @@
         }
       ]
     },
-    "artcraft": {
+    "werdensmedia": {
       "default_branch": "main",
       "note": "Public Studio uses custom OS publish workflows, not the shared Rust release caller; adapter remains separate/unimplemented.",
-      "repository": "storytold/artcraft",
+      "repository": "storytold/werdensmedia",
       "targets": []
     },
     "cadcraft": {
@@ -96,7 +96,7 @@
           "asset_pattern": "cadcraft-{version}-windows-x86_64-nightly.zip",
           "isolation": {
             "associations": "none",
-            "package_identity": "ai.storyteller.cadcraft.nightly",
+            "package_identity": "nl.werdensmedia.cadcraft.nightly",
             "profile_contract": "nightly",
             "profile_version": 1
           },
@@ -110,7 +110,7 @@
           "asset_pattern": "cadcraft-{version}-linux-x86_64-nightly.tar.gz",
           "isolation": {
             "associations": "none",
-            "package_identity": "ai.storyteller.cadcraft.nightly",
+            "package_identity": "nl.werdensmedia.cadcraft.nightly",
             "profile_contract": "nightly",
             "profile_version": 1
           },
@@ -124,7 +124,7 @@
           "asset_pattern": "cadcraft-{version}-macos-aarch64-nightly.zip",
           "isolation": {
             "associations": "none",
-            "package_identity": "ai.storyteller.cadcraft.nightly",
+            "package_identity": "nl.werdensmedia.cadcraft.nightly",
             "profile_contract": "nightly",
             "profile_version": 1
           },
@@ -161,7 +161,7 @@
           "asset_pattern": "craft-anything-{version}-windows-x86_64-nightly.zip",
           "isolation": {
             "associations": "none",
-            "package_identity": "ai.storyteller.craft-anything.nightly",
+            "package_identity": "nl.werdensmedia.craft-anything.nightly",
             "profile_contract": "nightly",
             "profile_version": 1
           },
@@ -175,7 +175,7 @@
           "asset_pattern": "craft-anything-{version}-linux-x86_64-nightly.tar.gz",
           "isolation": {
             "associations": "none",
-            "package_identity": "ai.storyteller.craft-anything.nightly",
+            "package_identity": "nl.werdensmedia.craft-anything.nightly",
             "profile_contract": "nightly",
             "profile_version": 1
           },
@@ -189,7 +189,7 @@
           "asset_pattern": "craft-anything-{version}-macos-aarch64-nightly.zip",
           "isolation": {
             "associations": "none",
-            "package_identity": "ai.storyteller.craft-anything.nightly",
+            "package_identity": "nl.werdensmedia.craft-anything.nightly",
             "profile_contract": "nightly",
             "profile_version": 1
           },
@@ -201,10 +201,10 @@
         }
       ]
     },
-    "craft-launcher": {
+    "werdens-kantoor": {
       "default_branch": "main",
       "note": "No source-vetted isolated package/profile adapter yet; build artifacts are not Launcher-installable.",
-      "repository": "storytold/craft-launcher",
+      "repository": "Theberas04/werdens-kantoor",
       "targets": []
     },
     "deckcraft": {
@@ -232,7 +232,7 @@
           "asset_pattern": "deckcraft-{version}-windows-x86_64-nightly.zip",
           "isolation": {
             "associations": "none",
-            "package_identity": "ai.storyteller.deckcraft.nightly",
+            "package_identity": "nl.werdensmedia.deckcraft.nightly",
             "profile_contract": "nightly",
             "profile_version": 1
           },
@@ -246,7 +246,7 @@
           "asset_pattern": "deckcraft-{version}-linux-x86_64-nightly.tar.gz",
           "isolation": {
             "associations": "none",
-            "package_identity": "ai.storyteller.deckcraft.nightly",
+            "package_identity": "nl.werdensmedia.deckcraft.nightly",
             "profile_contract": "nightly",
             "profile_version": 1
           },
@@ -260,7 +260,7 @@
           "asset_pattern": "deckcraft-{version}-macos-aarch64-nightly.zip",
           "isolation": {
             "associations": "none",
-            "package_identity": "ai.storyteller.deckcraft.nightly",
+            "package_identity": "nl.werdensmedia.deckcraft.nightly",
             "profile_contract": "nightly",
             "profile_version": 1
           },
@@ -297,7 +297,7 @@
           "asset_pattern": "designcraft-{version}-windows-x86_64-nightly.zip",
           "isolation": {
             "associations": "none",
-            "package_identity": "ai.storyteller.designcraft.nightly",
+            "package_identity": "nl.werdensmedia.designcraft.nightly",
             "profile_contract": "nightly",
             "profile_version": 1
           },
@@ -311,7 +311,7 @@
           "asset_pattern": "designcraft-{version}-linux-x86_64-nightly.tar.gz",
           "isolation": {
             "associations": "none",
-            "package_identity": "ai.storyteller.designcraft.nightly",
+            "package_identity": "nl.werdensmedia.designcraft.nightly",
             "profile_contract": "nightly",
             "profile_version": 1
           },
@@ -325,7 +325,7 @@
           "asset_pattern": "designcraft-{version}-macos-aarch64-nightly.zip",
           "isolation": {
             "associations": "none",
-            "package_identity": "ai.storyteller.designcraft.nightly",
+            "package_identity": "nl.werdensmedia.designcraft.nightly",
             "profile_contract": "nightly",
             "profile_version": 1
           },
@@ -362,7 +362,7 @@
           "asset_pattern": "effectcraft-{version}-windows-x86_64-nightly.zip",
           "isolation": {
             "associations": "none",
-            "package_identity": "ai.storyteller.effectcraft.nightly",
+            "package_identity": "nl.werdensmedia.effectcraft.nightly",
             "profile_contract": "nightly",
             "profile_version": 1
           },
@@ -376,7 +376,7 @@
           "asset_pattern": "effectcraft-{version}-linux-x86_64-nightly.tar.gz",
           "isolation": {
             "associations": "none",
-            "package_identity": "ai.storyteller.effectcraft.nightly",
+            "package_identity": "nl.werdensmedia.effectcraft.nightly",
             "profile_contract": "nightly",
             "profile_version": 1
           },
@@ -390,7 +390,7 @@
           "asset_pattern": "effectcraft-{version}-macos-aarch64-nightly.zip",
           "isolation": {
             "associations": "none",
-            "package_identity": "ai.storyteller.effectcraft.nightly",
+            "package_identity": "nl.werdensmedia.effectcraft.nightly",
             "profile_contract": "nightly",
             "profile_version": 1
           },
@@ -427,7 +427,7 @@
           "asset_pattern": "figcraft-{version}-windows-x86_64-nightly.zip",
           "isolation": {
             "associations": "none",
-            "package_identity": "ai.storyteller.figcraft.nightly",
+            "package_identity": "nl.werdensmedia.figcraft.nightly",
             "profile_contract": "nightly",
             "profile_version": 1
           },
@@ -441,7 +441,7 @@
           "asset_pattern": "figcraft-{version}-linux-x86_64-nightly.tar.gz",
           "isolation": {
             "associations": "none",
-            "package_identity": "ai.storyteller.figcraft.nightly",
+            "package_identity": "nl.werdensmedia.figcraft.nightly",
             "profile_contract": "nightly",
             "profile_version": 1
           },
@@ -455,7 +455,7 @@
           "asset_pattern": "figcraft-{version}-macos-aarch64-nightly.zip",
           "isolation": {
             "associations": "none",
-            "package_identity": "ai.storyteller.figcraft.nightly",
+            "package_identity": "nl.werdensmedia.figcraft.nightly",
             "profile_contract": "nightly",
             "profile_version": 1
           },
@@ -492,7 +492,7 @@
           "asset_pattern": "filmcraft-{version}-windows-x86_64-nightly.zip",
           "isolation": {
             "associations": "none",
-            "package_identity": "ai.storyteller.filmcraft.nightly",
+            "package_identity": "nl.werdensmedia.filmcraft.nightly",
             "profile_contract": "nightly",
             "profile_version": 1
           },
@@ -506,7 +506,7 @@
           "asset_pattern": "filmcraft-{version}-linux-x86_64-nightly.tar.gz",
           "isolation": {
             "associations": "none",
-            "package_identity": "ai.storyteller.filmcraft.nightly",
+            "package_identity": "nl.werdensmedia.filmcraft.nightly",
             "profile_contract": "nightly",
             "profile_version": 1
           },
@@ -520,7 +520,7 @@
           "asset_pattern": "filmcraft-{version}-macos-aarch64-nightly.zip",
           "isolation": {
             "associations": "none",
-            "package_identity": "ai.storyteller.filmcraft.nightly",
+            "package_identity": "nl.werdensmedia.filmcraft.nightly",
             "profile_contract": "nightly",
             "profile_version": 1
           },
@@ -557,7 +557,7 @@
           "asset_pattern": "gridcraft-{version}-windows-x86_64-nightly.zip",
           "isolation": {
             "associations": "none",
-            "package_identity": "ai.storyteller.gridcraft.nightly",
+            "package_identity": "nl.werdensmedia.gridcraft.nightly",
             "profile_contract": "nightly",
             "profile_version": 1
           },
@@ -571,7 +571,7 @@
           "asset_pattern": "gridcraft-{version}-linux-x86_64-nightly.tar.gz",
           "isolation": {
             "associations": "none",
-            "package_identity": "ai.storyteller.gridcraft.nightly",
+            "package_identity": "nl.werdensmedia.gridcraft.nightly",
             "profile_contract": "nightly",
             "profile_version": 1
           },
@@ -585,7 +585,7 @@
           "asset_pattern": "gridcraft-{version}-macos-aarch64-nightly.zip",
           "isolation": {
             "associations": "none",
-            "package_identity": "ai.storyteller.gridcraft.nightly",
+            "package_identity": "nl.werdensmedia.gridcraft.nightly",
             "profile_contract": "nightly",
             "profile_version": 1
           },
@@ -622,7 +622,7 @@
           "asset_pattern": "lightcraft-{version}-windows-x86_64-nightly.zip",
           "isolation": {
             "associations": "none",
-            "package_identity": "ai.storyteller.lightcraft.nightly",
+            "package_identity": "nl.werdensmedia.lightcraft.nightly",
             "profile_contract": "nightly",
             "profile_version": 1
           },
@@ -636,7 +636,7 @@
           "asset_pattern": "lightcraft-{version}-linux-x86_64-nightly.tar.gz",
           "isolation": {
             "associations": "none",
-            "package_identity": "ai.storyteller.lightcraft.nightly",
+            "package_identity": "nl.werdensmedia.lightcraft.nightly",
             "profile_contract": "nightly",
             "profile_version": 1
           },
@@ -650,7 +650,7 @@
           "asset_pattern": "lightcraft-{version}-macos-aarch64-nightly.zip",
           "isolation": {
             "associations": "none",
-            "package_identity": "ai.storyteller.lightcraft.nightly",
+            "package_identity": "nl.werdensmedia.lightcraft.nightly",
             "profile_contract": "nightly",
             "profile_version": 1
           },
@@ -688,7 +688,7 @@
           "asset_pattern": "loopcraft-{version}-windows-x86_64-nightly.zip",
           "isolation": {
             "associations": "none",
-            "package_identity": "ai.storyteller.loopcraft.nightly",
+            "package_identity": "nl.werdensmedia.loopcraft.nightly",
             "profile_contract": "nightly",
             "profile_version": 1
           },
@@ -702,7 +702,7 @@
           "asset_pattern": "loopcraft-{version}-linux-x86_64-nightly.tar.gz",
           "isolation": {
             "associations": "none",
-            "package_identity": "ai.storyteller.loopcraft.nightly",
+            "package_identity": "nl.werdensmedia.loopcraft.nightly",
             "profile_contract": "nightly",
             "profile_version": 1
           },
@@ -716,7 +716,7 @@
           "asset_pattern": "loopcraft-{version}-macos-aarch64-nightly.zip",
           "isolation": {
             "associations": "none",
-            "package_identity": "ai.storyteller.loopcraft.nightly",
+            "package_identity": "nl.werdensmedia.loopcraft.nightly",
             "profile_contract": "nightly",
             "profile_version": 1
           },
@@ -753,7 +753,7 @@
           "asset_pattern": "materialcraft-{version}-windows-x86_64-nightly.zip",
           "isolation": {
             "associations": "none",
-            "package_identity": "ai.storyteller.materialcraft.nightly",
+            "package_identity": "nl.werdensmedia.materialcraft.nightly",
             "profile_contract": "nightly",
             "profile_version": 1
           },
@@ -767,7 +767,7 @@
           "asset_pattern": "materialcraft-{version}-linux-x86_64-nightly.tar.gz",
           "isolation": {
             "associations": "none",
-            "package_identity": "ai.storyteller.materialcraft.nightly",
+            "package_identity": "nl.werdensmedia.materialcraft.nightly",
             "profile_contract": "nightly",
             "profile_version": 1
           },
@@ -781,7 +781,7 @@
           "asset_pattern": "materialcraft-{version}-macos-aarch64-nightly.zip",
           "isolation": {
             "associations": "none",
-            "package_identity": "ai.storyteller.materialcraft.nightly",
+            "package_identity": "nl.werdensmedia.materialcraft.nightly",
             "profile_contract": "nightly",
             "profile_version": 1
           },
@@ -818,7 +818,7 @@
           "asset_pattern": "pdfcraft-{version}-windows-x86_64-nightly.zip",
           "isolation": {
             "associations": "none",
-            "package_identity": "ai.storyteller.pdfcraft.nightly",
+            "package_identity": "nl.werdensmedia.pdfcraft.nightly",
             "profile_contract": "nightly",
             "profile_version": 1
           },
@@ -832,7 +832,7 @@
           "asset_pattern": "pdfcraft-{version}-linux-x86_64-nightly.tar.gz",
           "isolation": {
             "associations": "none",
-            "package_identity": "ai.storyteller.pdfcraft.nightly",
+            "package_identity": "nl.werdensmedia.pdfcraft.nightly",
             "profile_contract": "nightly",
             "profile_version": 1
           },
@@ -846,7 +846,7 @@
           "asset_pattern": "pdfcraft-{version}-macos-aarch64-nightly.zip",
           "isolation": {
             "associations": "none",
-            "package_identity": "ai.storyteller.pdfcraft.nightly",
+            "package_identity": "nl.werdensmedia.pdfcraft.nightly",
             "profile_contract": "nightly",
             "profile_version": 1
           },
@@ -883,7 +883,7 @@
           "asset_pattern": "photocraft-{version}-windows-x86_64-nightly.zip",
           "isolation": {
             "associations": "none",
-            "package_identity": "ai.storyteller.photocraft.nightly",
+            "package_identity": "nl.werdensmedia.photocraft.nightly",
             "profile_contract": "nightly",
             "profile_version": 1
           },
@@ -897,7 +897,7 @@
           "asset_pattern": "photocraft-{version}-linux-x86_64-nightly.tar.gz",
           "isolation": {
             "associations": "none",
-            "package_identity": "ai.storyteller.photocraft.nightly",
+            "package_identity": "nl.werdensmedia.photocraft.nightly",
             "profile_contract": "nightly",
             "profile_version": 1
           },
@@ -911,7 +911,7 @@
           "asset_pattern": "photocraft-{version}-macos-aarch64-nightly.zip",
           "isolation": {
             "associations": "none",
-            "package_identity": "ai.storyteller.photocraft.nightly",
+            "package_identity": "nl.werdensmedia.photocraft.nightly",
             "profile_contract": "nightly",
             "profile_version": 1
           },
@@ -948,7 +948,7 @@
           "asset_pattern": "soundcraft-{version}-windows-x86_64-nightly.zip",
           "isolation": {
             "associations": "none",
-            "package_identity": "ai.storyteller.soundcraft.nightly",
+            "package_identity": "nl.werdensmedia.soundcraft.nightly",
             "profile_contract": "nightly",
             "profile_version": 1
           },
@@ -962,7 +962,7 @@
           "asset_pattern": "soundcraft-{version}-linux-x86_64-nightly.tar.gz",
           "isolation": {
             "associations": "none",
-            "package_identity": "ai.storyteller.soundcraft.nightly",
+            "package_identity": "nl.werdensmedia.soundcraft.nightly",
             "profile_contract": "nightly",
             "profile_version": 1
           },
@@ -976,7 +976,7 @@
           "asset_pattern": "soundcraft-{version}-macos-aarch64-nightly.zip",
           "isolation": {
             "associations": "none",
-            "package_identity": "ai.storyteller.soundcraft.nightly",
+            "package_identity": "nl.werdensmedia.soundcraft.nightly",
             "profile_contract": "nightly",
             "profile_version": 1
           },
@@ -1014,7 +1014,7 @@
           "asset_pattern": "stencilcraft-{version}-windows-x86_64-nightly.zip",
           "isolation": {
             "associations": "none",
-            "package_identity": "ai.storyteller.stencilcraft.nightly",
+            "package_identity": "nl.werdensmedia.stencilcraft.nightly",
             "profile_contract": "nightly",
             "profile_version": 1
           },
@@ -1028,7 +1028,7 @@
           "asset_pattern": "stencilcraft-{version}-linux-x86_64-nightly.tar.gz",
           "isolation": {
             "associations": "none",
-            "package_identity": "ai.storyteller.stencilcraft.nightly",
+            "package_identity": "nl.werdensmedia.stencilcraft.nightly",
             "profile_contract": "nightly",
             "profile_version": 1
           },
@@ -1042,7 +1042,7 @@
           "asset_pattern": "stencilcraft-{version}-macos-aarch64-nightly.zip",
           "isolation": {
             "associations": "none",
-            "package_identity": "ai.storyteller.stencilcraft.nightly",
+            "package_identity": "nl.werdensmedia.stencilcraft.nightly",
             "profile_contract": "nightly",
             "profile_version": 1
           },
@@ -1079,7 +1079,7 @@
           "asset_pattern": "texturecraft-{version}-windows-x86_64-nightly.zip",
           "isolation": {
             "associations": "none",
-            "package_identity": "ai.storyteller.texturecraft.nightly",
+            "package_identity": "nl.werdensmedia.texturecraft.nightly",
             "profile_contract": "nightly",
             "profile_version": 1
           },
@@ -1093,7 +1093,7 @@
           "asset_pattern": "texturecraft-{version}-linux-x86_64-nightly.tar.gz",
           "isolation": {
             "associations": "none",
-            "package_identity": "ai.storyteller.texturecraft.nightly",
+            "package_identity": "nl.werdensmedia.texturecraft.nightly",
             "profile_contract": "nightly",
             "profile_version": 1
           },
@@ -1107,7 +1107,7 @@
           "asset_pattern": "texturecraft-{version}-macos-aarch64-nightly.zip",
           "isolation": {
             "associations": "none",
-            "package_identity": "ai.storyteller.texturecraft.nightly",
+            "package_identity": "nl.werdensmedia.texturecraft.nightly",
             "profile_contract": "nightly",
             "profile_version": 1
           },
@@ -1144,7 +1144,7 @@
           "asset_pattern": "vectorcraft-{version}-windows-x86_64-nightly.zip",
           "isolation": {
             "associations": "none",
-            "package_identity": "ai.storyteller.vectorcraft.nightly",
+            "package_identity": "nl.werdensmedia.vectorcraft.nightly",
             "profile_contract": "nightly",
             "profile_version": 1
           },
@@ -1158,7 +1158,7 @@
           "asset_pattern": "vectorcraft-{version}-linux-x86_64-nightly.tar.gz",
           "isolation": {
             "associations": "none",
-            "package_identity": "ai.storyteller.vectorcraft.nightly",
+            "package_identity": "nl.werdensmedia.vectorcraft.nightly",
             "profile_contract": "nightly",
             "profile_version": 1
           },
@@ -1172,7 +1172,7 @@
           "asset_pattern": "vectorcraft-{version}-macos-aarch64-nightly.zip",
           "isolation": {
             "associations": "none",
-            "package_identity": "ai.storyteller.vectorcraft.nightly",
+            "package_identity": "nl.werdensmedia.vectorcraft.nightly",
             "profile_contract": "nightly",
             "profile_version": 1
           },
@@ -1209,7 +1209,7 @@
           "asset_pattern": "wordcraft-{version}-windows-x86_64-nightly.zip",
           "isolation": {
             "associations": "none",
-            "package_identity": "ai.storyteller.wordcraft.nightly",
+            "package_identity": "nl.werdensmedia.wordcraft.nightly",
             "profile_contract": "nightly",
             "profile_version": 1
           },
@@ -1223,7 +1223,7 @@
           "asset_pattern": "wordcraft-{version}-linux-x86_64-nightly.tar.gz",
           "isolation": {
             "associations": "none",
-            "package_identity": "ai.storyteller.wordcraft.nightly",
+            "package_identity": "nl.werdensmedia.wordcraft.nightly",
             "profile_contract": "nightly",
             "profile_version": 1
           },
@@ -1237,7 +1237,7 @@
           "asset_pattern": "wordcraft-{version}-macos-aarch64-nightly.zip",
           "isolation": {
             "associations": "none",
-            "package_identity": "ai.storyteller.wordcraft.nightly",
+            "package_identity": "nl.werdensmedia.wordcraft.nightly",
             "profile_contract": "nightly",
             "profile_version": 1
           },

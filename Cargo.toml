@@ -7,9 +7,9 @@ version = "0.20.7"
 edition = "2024"
 license = "MIT OR Apache-2.0"
 rust-version = "1.95"
-repository = "https://github.com/storytold/craft-launcher"
+repository = "https://github.com/Theberas04/werdens-kantoor"
 
-# apps/artcraft-launcher-helper copies these (it needs `unsafe_code = "deny"`), and a test there
+# apps/werdenskantoor-helper copies these (it needs `unsafe_code = "deny"`), and a test there
 # fails when the two drift apart: change both.
 [workspace.lints.rust]
 unsafe_code = "forbid"
@@ -22,9 +22,9 @@ dbg_macro = "warn"
 todo = "warn"
 
 [workspace.dependencies]
-artcraft-launcher-core = { path = "crates/core" }
-artcraft-launcher-ui-egui = { path = "crates/ui-egui" }
-artcraft-launcher-native = { path = "crates/native" }
+werdenskantoor-core = { path = "crates/core" }
+werdenskantoor-ui-egui = { path = "crates/ui-egui" }
+werdenskantoor-native = { path = "crates/native" }
 egui = { version = "0.37", features = ["monochrome_emoji_fonts"] }
 eframe = { version = "0.37", default-features = false }
 egui_extras = { version = "0.37", default-features = false }

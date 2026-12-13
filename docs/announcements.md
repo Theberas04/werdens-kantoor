@@ -3,8 +3,8 @@
 The launcher shows notices only from a file on the website, signed like the hosted catalog
 ([adr/0002](adr/0002-notices-come-only-from-a-signed-website-file.md)):
 
-- `https://getartcraft.com/launcher-announcements.toml`
-- `https://getartcraft.com/launcher-announcements.toml.sig`: a base64 Ed25519 signature over the
+- `https://github.com/Theberas04/werdens-kantoor/launcher-announcements.toml`
+- `https://github.com/Theberas04/werdens-kantoor/launcher-announcements.toml.sig`: a base64 Ed25519 signature over the
   exact TOML bytes, made with the website build's `LAUNCHER_CATALOG_SIGNING_KEY`
   (see [hosted-catalog.md](hosted-catalog.md)).
 
@@ -19,7 +19,7 @@ with no rows is valid); launchers drop them at their next successful fetch.
 id = "anicraft-launch"            # letters, digits, - _ . (at most 80); never reuse an id
 title = "AniCraft joins the Craft App Suite"
 body = "Plain text, no markup."
-link = "https://getartcraft.com/" # optional, https only
+link = "https://github.com/Theberas04/werdens-kantoor/" # optional, https only
 published = "2026-11-21T10:00:00Z" # optional; a future date waits until then
 expires = "2026-12-21T00:00:00Z"   # optional; hidden from then on
 
@@ -42,12 +42,12 @@ the user's read and dismissed marks for it are then forgotten.
 
 ## Publishing a notice
 
-The file lives in storytold/artcraft-services at
-`frontend/apps/artcraft-website-next/public/launcher-announcements.toml`. Nobody signs by hand:
+The file lives in storytold/werdensmedia-services at
+`frontend/apps/werdensmedia-website-next/public/launcher-announcements.toml`. Nobody signs by hand:
 the website's Cloudflare build signs it with `LAUNCHER_CATALOG_SIGNING_KEY` and deploys both
 files. That build runs when a change is pushed to `main`. Publishing therefore means merging a PR.
 
-1. On a branch of storytold/artcraft-services, add a row to `launcher-announcements.toml`. Use
+1. On a branch of storytold/werdensmedia-services, add a row to `launcher-announcements.toml`. Use
    `[[announcements]]` for the bell, or `[[alerts]]` only for something every user must
    acknowledge (a dialog opens on their screen). Give it:
    - a new `id`. Never reuse an id, because read and dismissed marks are kept per id.
@@ -69,14 +69,14 @@ files. That build runs when a change is pushed to `main`. Publishing therefore m
    the key built into the launcher:
 
    ```sh
-   curl -fsSO https://getartcraft.com/launcher-announcements.toml
-   curl -fsSO https://getartcraft.com/launcher-announcements.toml.sig
+   curl -fsSO https://github.com/Theberas04/werdens-kantoor/launcher-announcements.toml
+   curl -fsSO https://github.com/Theberas04/werdens-kantoor/launcher-announcements.toml.sig
    base64 -d launcher-announcements.toml.sig > notices.sig
    openssl pkeyutl -verify -pubin -rawin -sigfile notices.sig -in launcher-announcements.toml \
      -inkey crates/core/assets/launcher-catalog-public-key.pem
    ```
 
-   Run the last command from a craft-launcher checkout. It prints `Signature Verified
+   Run the last command from a werdens-kantoor checkout. It prints `Signature Verified
    Successfully`.
 5. Launchers pick the notice up at their next launch, or within six hours if they are already
    open. An announcement appears in the bell with an unread badge. An alert opens as a dialog.

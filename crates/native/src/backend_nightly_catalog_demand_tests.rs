@@ -1,7 +1,7 @@
 //! Transport spies never contact GitHub or install/execute a synthetic program.
 use super::*;
 use crate::nightly_lookup::{self, Outcome};
-use artcraft_launcher_core::hosted_catalog::{BUILD_CATALOG_SIG, BUILD_CATALOG_TOML, CATALOG_URL, SIGNATURE_URL};
+use werdenskantoor_core::hosted_catalog::{BUILD_CATALOG_SIG, BUILD_CATALOG_TOML, CATALOG_URL, SIGNATURE_URL};
 use std::sync::atomic::AtomicUsize;
 
 type Requests = Arc<Mutex<Vec<String>>>;
@@ -10,9 +10,9 @@ fn app() -> &'static CraftApp {
 }
 fn setup() -> (tempfile::TempDir, NativeBackend, Requests) {
     let temp = tempfile::tempdir().unwrap();
-    let paths = Paths::under(&temp.path().canonicalize().unwrap()).for_channel(artcraft_launcher_core::nightly::InstallChannel::Nightly);
+    let paths = Paths::under(&temp.path().canonicalize().unwrap()).for_channel(werdenskantoor_core::nightly::InstallChannel::Nightly);
     let mut shared = tests::shared();
-    shared.channel = artcraft_launcher_core::nightly::InstallChannel::Nightly;
+    shared.channel = werdenskantoor_core::nightly::InstallChannel::Nightly;
     shared.options.lock().unwrap().nightly_enabled = true;
     let requests = Arc::new(Mutex::new(Vec::new()));
     let backend = NativeBackend {
@@ -20,7 +20,7 @@ fn setup() -> (tempfile::TempDir, NativeBackend, Requests) {
         paths,
         http: None,
         source: None,
-        platform: Some(Platform { os: Os::Linux, arch: artcraft_launcher_core::Arch::X64 }),
+        platform: Some(Platform { os: Os::Linux, arch: werdenskantoor_core::Arch::X64 }),
         pins: None,
         spawn: Arc::new(|task| task()),
     };
@@ -28,9 +28,9 @@ fn setup() -> (tempfile::TempDir, NativeBackend, Requests) {
 }
 fn assert_catalog_only(requests: &Requests, label: &str) {
     let requests = requests.lock().unwrap();
-    assert!(!requests.is_empty(), "{label} should ask ArtCraft");
+    assert!(!requests.is_empty(), "{label} should ask Werdens Media");
     assert!(requests.iter().all(|url| matches!(url.as_str(), CATALOG_URL | SIGNATURE_URL)), "{label}: {requests:?}");
-    println!("{label}: getartcraft.com={}, api.github.com=0, github.com=0, payloads=0", requests.len());
+    println!("{label}: github.com/Theberas04/werdens-kantoor={}, api.github.com=0, github.com=0, payloads=0", requests.len());
 }
 #[test]
 fn cold_warm_manual_scheduled_and_failed_catalog_refresh_never_contact_github() {
@@ -64,7 +64,7 @@ fn cold_warm_manual_scheduled_and_failed_catalog_refresh_never_contact_github() 
             .lock()
             .unwrap()
             .iter()
-            .any(|event| matches!(event, Event::Latest { latest: LatestRelease::Found(_), from: Origin::ArtCraftApi, .. }))
+            .any(|event| matches!(event, Event::Latest { latest: LatestRelease::Found(_), from: Origin::WerdensmediaApi, .. }))
     );
     *backend.shared.nightly_state.lock().unwrap() = nightly_lookup::State::load(&backend.paths);
     *backend.shared.feed_throttle.lock().unwrap() = FeedThrottle::new();
@@ -119,7 +119,7 @@ fn selection(backend: &NativeBackend, run: u64) -> (String, Vec<u8>, Release) {
         backend.platform.unwrap(),
         generation,
         Outcome::Listed(Box::new(listing)),
-        Origin::ArtCraftApi,
+        Origin::WerdensmediaApi,
         &backend.shared,
         &backend.paths,
     );
@@ -153,7 +153,7 @@ fn install_verifies_only_the_exact_selected_build_before_requesting_its_payload(
             .iter()
             .any(|event| matches!(event, Event::NightlyJobFinished { operation: NightlyOperation::Install, result: Err(why), .. } if why.contains("intercepted")))
     );
-    println!("selected install: getartcraft.com=0, api.github.com=0, github.com=2 (selected descriptor + selected payload), other apps=0");
+    println!("selected install: github.com/Theberas04/werdens-kantoor=0, api.github.com=0, github.com=2 (selected descriptor + selected payload), other apps=0");
 }
 #[cfg(any(target_os = "linux", target_os = "macos", target_os = "windows"))] // A Nightly install plan is staged only there.
 #[test]
@@ -396,7 +396,7 @@ fn multi_format_selection(backend: &NativeBackend) -> (String, Vec<u8>) {
         backend.platform.unwrap(),
         0,
         Outcome::Listed(Box::new(nightly_lookup::Listing { release, reconciled_at: crate::now() })),
-        Origin::ArtCraftApi,
+        Origin::WerdensmediaApi,
         &backend.shared,
         &backend.paths,
     );
@@ -510,7 +510,7 @@ fn review_inflight_cancel_during_descriptor_response_is_job_local_and_keeps_the_
                 .lock()
                 .unwrap()
                 .iter()
-                .any(|event| matches!(event, Event::NightlyJobFinished { operation: NightlyOperation::Install, result: Err(why), .. } if why == artcraft_launcher_core::protocol::CANCELLED))
+                .any(|event| matches!(event, Event::NightlyJobFinished { operation: NightlyOperation::Install, result: Err(why), .. } if why == werdenskantoor_core::protocol::CANCELLED))
         );
         assert!(!backend.paths.manifest().exists());
     }
@@ -582,7 +582,7 @@ fn review_catalog_publication_updates_ready_reports_and_preserves_an_unchanged_p
         backend.platform.unwrap(),
         0,
         Outcome::NotListed { published_at: crate::now() },
-        Origin::ArtCraftApi,
+        Origin::WerdensmediaApi,
         &backend.shared,
         &backend.paths,
     );
@@ -592,7 +592,7 @@ fn review_catalog_publication_updates_ready_reports_and_preserves_an_unchanged_p
 
 #[cfg(any(target_os = "linux", target_os = "macos", target_os = "windows"))] // A Nightly install plan is staged only there.
 #[test]
-fn review_descriptor_deadline_does_not_block_artcraft_refresh_or_get_cleared_by_it() {
+fn review_descriptor_deadline_does_not_block_werdensmedia_refresh_or_get_cleared_by_it() {
     let (_temp, mut backend, requests) = setup();
     let (_, _, release) = selection(&backend, 20);
     backend.http = Some(Http::new().unwrap().with_test_transport(requests.clone(), |_, _| {
@@ -629,7 +629,7 @@ fn review_descriptor_deadline_does_not_block_artcraft_refresh_or_get_cleared_by_
         && backend.shared.nightly_state.lock().unwrap().record(&nightly_lookup::key(other, backend.platform.unwrap())).attempted_at.is_some()));
     *backend.shared.nightly_state.lock().unwrap() = nightly_lookup::State::load(&backend.paths);
     assert!(!backend.start_job(app().id, Work::Install(None)), "refresh/restart cannot bypass the active descriptor wait");
-    // Exercise actual catalog transport dispatches as well: the GitHub wait is not an ArtCraft throttle.
+    // Exercise actual catalog transport dispatches as well: the GitHub wait is not an Werdens Media throttle.
     requests.lock().unwrap().clear();
     *backend.shared.feed_throttle.lock().unwrap() = FeedThrottle::new();
     backend.http = Some(Http::new().unwrap().with_test_transport(requests.clone(), |url, _| match url {
@@ -722,15 +722,15 @@ fn review_legacy_github_hold_allows_manual_and_scheduled_catalog_after_load_or_r
 }
 
 #[test]
-fn review_legacy_migration_preserves_the_independent_persisted_artcraft_throttle() {
+fn review_legacy_migration_preserves_the_independent_persisted_werdensmedia_throttle() {
     let (_temp, mut backend, requests) = setup();
     *backend.shared.feed_throttle.lock().unwrap() = FeedThrottle::load(&backend.paths.feed_throttle(), crate::now());
     backend.http = Some(Http::new().unwrap().without_token().with_test_transport(requests.clone(), |url, _| {
         assert_eq!(url, CATALOG_URL);
-        Err(FeedError { why: "ArtCraft HTTP 429".into(), throttled: true, retry_after: Some(3600) })
+        Err(FeedError { why: "Werdens Media HTTP 429".into(), throttled: true, retry_after: Some(3600) })
     }));
     backend.check(true);
-    assert_catalog_only(&requests, "ArtCraft throttle before legacy migration");
+    assert_catalog_only(&requests, "Werdens Media throttle before legacy migration");
     let throttle_bytes = std::fs::read(backend.paths.feed_throttle()).unwrap();
     let now = crate::now();
     std::fs::write(backend.paths.nightly_checks(), nightly_lookup::tests::legacy_scheduling_fixture(now - 1)).unwrap();
@@ -739,7 +739,7 @@ fn review_legacy_migration_preserves_the_independent_persisted_artcraft_throttle
     assert!(backend.shared.feed_throttle.lock().unwrap().wait(now) > 0);
     requests.lock().unwrap().clear();
     backend.check(true);
-    assert!(requests.lock().unwrap().is_empty(), "a real persisted ArtCraft throttle still prevents transport");
+    assert!(requests.lock().unwrap().is_empty(), "a real persisted Werdens Media throttle still prevents transport");
     assert!(backend.shared.feed_throttle.lock().unwrap().wait(crate::now()) > 0);
     assert_eq!(std::fs::read(backend.paths.feed_throttle()).unwrap(), throttle_bytes);
 }
@@ -794,7 +794,7 @@ fn review_integration_activation_replay_keeps_a_conflicting_cached_listing_visib
             platform,
             0,
             Outcome::NotListed { published_at: now - 60 },
-            Origin::ArtCraftApi,
+            Origin::WerdensmediaApi,
             &backend.shared,
             &backend.paths,
         );
@@ -841,7 +841,7 @@ fn review_integration_activation_replay_keeps_a_conflicting_cached_listing_visib
         assert_eq!(backend.shared.nightly_state.lock().unwrap().record(&key).verified_at, Some(now - 60));
         if has_listing {
             let listing = backend.shared.nightly_listings.lock().unwrap()[app().id].clone();
-            finish_nightly_result(app(), platform, 0, Outcome::Listed(Box::new(listing)), Origin::ArtCraftApi, &backend.shared, &backend.paths);
+            finish_nightly_result(app(), platform, 0, Outcome::Listed(Box::new(listing)), Origin::WerdensmediaApi, &backend.shared, &backend.paths);
             backend.replay_nightly_status(crate::now);
             let reconciled = backend.poll();
             assert!(reconciled.iter().any(|event| matches!(event, Event::Installable { app: id, installable: true } if id == app().id)));
@@ -878,7 +878,7 @@ fn review_integration_refused_install_click_is_typed_and_starts_no_download() {
     let events = backend.poll();
     assert!(
         events.iter().any(|event| matches!(event,
-            Event::NightlyJobRefused { app: id, operation: artcraft_launcher_core::protocol::NightlyOperation::Install, error }
+            Event::NightlyJobRefused { app: id, operation: werdenskantoor_core::protocol::NightlyOperation::Install, error }
             if id == app().id && error.contains("Refresh")
         )),
         "a refused click must reach the Nightly UI's visible feedback path: {events:?}"
@@ -915,7 +915,7 @@ fn review_followup_install_rechecks_the_selection_after_its_download_turn() {
         *hook.borrow_mut() = Some(Box::new(move || {
             let listing = nightly_lookup::catalog_listing(&test_catalog(30).0, app(), None).unwrap();
             let generation = shared.nightly_state.lock().unwrap().generation;
-            finish_nightly_result(app(), platform, generation, Outcome::Listed(Box::new(listing)), Origin::ArtCraftApi, &shared, &paths);
+            finish_nightly_result(app(), platform, generation, Outcome::Listed(Box::new(listing)), Origin::WerdensmediaApi, &shared, &paths);
         }));
     });
     assert!(backend.start_job(app().id, Work::Install(None)));
@@ -1034,14 +1034,14 @@ fn review_followup_held_catalog_request_spends_no_turn_or_activation_revalidatio
         *backend.shared.feed_throttle.lock().unwrap() = FeedThrottle::load(&backend.paths.feed_throttle(), now);
         backend.poll();
         backend.check_nightly_at(false, now + 10);
-        assert!(requests.lock().unwrap().is_empty(), "the ArtCraft throttle holds the request");
+        assert!(requests.lock().unwrap().is_empty(), "the Werdens Media throttle holds the request");
         assert_eq!(attempts(&backend), before, "cached={cached}: a request that was never sent costs no app its turn");
         let events = backend.poll();
         assert!(
             !events.iter().any(|event| matches!(event, Event::Latest { latest: LatestRelease::Failed(_), .. })),
             "cached={cached}: a held request is not a failed request: {events:?}"
         );
-        // Once the hold ends, the next scheduled check asks ArtCraft.
+        // Once the hold ends, the next scheduled check asks Werdens Media.
         *backend.shared.feed_throttle.lock().unwrap() = FeedThrottle::new();
         backend.check_nightly_at(false, now + 3700);
         assert_catalog_only(&requests, &format!("first scheduled check after a hold (cached={cached})"));
@@ -1092,7 +1092,7 @@ fn review_followup_expired_uninstalled_offer_is_revalidated_before_its_cadence()
 }
 
 #[cfg(any(target_os = "linux", target_os = "macos", target_os = "windows"))] // Used only by tests that stage a Nightly install.
-fn last_for_app(events: &[Event]) -> (Option<bool>, Option<artcraft_launcher_core::protocol::NightlyStatus>) {
+fn last_for_app(events: &[Event]) -> (Option<bool>, Option<werdenskantoor_core::protocol::NightlyStatus>) {
     let installable = app_events(events).rev().find_map(|event| match event {
         Event::Installable { installable, .. } => Some(*installable),
         _ => None,
@@ -1129,7 +1129,7 @@ fn review_followup_held_catalog_deadline_reaches_check_completion_and_gates_auto
         let status = nightly_status_with_state(&app, &backend.shared, platform, &backend.shared.nightly_state.lock().unwrap(), true, now);
         assert!(status.retry_at.is_none() && status.verification_retry_at.is_none(), "the hold is a catalog deadline only, not a stored retry");
     }
-    // Before the deadline an automatic check starts no sweep at all; at it, one sweep asks ArtCraft.
+    // Before the deadline an automatic check starts no sweep at all; at it, one sweep asks Werdens Media.
     *backend.shared.feed_throttle.lock().unwrap() = FeedThrottle::new();
     backend.check_nightly_at(false, deadline - 1);
     assert!(requests.lock().unwrap().is_empty());
@@ -1191,7 +1191,7 @@ fn review_followup_install_offer_must_be_the_build_the_card_showed() {
                     backend.platform.unwrap(),
                     generation,
                     Outcome::Listed(Box::new(listing)),
-                    Origin::ArtCraftApi,
+                    Origin::WerdensmediaApi,
                     &backend.shared,
                     &backend.paths,
                 );

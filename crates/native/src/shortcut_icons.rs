@@ -3,7 +3,7 @@
 //!
 //! Why it is built this way (do not "simplify" these away):
 //! - No script interpreter and no shell COM call. A `.lnk` is read and changed as bytes by
-//!   [`crate::shortcut_lnk`] (antivirus incident, craft-launcher#974).
+//!   [`crate::shortcut_lnk`] (antivirus incident, werdens-kantoor#974).
 //! - Current user only. Shortcuts every account shares (`ProgramData`, the Public desktop,
 //!   `/usr/share/applications`) are never written: that needs elevation, which is a separate,
 //!   gated change. They are only looked at, so the UI can say why nothing changed.
@@ -18,7 +18,7 @@
 
 use std::path::{Path, PathBuf};
 
-use artcraft_launcher_core::CraftApp;
+use werdenskantoor_core::CraftApp;
 #[cfg(any(windows, target_os = "linux"))]
 use sha2::{Digest, Sha256};
 

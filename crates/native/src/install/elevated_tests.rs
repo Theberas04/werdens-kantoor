@@ -37,7 +37,7 @@ const SHA_A: &str = "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
 const SHA_B: &str = "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB";
 
 fn job(folder: Option<&str>) -> Job {
-    let downloads = r"C:\Users\Jo O'Neil\AppData\Local\ArtCraft Launcher\downloads";
+    let downloads = r"C:\Users\Jo O'Neil\AppData\Local\Werdens Kantoor\downloads";
     Job {
         app: "filmcraft".into(),
         chosen: Package { file: PathBuf::from(format!(r"{downloads}\filmcraft-0.13.0.msi")), sha256: SHA_A.into(), version: "0.13.0".into() },
@@ -76,7 +76,7 @@ fn split(line: &str) -> Vec<OsString> {
 #[test]
 fn the_whole_job_travels_on_the_command_line_and_round_trips() {
     let run = new_run().unwrap();
-    for folder in [Some(r"C:\Program Files\ArtCraft\FilmCraft"), None] {
+    for folder in [Some(r"C:\Program Files\Werdens Media\FilmCraft"), None] {
         let job = job(folder);
         let line = parameters(&run, &job).unwrap();
         assert!(line.starts_with(&format!("{FLAG} {run} filmcraft 0.13.0 {SHA_A} \"")), "{line}");
@@ -89,7 +89,7 @@ fn the_whole_job_travels_on_the_command_line_and_round_trips() {
 #[test]
 fn a_job_with_nothing_to_put_back_round_trips_and_stays_that_way() {
     let run = new_run().unwrap();
-    let withdrawn = Job { previous: Previous::Withdrawn { version: "0.24.0".into() }, ..job(Some(r"C:\Program Files\ArtCraft\FilmCraft")) };
+    let withdrawn = Job { previous: Previous::Withdrawn { version: "0.24.0".into() }, ..job(Some(r"C:\Program Files\Werdens Media\FilmCraft")) };
     let line = parameters(&run, &withdrawn).unwrap();
     let args = split(&line);
     assert_eq!(parse_args(&args), Some(Ok((run.clone(), withdrawn.clone()))), "{line}");
@@ -145,13 +145,13 @@ fn only_the_flag_starts_the_helper_and_a_bad_job_is_refused() {
 
 #[test]
 fn an_install_folder_must_be_one_the_app_is_registered_in_for_all_users() {
-    let registered = [PathBuf::from(r"C:\Program Files\ArtCraft\FilmCraft"), PathBuf::from(r"D:\Apps\FilmCraft")];
+    let registered = [PathBuf::from(r"C:\Program Files\Werdens Media\FilmCraft"), PathBuf::from(r"D:\Apps\FilmCraft")];
     // No folder would let msiexec take the package's default and move a chosen folder.
     assert_eq!(checked_folder(None, &registered, "FilmCraft"), Err(no_folder("FilmCraft")));
     assert_eq!(checked_folder(None, &[], "FilmCraft"), Err(no_folder("FilmCraft")));
-    let same = Path::new(r"c:\program files\artcraft\filmcraft\");
+    let same = Path::new(r"c:\program files\werdensmedia\filmcraft\");
     assert_eq!(checked_folder(Some(same), &registered, "FilmCraft"), Ok(Some(same)));
-    for elsewhere in [r"C:\Windows\System32", r"C:\Program Files\ArtCraft\FilmCraft\sub", r"C:\Program Files\ArtCraft"] {
+    for elsewhere in [r"C:\Windows\System32", r"C:\Program Files\Werdens Media\FilmCraft\sub", r"C:\Program Files\Werdens Media"] {
         let error = checked_folder(Some(Path::new(elsewhere)), &registered, "FilmCraft").unwrap_err();
         assert!(error.contains("isn't where FilmCraft is installed for all users"), "{error}");
     }
@@ -353,7 +353,7 @@ fn staged_copies_go_however_the_run_ends() {
 #[test]
 fn the_helper_is_only_ever_the_one_beside_the_launcher() {
     let dir = tempfile::tempdir().unwrap();
-    let launcher = dir.path().join("artcraft-launcher.exe");
+    let launcher = dir.path().join("werdenskantoor.exe");
     let error = helper_beside(&launcher).unwrap_err();
     assert!(error.contains("nothing was changed"), "{error}");
     std::fs::create_dir(dir.path().join(HELPER)).unwrap();

@@ -1,9 +1,9 @@
 //! AI agents and the Craft apps: one switch in Settings, and one entry in each MCP client.
 //!
 //! With the switch on, the launcher writes the installed apps and their CLIs into
-//! `ArtCraft/mcp/apps.json` (the list the `craft-ai-mcp` gateway reads, see
+//! `Werdens Media/mcp/apps.json` (the list the `craft-ai-mcp` gateway reads, see
 //! `docs/CRAFT-AI-MCP.md` in storytold/craft-ai-integrations), and can add one stdio entry,
-//! `ArtCraft` → `craft-ai-mcp --stdio`, to Claude Desktop, Claude Code, Cursor and LM Studio.
+//! `Werdens Media` → `craft-ai-mcp --stdio`, to Claude Desktop, Claude Code, Cursor and LM Studio.
 //! Through that one entry an agent reaches every installed app, without one entry per app.
 //!
 //! Turning the switch off removes the list and the entries this module added. A client
@@ -12,21 +12,21 @@
 use std::path::{Path, PathBuf};
 use std::sync::{Mutex, MutexGuard, PoisonError};
 
-use artcraft_launcher_core::protocol::{McpAccess, McpAgents, McpAppAccess, McpClient, McpClientState};
+use werdenskantoor_core::protocol::{McpAccess, McpAgents, McpAppAccess, McpClient, McpClientState};
 use serde_json::{Map, Value, json};
 
-use artcraft_launcher_core::CraftApp;
+use werdenskantoor_core::CraftApp;
 
 /// The key our entry has in a client's `mcpServers`.
-pub use artcraft_launcher_core::mcp_config::SERVER_KEY;
+pub use werdenskantoor_core::mcp_config::SERVER_KEY;
 /// The app list and its folder override, from `craft-ai-agents` (the one place that reads and
 /// writes them, for the launcher, the gateway and every app).
 pub use craft_ai_agents::{APPS_FILE, AppEntry, DIR_ENV};
 /// Largest client configuration read; anything bigger is not a configuration file.
 const MAX_CONFIG_BYTES: u64 = 64 << 20;
 
-/// The app list's folder: [`DIR_ENV`], otherwise `ArtCraft/mcp` in the per-user local
-/// configuration folder (beside the AI layer's `ArtCraft/ai`).
+/// The app list's folder: [`DIR_ENV`], otherwise `Werdens Media/mcp` in the per-user local
+/// configuration folder (beside the AI layer's `Werdens Media/ai`).
 pub fn mcp_dir() -> Option<PathBuf> {
     craft_ai_agents::agents_dir()
 }
@@ -223,15 +223,15 @@ pub fn unregister(config: &Path, gateway: &Path) -> Result<(), String> {
 
 /// Every installed Craft app with a usable MCP command, in suite order.
 /// The backend supplies detection so tests can substitute their own installed copies.
-pub fn installed_apps(detect: impl Fn(&CraftApp) -> Option<artcraft_launcher_core::Installed>) -> Vec<AppEntry> {
+pub fn installed_apps(detect: impl Fn(&CraftApp) -> Option<werdenskantoor_core::Installed>) -> Vec<AppEntry> {
     #[cfg(target_os = "linux")]
     let previous = mcp_dir().map(|dir| found_before(&dir)).unwrap_or_default();
-    artcraft_launcher_core::SUITE
+    werdenskantoor_core::SUITE
         .iter()
         .filter_map(|app| {
             let installed = detect(app)?;
             #[cfg(target_os = "linux")]
-            if installed.source == artcraft_launcher_core::InstallSource::Flatpak {
+            if installed.source == werdenskantoor_core::InstallSource::Flatpak {
                 // The MCP gateway starts on the host and needs an absolute host path.
                 if crate::process::in_sandbox() {
                     return None;
@@ -254,7 +254,7 @@ fn native_entry(app: &CraftApp, location: &str) -> Option<AppEntry> {
 #[cfg(target_os = "linux")]
 fn flatpak_entry(
     app: &CraftApp,
-    installed: &artcraft_launcher_core::Installed,
+    installed: &werdenskantoor_core::Installed,
     flatpak: PathBuf,
     agent_args: Vec<String>,
     previous: &[&AppEntry],
@@ -306,7 +306,7 @@ pub(crate) fn flatpak_agent_args(app: &CraftApp) -> Result<Vec<String>, &'static
 
 #[cfg(target_os = "linux")]
 fn flatpak_registry_args(config: &Path, dir: &Path, flags: Option<&str>) -> Result<Vec<String>, &'static str> {
-    if dir != config.join("ArtCraft/mcp") {
+    if dir != config.join("Werdens Media/mcp") {
         return Err(FLATPAK_REGISTRY_OVERRIDE);
     }
     flatpak_consent_args(config, dir, flags).ok_or(FLATPAK_REGISTRY_SETUP_FAILED)
@@ -315,14 +315,14 @@ fn flatpak_registry_args(config: &Path, dir: &Path, flags: Option<&str>) -> Resu
 #[cfg(target_os = "linux")]
 fn flatpak_consent_args(config: &Path, dir: &Path, inherited_flags: Option<&str>) -> Option<Vec<String>> {
     // CRAFT_MCP_DIR can name an arbitrary folder. Only the dedicated default registry is shared.
-    if !config.is_absolute() || dir != config.join("ArtCraft/mcp") {
+    if !config.is_absolute() || dir != config.join("Werdens Media/mcp") {
         return None;
     }
     // Mount the directory even before consent is on. The launcher creates, replaces and removes
     // apps.json while the sandbox is running, so mounting just that file would miss updates.
     std::fs::create_dir_all(config).ok()?;
     let mut registry = config.canonicalize().ok()?;
-    for name in ["ArtCraft", "mcp"] {
+    for name in ["Werdens Media", "mcp"] {
         registry.push(name);
         match std::fs::create_dir(&registry) {
             Ok(()) => {}
@@ -365,7 +365,7 @@ fn cli_path_for(location: &str, app: &CraftApp) -> Option<PathBuf> {
 }
 
 /// Names another `craft-ai-mcp` than the one beside the launcher (development, tests).
-pub const GATEWAY_PATH_ENV: &str = "ARTCRAFT_LAUNCHER_GATEWAY_PATH";
+pub const GATEWAY_PATH_ENV: &str = "WERDENSKANTOOR_GATEWAY_PATH";
 
 /// The `craft-ai-mcp` gateway the launcher ships beside itself, or [`GATEWAY_PATH_ENV`].
 pub fn locate_gateway() -> Option<PathBuf> {
@@ -492,12 +492,12 @@ pub(crate) fn flag_on_in(flags: &craft_flags::Flags) -> bool {
 }
 
 /// Whether AI agents are enabled in the launcher: the `AI-MCP` flag is on in
-/// `ArtCraft/flags.toml` or `CRAFT_FLAGS`.
+/// `Werdens Media/flags.toml` or `CRAFT_FLAGS`.
 pub fn flag_on() -> bool {
     flag_on_in(&craft_flags::load())
 }
 
-const NO_FLAG: &str = "the AI-MCP feature flag is off (ArtCraft/flags.toml or CRAFT_FLAGS)";
+const NO_FLAG: &str = "the AI-MCP feature flag is off (Werdens Media/flags.toml or CRAFT_FLAGS)";
 
 const NO_GATEWAY: &str = "the Craft gateway (craft-ai-mcp) is not installed beside the launcher";
 

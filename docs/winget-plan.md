@@ -32,22 +32,22 @@ _Implements [winget-spec.md](winget-spec.md). Steps run in order; each lists its
 
 ## 4. Manifests and housekeeping (winget-pkgs, SpecterShell) [1, 2, 3]
 
-- Agree with SpecterShell the bot fields in spec req. 6–8; remove ArtCraft's `.exe`; fix DesignCraft's product codes.
+- Agree with SpecterShell the bot fields in spec req. 6–8; remove Werdens Media's `.exe`; fix DesignCraft's product codes.
 - Comment on the obsolete/duplicate PRs and ask moderators to close them (req. 10).
-- Check: `winget show --id ArtCraft.<App> --exact` shows both scopes; `winget install --scope machine` lands in `Program Files\ArtCraft`.
+- Check: `winget show --id Werdens Media.<App> --exact` shows both scopes; `winget install --scope machine` lands in `Program Files\Werdens Media`.
 - Done when every published package carries the fields for two consecutive bot releases.
 
-## 5. Launcher drives WinGet (craft-launcher) [4–9; 6 ships with or after 9]
+## 5. Launcher drives WinGet (werdens-kantoor) [4–9; 6 ships with or after 9]
 
 1. Rebase #1080 (helper), which tracks RFC-0102's transition items for `msi_batch.rs` and `msi_session.rs`. Fix its P2s: unsafe exception moves to AGENTS.md `## This repository` with maintainer sign-off; `msi_session.rs`'s self-elevation folds into the helper. Delete `msi_batch.rs`'s PowerShell route (req. 11).
-2. `crates/native/src/winget.rs` (storytold/craft-launcher#1839): availability with a reason (WinGet 1.6 or newer, where `--skip-dependencies` first exists; D4 says 1.5), exit code → D4 action, and the command lines of req. 12, including the two-call downgrade. Unit tests for the mapping and arguments. Finding and verifying `winget.exe` comes with the helper (#1080), and app → ID with the catalog's `winget_id` (#565 step 4).
+2. `crates/native/src/winget.rs` (Theberas04/werdens-kantoor#1839): availability with a reason (WinGet 1.6 or newer, where `--skip-dependencies` first exists; D4 says 1.5), exit code → D4 action, and the command lines of req. 12, including the two-call downgrade. Unit tests for the mapping and arguments. Finding and verifying `winget.exe` comes with the helper (#1080), and app → ID with the catalog's `winget_id` (#565 step 4).
 3. Helper runs the WinGet calls and the `msiexec` fallback; nightlies use the fallback route (req. 14, 17).
 4. UI: indeterminate progress and per-app results (req. 15).
 5. Catalog `winget_id`, ownership record, adoption, D10 health check, craft-update stepping aside: #565 steps 4–7 as written.
 - Check: #565 step 10 matrix plus the spec's acceptance list.
 - Done when the spec's PowerShell grep finds only `nightly_signing.rs` (step 6) and the matrix passes.
 
-## 6. Follow-up tickets (craft-launcher)
+## 6. Follow-up tickets (werdens-kantoor)
 
 - Claude Desktop restart without PowerShell (req. 19): done in #1673.
 - Fix the native Authenticode check (req. 20, needs the rule-13 exception) under the issue opened in step 1.

@@ -1,4 +1,4 @@
-//! "Start ArtCraft Launcher when I log in".
+//! "Start Werdens Kantoor when I log in".
 //!
 //! - macOS: a LaunchAgent in `~/Library/LaunchAgents`.
 //! - Windows: a value under `HKCU\…\CurrentVersion\Run`.
@@ -11,12 +11,12 @@ use std::ffi::OsString;
 use std::path::{Path, PathBuf};
 
 #[cfg_attr(windows, allow(dead_code))]
-const ID: &str = "ai.storyteller.artcraft-launcher";
+const ID: &str = "nl.werdensmedia.werdenskantoor";
 /// The command-line flag a login start passes.
 pub const HIDDEN_FLAG: &str = "--hidden";
 /// The command the Flatpak exports (`command:` in `packaging/linux/flatpak/*.yml`).
 #[cfg_attr(any(target_os = "macos", windows), allow(dead_code))]
-const FLATPAK_COMMAND: &str = "artcraft-launcher";
+const FLATPAK_COMMAND: &str = "werdenskantoor";
 
 /// The program to start at login: the AppImage when running from one, else this executable.
 /// Windows has no AppImage, so a leftover `$APPIMAGE` is ignored there and the running
@@ -48,7 +48,7 @@ pub fn is_enabled() -> bool {
     #[cfg(target_os = "macos")]
     return agent().is_ok_and(|p| p.exists());
     #[cfg(windows)]
-    return windows_run().and_then(|k| k.get_value::<String, _>("ArtCraft Launcher").ok()).is_some();
+    return windows_run().and_then(|k| k.get_value::<String, _>("Werdens Kantoor").ok()).is_some();
     #[cfg(not(any(target_os = "macos", windows)))]
     return {
         let flatpak = this_flatpak();
@@ -86,9 +86,9 @@ pub fn set_enabled(on: bool) -> Result<(), String> {
             .map_err(|e| format!("couldn't change the startup list ({e})"))?;
         if on {
             let value = run_value(&program()?);
-            key.set_value("ArtCraft Launcher", &value).map_err(|e| format!("couldn't change the startup list ({e})"))
+            key.set_value("Werdens Kantoor", &value).map_err(|e| format!("couldn't change the startup list ({e})"))
         } else {
-            match key.delete_value("ArtCraft Launcher") {
+            match key.delete_value("Werdens Kantoor") {
                 Ok(()) => Ok(()),
                 Err(e) if e.kind() == std::io::ErrorKind::NotFound => Ok(()),
                 Err(e) => Err(format!("couldn't change the startup list ({e})")),
@@ -171,7 +171,7 @@ fn run_value(exe: &std::path::Path) -> String {
 /// The program a `Run` value starts. A quoted path is taken as written. An unquoted value is
 /// resolved the way Windows resolves a Run command line: each whitespace-separated prefix is
 /// tried in order, and the first path that exists (or cannot be checked) is the program. That
-/// keeps `C:\Portable\launcher.exe minimized` and `C:\Builds\ArtCraft - Portable\launcher.exe`
+/// keeps `C:\Portable\launcher.exe minimized` and `C:\Builds\Werdens Media - Portable\launcher.exe`
 /// intact, and still accepts a path with spaces followed by `--hidden` or `/min`.
 #[cfg_attr(not(windows), allow(dead_code))]
 fn stored_program(stored: &str, exists: impl Fn(&Path) -> std::io::Result<bool>) -> &str {
@@ -254,7 +254,7 @@ fn repointed(stored: &str, exe: &std::path::Path, exists: impl Fn(&std::path::Pa
 pub fn refresh() {
     #[cfg(windows)]
     {
-        let Some(stored) = windows_run().and_then(|k| k.get_value::<String, _>("ArtCraft Launcher").ok()) else {
+        let Some(stored) = windows_run().and_then(|k| k.get_value::<String, _>("Werdens Kantoor").ok()) else {
             return;
         };
         let exe = match program() {
@@ -343,7 +343,7 @@ fn flatpak_exec(app_id: &str) -> String {
 #[cfg_attr(any(target_os = "macos", windows), allow(dead_code))]
 fn entry_text(exec: &str, extra: &str) -> String {
     format!(
-        "[Desktop Entry]\nType=Application\nName=ArtCraft Launcher\nComment=Install and update the Craft App Suite\nExec={exec} {HIDDEN_FLAG}\nIcon={ID}\nTerminal=false\nX-GNOME-Autostart-enabled=true\n{extra}"
+        "[Desktop Entry]\nType=Application\nName=Werdens Kantoor\nComment=Install and update the Craft App Suite\nExec={exec} {HIDDEN_FLAG}\nIcon={ID}\nTerminal=false\nX-GNOME-Autostart-enabled=true\n{extra}"
     )
 }
 
@@ -375,8 +375,8 @@ fn remove(path: &std::path::Path) -> Result<(), String> {
 mod tests {
     use super::*;
 
-    const ENTRY: &str = "/home/u/.config/autostart/ai.storyteller.artcraft-launcher.desktop";
-    const SANDBOX_CONFIG: &str = "/home/u/.var/app/ai.storyteller.artcraft-launcher/config";
+    const ENTRY: &str = "/home/u/.config/autostart/nl.werdensmedia.werdenskantoor.desktop";
+    const SANDBOX_CONFIG: &str = "/home/u/.var/app/nl.werdensmedia.werdenskantoor/config";
 
     fn env<'a>(vars: &'a [(&str, &str)]) -> impl Fn(&str) -> Option<OsString> + 'a {
         move |name| vars.iter().find(|(k, _)| *k == name).map(|(_, v)| OsString::from(v))
@@ -403,7 +403,7 @@ mod tests {
     #[test]
     fn flatpak_entry_follows_host_xdg_config_home() {
         let vars = [("HOME", "/home/u"), ("XDG_CONFIG_HOME", SANDBOX_CONFIG), ("HOST_XDG_CONFIG_HOME", "/home/u/cfg")];
-        assert_eq!(autostart_path(Some(ID), env(&vars), home), Some(PathBuf::from("/home/u/cfg/autostart/ai.storyteller.artcraft-launcher.desktop")));
+        assert_eq!(autostart_path(Some(ID), env(&vars), home), Some(PathBuf::from("/home/u/cfg/autostart/nl.werdensmedia.werdenskantoor.desktop")));
         // A relative one isn't allowed by the XDG spec: ~/.config.
         let vars = [("HOME", "/home/u"), ("XDG_CONFIG_HOME", SANDBOX_CONFIG), ("HOST_XDG_CONFIG_HOME", "cfg")];
         assert_eq!(autostart_path(Some(ID), env(&vars), home), Some(PathBuf::from(ENTRY)));
@@ -412,13 +412,13 @@ mod tests {
     /// A renamed build beside the stable one keeps its own entry; outside a Flatpak the name stays.
     #[test]
     fn entry_file_is_named_after_the_flatpak_app_id() {
-        let devel = "ai.storyteller.artcraft-launcher.Devel";
+        let devel = "nl.werdensmedia.werdenskantoor.Devel";
         assert_eq!(
             autostart_path(Some(devel), env(&[]), home),
-            Some(PathBuf::from("/home/u/.config/autostart/ai.storyteller.artcraft-launcher.Devel.desktop"))
+            Some(PathBuf::from("/home/u/.config/autostart/nl.werdensmedia.werdenskantoor.Devel.desktop"))
         );
         let host = autostart_path(None, env(&[("FLATPAK_ID", devel)]), home);
-        assert_eq!(host, dirs::config_dir().map(|c| c.join("autostart").join("ai.storyteller.artcraft-launcher.desktop")));
+        assert_eq!(host, dirs::config_dir().map(|c| c.join("autostart").join("nl.werdensmedia.werdenskantoor.desktop")));
     }
 
     /// An entry left by the host build doesn't count in the Flatpak, and turning the setting on
@@ -430,7 +430,7 @@ mod tests {
         assert!(!is_enabled_at(&path, None));
         assert!(!is_enabled_at(&path, Some(ID)));
 
-        enable_at(&path, None, || Ok(PathBuf::from("/usr/bin/artcraft-launcher"))).unwrap();
+        enable_at(&path, None, || Ok(PathBuf::from("/usr/bin/werdenskantoor"))).unwrap();
         assert!(is_enabled_at(&path, None));
         assert!(!is_enabled_at(&path, Some(ID)));
 
@@ -444,10 +444,10 @@ mod tests {
         let entry = flatpak_autostart_entry(ID);
         assert!(is_flatpak_entry(&entry, ID));
         assert!(is_flatpak_entry(&entry.replace('\n', " \r\n"), ID));
-        assert!(!is_flatpak_entry(&entry, "ai.storyteller.artcraft-launcher.Devel"));
-        assert!(!is_flatpak_entry(&autostart_entry(Path::new("/usr/bin/artcraft-launcher")).unwrap(), ID));
+        assert!(!is_flatpak_entry(&entry, "nl.werdensmedia.werdenskantoor.Devel"));
+        assert!(!is_flatpak_entry(&autostart_entry(Path::new("/usr/bin/werdenskantoor")).unwrap(), ID));
         // Flatpak-looking id but a host Exec line: not ours.
-        let host_exec = entry.replace("Exec=flatpak run --command=artcraft-launcher", "Exec=/usr/bin/artcraft-launcher");
+        let host_exec = entry.replace("Exec=flatpak run --command=werdenskantoor", "Exec=/usr/bin/werdenskantoor");
         assert!(!is_flatpak_entry(&host_exec, ID));
     }
 
@@ -469,7 +469,7 @@ mod tests {
     fn flatpak_entry_must_start_this_app() {
         let entry = flatpak_autostart_entry(ID);
         let other = entry.replace(
-            "Exec=flatpak run --command=artcraft-launcher ai.storyteller.artcraft-launcher --hidden",
+            "Exec=flatpak run --command=werdenskantoor nl.werdensmedia.werdenskantoor --hidden",
             "Exec=flatpak run --command=other com.example.Other --hidden",
         );
         assert!(!is_flatpak_entry(&other, ID));
@@ -483,7 +483,7 @@ mod tests {
         let flatpak = flatpak_autostart_entry(ID);
         let in_action = format!(
             "{}[Desktop Action flatpak]\n{}",
-            autostart_entry(Path::new("/usr/bin/artcraft-launcher")).unwrap(),
+            autostart_entry(Path::new("/usr/bin/werdenskantoor")).unwrap(),
             flatpak.replace("[Desktop Entry]\n", "")
         );
         assert!(!is_flatpak_entry(&in_action, ID));
@@ -498,25 +498,25 @@ mod tests {
     fn flatpak_form_needs_flatpak_info() {
         assert_eq!(flatpak_app(false, Some("com.example.Ide")), None);
         assert_eq!(flatpak_app(false, None), None);
-        assert_eq!(flatpak_app(true, Some("ai.storyteller.artcraft-launcher.Devel")), Some("ai.storyteller.artcraft-launcher.Devel"));
+        assert_eq!(flatpak_app(true, Some("nl.werdensmedia.werdenskantoor.Devel")), Some("nl.werdensmedia.werdenskantoor.Devel"));
         assert_eq!(flatpak_app(true, None), Some(ID));
     }
 
-    /// #1204: /app/bin/artcraft-launcher exists only inside the sandbox.
+    /// #1204: /app/bin/werdenskantoor exists only inside the sandbox.
     #[test]
     fn flatpak_entry_starts_the_app_through_flatpak_run() {
-        let entry = flatpak_autostart_entry("ai.storyteller.artcraft-launcher");
+        let entry = flatpak_autostart_entry("nl.werdensmedia.werdenskantoor");
         let exec = exec_line(&entry);
         assert!(exec.starts_with("flatpak run "), "{exec}");
         assert!(exec.ends_with(" --hidden"), "{exec}");
-        assert_eq!(exec, "flatpak run --command=artcraft-launcher ai.storyteller.artcraft-launcher --hidden");
-        assert!(entry.contains("\nX-Flatpak=ai.storyteller.artcraft-launcher\n"), "{entry}");
+        assert_eq!(exec, "flatpak run --command=werdenskantoor nl.werdensmedia.werdenskantoor --hidden");
+        assert!(entry.contains("\nX-Flatpak=nl.werdensmedia.werdenskantoor\n"), "{entry}");
         assert!(!entry.contains("/app/"), "{entry}");
     }
 
     #[test]
     fn flatpak_id_is_the_sandboxes_when_it_is_a_valid_one() {
-        assert_eq!(flatpak_id(Some("ai.storyteller.artcraft-launcher.Devel")), "ai.storyteller.artcraft-launcher.Devel");
+        assert_eq!(flatpak_id(Some("nl.werdensmedia.werdenskantoor.Devel")), "nl.werdensmedia.werdenskantoor.Devel");
         for bad in [None, Some(""), Some("-a.b"), Some("a b.c"), Some("a.b\nExec=evil"), Some("a.b%u"), Some("nodot")] {
             assert_eq!(flatpak_id(bad), ID, "{bad:?}");
         }
@@ -525,16 +525,16 @@ mod tests {
     #[test]
     fn host_entry_is_unchanged() {
         assert_eq!(
-            autostart_entry(Path::new("/usr/bin/artcraft-launcher")).as_deref(),
+            autostart_entry(Path::new("/usr/bin/werdenskantoor")).as_deref(),
             Some(
-                "[Desktop Entry]\nType=Application\nName=ArtCraft Launcher\nComment=Install and update the Craft App Suite\nExec=\"/usr/bin/artcraft-launcher\" --hidden\nIcon=ai.storyteller.artcraft-launcher\nTerminal=false\nX-GNOME-Autostart-enabled=true\n"
+                "[Desktop Entry]\nType=Application\nName=Werdens Kantoor\nComment=Install and update the Craft App Suite\nExec=\"/usr/bin/werdenskantoor\" --hidden\nIcon=nl.werdensmedia.werdenskantoor\nTerminal=false\nX-GNOME-Autostart-enabled=true\n"
             )
         );
     }
 
     #[test]
     fn run_value_quotes_the_path_and_starts_hidden() {
-        assert_eq!(run_value(Path::new("C:/Program Files/ArtCraft/launcher.exe")), "\"C:/Program Files/ArtCraft/launcher.exe\" --hidden");
+        assert_eq!(run_value(Path::new("C:/Program Files/Werdens Media/launcher.exe")), "\"C:/Program Files/Werdens Media/launcher.exe\" --hidden");
     }
 
     #[test]
@@ -547,8 +547,8 @@ mod tests {
 
     #[test]
     fn a_run_value_for_another_program_that_still_exists_is_left_alone() {
-        let other = run_value(Path::new("C:/Program Files/ArtCraft/launcher.exe"));
-        let existing = Path::new("C:/Program Files/ArtCraft/launcher.exe");
+        let other = run_value(Path::new("C:/Program Files/Werdens Media/launcher.exe"));
+        let existing = Path::new("C:/Program Files/Werdens Media/launcher.exe");
         assert_eq!(repointed(&other, Path::new("D:/Portable/launcher.exe"), |p| Ok(p == existing)), None);
     }
 
@@ -583,11 +583,11 @@ mod tests {
 
     #[test]
     fn a_run_value_whose_folder_name_contains_a_spaced_dash_is_left_alone() {
-        let existing = Path::new("C:/Builds/ArtCraft - Portable/launcher.exe");
+        let existing = Path::new("C:/Builds/Werdens Media - Portable/launcher.exe");
         let exists = |p: &Path| Ok(p == existing);
         let other = Path::new("D:/Dev/launcher.exe");
-        assert_eq!(repointed("C:/Builds/ArtCraft - Portable/launcher.exe", other, exists), None);
-        assert_eq!(repointed("C:/Builds/ArtCraft - Portable/launcher.exe --hidden", other, exists), None);
+        assert_eq!(repointed("C:/Builds/Werdens Media - Portable/launcher.exe", other, exists), None);
+        assert_eq!(repointed("C:/Builds/Werdens Media - Portable/launcher.exe --hidden", other, exists), None);
     }
 
     #[test]
@@ -600,7 +600,7 @@ mod tests {
     #[test]
     fn expand_env_replaces_known_names_and_keeps_unknown_ones() {
         let lookup = |name: &str| (name == "LOCALAPPDATA").then(|| "C:/Users/a/AppData/Local".to_string());
-        assert_eq!(expand_env("%LOCALAPPDATA%/ArtCraft/launcher.exe", lookup), "C:/Users/a/AppData/Local/ArtCraft/launcher.exe");
+        assert_eq!(expand_env("%LOCALAPPDATA%/Werdens Media/launcher.exe", lookup), "C:/Users/a/AppData/Local/Werdens Media/launcher.exe");
         assert_eq!(expand_env("%NOPE%/launcher.exe", lookup), "%NOPE%/launcher.exe");
         assert_eq!(expand_env("100%/x", lookup), "100%/x");
     }
@@ -608,9 +608,9 @@ mod tests {
     #[test]
     fn an_expandable_run_value_whose_program_exists_is_left_alone() {
         let lookup = |name: &str| (name == "LOCALAPPDATA").then(|| "C:/Users/a/AppData/Local".to_string());
-        let existing = Path::new("C:/Users/a/AppData/Local/ArtCraft/launcher.exe");
+        let existing = Path::new("C:/Users/a/AppData/Local/Werdens Media/launcher.exe");
         let exists = |p: &Path| Ok(p.to_str().is_some_and(|t| Path::new(&expand_env(t, lookup)) == existing));
-        let stored = "\"%LOCALAPPDATA%/ArtCraft/launcher.exe\" --hidden";
+        let stored = "\"%LOCALAPPDATA%/Werdens Media/launcher.exe\" --hidden";
         assert_eq!(repointed(stored, Path::new("D:/Portable/launcher.exe"), exists), None);
     }
 
@@ -619,21 +619,21 @@ mod tests {
     #[test]
     fn an_expandable_run_value_whose_program_is_gone_is_repointed() {
         let lookup = |name: &str| (name == "LOCALAPPDATA").then(|| "C:/Users/a/AppData/Local".to_string());
-        let unexpanded = Path::new("%LOCALAPPDATA%/ArtCraft/launcher.exe");
+        let unexpanded = Path::new("%LOCALAPPDATA%/Werdens Media/launcher.exe");
         let exists = |p: &Path| {
             let expanded = PathBuf::from(expand_env(&p.to_string_lossy(), lookup));
             Ok(expanded.as_path() == unexpanded)
         };
-        let stored = "\"%LOCALAPPDATA%/ArtCraft/launcher.exe\" --hidden";
+        let stored = "\"%LOCALAPPDATA%/Werdens Media/launcher.exe\" --hidden";
         assert_eq!(repointed(stored, Path::new("D:/Portable/launcher.exe"), exists), Some("\"D:/Portable/launcher.exe\" --hidden".to_string()));
     }
 
     #[test]
     fn an_expandable_run_value_with_other_arguments_whose_program_exists_is_left_alone() {
         let lookup = |name: &str| (name == "LOCALAPPDATA").then(|| "C:/Users/a/AppData/Local".to_string());
-        let existing = Path::new("C:/Users/a/AppData/Local/ArtCraft/launcher.exe");
+        let existing = Path::new("C:/Users/a/AppData/Local/Werdens Media/launcher.exe");
         let exists = |p: &Path| Ok(p.to_str().is_some_and(|t| Path::new(&expand_env(t, lookup)) == existing));
-        let stored = "\"%LOCALAPPDATA%/ArtCraft/launcher.exe\" --minimized";
+        let stored = "\"%LOCALAPPDATA%/Werdens Media/launcher.exe\" --minimized";
         assert_eq!(repointed(stored, Path::new("D:/Portable/launcher.exe"), exists), None);
     }
 
@@ -655,19 +655,19 @@ mod tests {
         assert_eq!(stored_program("C:/Portable/launcher.exe /min", exists("C:/Portable/launcher.exe")), "C:/Portable/launcher.exe");
         assert_eq!(stored_program("C:/Portable/launcher.exe minimized", exists("C:/Portable/launcher.exe")), "C:/Portable/launcher.exe");
         assert_eq!(
-            stored_program("C:/Builds/ArtCraft - Portable/launcher.exe", exists("C:/Builds/ArtCraft - Portable/launcher.exe")),
-            "C:/Builds/ArtCraft - Portable/launcher.exe"
+            stored_program("C:/Builds/Werdens Media - Portable/launcher.exe", exists("C:/Builds/Werdens Media - Portable/launcher.exe")),
+            "C:/Builds/Werdens Media - Portable/launcher.exe"
         );
         assert_eq!(
-            stored_program("C:/Builds/ArtCraft - Portable/launcher.exe --hidden", exists("C:/Builds/ArtCraft - Portable/launcher.exe")),
-            "C:/Builds/ArtCraft - Portable/launcher.exe"
+            stored_program("C:/Builds/Werdens Media - Portable/launcher.exe --hidden", exists("C:/Builds/Werdens Media - Portable/launcher.exe")),
+            "C:/Builds/Werdens Media - Portable/launcher.exe"
         );
     }
 
     #[test]
     fn program_from_ignores_appimage_on_windows_only() {
-        let app = OsString::from("/tmp/ArtCraft.AppImage");
-        let exe = PathBuf::from("C:/ArtCraft/launcher.exe");
+        let app = OsString::from("/tmp/Werdens Media.AppImage");
+        let exe = PathBuf::from("C:/Werdens Media/launcher.exe");
         let got = program_from(Some(app.clone()), || Ok(exe.clone())).unwrap();
         if cfg!(windows) {
             assert_eq!(got, exe);
@@ -678,7 +678,7 @@ mod tests {
 
     #[test]
     fn program_from_uses_the_running_executable_when_appimage_is_absent() {
-        let exe = PathBuf::from("C:/ArtCraft/launcher.exe");
+        let exe = PathBuf::from("C:/Werdens Media/launcher.exe");
         assert_eq!(program_from(None, || Ok(exe.clone())).unwrap(), exe);
     }
 }

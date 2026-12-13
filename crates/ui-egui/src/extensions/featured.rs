@@ -8,8 +8,8 @@
 //! Invariant: nothing here waits. Without the list the page is whole, only without covers.
 use std::sync::mpsc::TryRecvError;
 
-use artcraft_launcher_core::extensions::{CatalogPage, Featured, FeaturedReply};
-use artcraft_launcher_core::protocol::Backend;
+use werdenskantoor_core::extensions::{CatalogPage, Featured, FeaturedReply};
+use werdenskantoor_core::protocol::Backend;
 
 #[derive(Default)]
 pub(super) struct Covers {
@@ -58,8 +58,8 @@ impl Covers {
 mod tests {
     use std::cell::RefCell;
 
-    use artcraft_launcher_core::extensions::{CatalogPage, CatalogReply, Featured, FeaturedReply, Listing};
-    use artcraft_launcher_core::protocol::{Backend, Capabilities, Command, Event};
+    use werdenskantoor_core::extensions::{CatalogPage, CatalogReply, Featured, FeaturedReply, Listing};
+    use werdenskantoor_core::protocol::{Backend, Capabilities, Command, Event};
 
     use super::super::Extensions;
 
@@ -79,7 +79,7 @@ mod tests {
         fn capabilities(&self) -> Capabilities {
             Capabilities { manage_apps: false, reveal_label: "Show", self_update: false, desktop_shortcuts: false }
         }
-        fn platform(&self) -> Option<artcraft_launcher_core::Platform> {
+        fn platform(&self) -> Option<werdenskantoor_core::Platform> {
             None
         }
         fn now(&self) -> i64 {

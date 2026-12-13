@@ -3,7 +3,7 @@
 # exports VERSION, NFPM_ARCH and GLIBC_FLOOR (the build runner's glibc baseline).
 #
 #   nfpm package -f packaging/linux/nfpm.yaml -p deb -t dist/release/
-name: artcraft-launcher
+name: werdenskantoor
 arch: ${NFPM_ARCH}
 platform: linux
 version: ${VERSION}
@@ -12,13 +12,13 @@ version_schema: semver
 release: 1
 section: utils
 priority: optional
-maintainer: ${ARTCRAFT_LAUNCHER_MAINTAINER}
+maintainer: ${WERDENSKANTOOR_MAINTAINER}
 vendor: Learning Machines LLC
-homepage: https://github.com/storytold/craft-launcher
+homepage: https://github.com/Theberas04/werdens-kantoor
 license: MIT OR Apache-2.0
 description: |-
   Install, update and launch the Craft App Suite.
-  ArtCraft Launcher lists PhotoCraft, LightCraft, FilmCraft, DesignCraft,
+  Werdens Kantoor lists PhotoCraft, LightCraft, FilmCraft, DesignCraft,
   VectorCraft, PdfCraft, EffectCraft, WordCraft, DeckCraft, GridCraft, CADCraft,
   SoundCraft and FigCraft, installs the right build for this computer and keeps
   them up to date from GitHub releases. It can live in the system tray.
@@ -67,8 +67,8 @@ overrides:
       - xdg-desktop-portal
 
 contents:
-  - src: ${STAGE}/usr/bin/artcraft-launcher
-    dst: /usr/bin/artcraft-launcher
+  - src: ${STAGE}/usr/bin/werdenskantoor
+    dst: /usr/bin/werdenskantoor
     file_info: { mode: 0755 }
   # The craft-ai-mcp gateway the launcher ships (Settings › AI agents).
   - src: ${STAGE}/usr/bin/craft-ai-mcp

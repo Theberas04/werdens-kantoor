@@ -1,7 +1,7 @@
 // Authored synthetic archives and disposable generated test keys, plus one real signed stable
 // release file checked against the configured production signer. No test key is reachable
 // through a runtime trust override.
-use artcraft_launcher_core::nightly::InstallChannel;
+use werdenskantoor_core::nightly::InstallChannel;
 use sha2::{Digest, Sha256};
 
 struct DisposableKey {
@@ -248,20 +248,20 @@ fn machine_status_never_accepts_error_multiple_signer_or_expiry_even_with_valids
     assert!(status(&crate::process::RunOutput::exit(1, &valid, "failure"), &pin, crate::now()).is_err());
     // A signature by a key other than the pinned one (the only key imported) says so plainly.
     let unknown = "[GNUPG:] NEWSIG\n[GNUPG:] ERRSIG 0123456789ABCDEF 22 8 00 1795280000 9 -\n[GNUPG:] NO_PUBKEY 0123456789ABCDEF\n";
-    assert_eq!(status(&crate::process::RunOutput::exit(2, unknown, ""), &pin, crate::now()).unwrap_err(), refused(NOT_SIGNED_BY_ARTCRAFT));
+    assert_eq!(status(&crate::process::RunOutput::exit(2, unknown, ""), &pin, crate::now()).unwrap_err(), refused(NOT_SIGNED_BY_WERDENSMEDIA));
     // A bad signature refuses the archive; a verifier that fails without a verdict doesn't.
     let bad = "[GNUPG:] NEWSIG\n[GNUPG:] BADSIG 0123456789ABCDEF test\n";
     assert!(
-        matches!(status(&crate::process::RunOutput::exit(1, bad, ""), &pin, crate::now()), Err(PrepareError::Refused(message)) if message != NOT_SIGNED_BY_ARTCRAFT)
+        matches!(status(&crate::process::RunOutput::exit(1, bad, ""), &pin, crate::now()), Err(PrepareError::Refused(message)) if message != NOT_SIGNED_BY_WERDENSMEDIA)
     );
     assert!(matches!(status(&crate::process::RunOutput::exit(2, "", "gpg: fatal"), &pin, crate::now()), Err(PrepareError::Unavailable(_))));
     // An algorithm this gpg can't do is the system's limit, not another signer.
     let unsupported = "[GNUPG:] NEWSIG\n[GNUPG:] ERRSIG 0123456789ABCDEF 22 8 00 1795280000 4 -\n";
     assert!(
-        matches!(status(&crate::process::RunOutput::exit(2, unsupported, ""), &pin, crate::now()), Err(PrepareError::Unavailable(message)) if message != NOT_SIGNED_BY_ARTCRAFT)
+        matches!(status(&crate::process::RunOutput::exit(2, unsupported, ""), &pin, crate::now()), Err(PrepareError::Unavailable(message)) if message != NOT_SIGNED_BY_WERDENSMEDIA)
     );
     let missing_key_only = "[GNUPG:] NEWSIG\n[GNUPG:] ERRSIG 0123456789ABCDEF 22 8 00 1795280000 9 -\n";
-    assert_eq!(status(&crate::process::RunOutput::exit(2, missing_key_only, ""), &pin, crate::now()).unwrap_err(), refused(NOT_SIGNED_BY_ARTCRAFT));
+    assert_eq!(status(&crate::process::RunOutput::exit(2, missing_key_only, ""), &pin, crate::now()).unwrap_err(), refused(NOT_SIGNED_BY_WERDENSMEDIA));
     assert!(status(&crate::process::RunOutput::success(&valid), &"B".repeat(40), crate::now()).is_err());
 }
 

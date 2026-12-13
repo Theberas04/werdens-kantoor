@@ -28,9 +28,9 @@ jobs:
     # Immutable supporting workflow revision until the new install contract lands upstream.
     uses: storytold/craft-common-actions/.github/workflows/windows-arm64.yml@main
     with:
-      app-name: craft-launcher
-      app-dir: ArtCraft Launcher
-      install-relative-path: Programs/ArtCraft/Launcher
+      app-name: werdens-kantoor
+      app-dir: Werdens Kantoor
+      install-relative-path: Programs/Werdens Media/Launcher
       install-scope: perUser
       is-per-user: true
-      main-binary: artcraft-launcher.exe
+      main-binary: werdenskantoor.exe

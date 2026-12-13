@@ -24,7 +24,7 @@
 
 #![cfg_attr(not(windows), allow(dead_code))]
 
-use artcraft_launcher_core::protocol::CANCELLED;
+use werdenskantoor_core::protocol::CANCELLED;
 
 /// The three Windows Installer steps of a downgrade, and the names the messages use.
 pub(super) struct Steps<'a> {
