@@ -33,6 +33,16 @@ PUB = ASSETS / "launcher-catalog-public-key.pem"
 CATALOG = ASSETS / "werdens-catalog.toml"
 SIG = ASSETS / "werdens-catalog.toml.sig"
 
+# The catalog's records must satisfy `valid_record` in `hosted_catalog.rs`, which
+# wants a non-empty `startup_wm_class` (the desktop entry's, `nl.werdensmedia.<id>`)
+# and identifier-shaped `desktop_categories`.
+DESKTOP_CATEGORIES = {
+    "werdenstekst": ["Office", "WordProcessor"],
+    "werdensreken": ["Office", "Spreadsheet"],
+    "werdenspresentatie": ["Office", "Presentation"],
+    "werdenspdf": ["Office", "Graphics"],
+}
+
 PUBLISHER = "Werdens Media"
 # Werdens Media's brand colour, the same accent the apps carry.
 COLOR = (46, 107, 255)
@@ -163,8 +173,11 @@ def build_catalog() -> str:
             f'kind = "official"',
             f"publisher = {toml_string(PUBLISHER)}",
             f'bundle = "nl.werdensmedia.{app_id}"',
-            f"icon_url = {toml_string(f'https://github.com/Theberas04/werdens-kantoor/blob/main/crates/core/assets/werdens-app-icons/{app_id}.png')}",
+            # `valid_record` in hosted_catalog.rs pins this exact shape.
+            f"icon_url = {toml_string(f'https://github.com/Theberas04/werdens-kantoor/launcher-app-icons/{app_id}-{sha256(icon)}.png')}",
             f"icon_sha256 = {toml_string(sha256(icon))}",
+            f"startup_wm_class = {toml_string(f'nl.werdensmedia.{app_id}')}",
+            "desktop_categories = [" + ", ".join(toml_string(c) for c in DESKTOP_CATEGORIES[app_id]) + "]",
             "",
             "[apps.details]",
             f"headline = {toml_string(headline)}",

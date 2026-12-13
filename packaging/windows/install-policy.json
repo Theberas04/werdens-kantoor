@@ -23,13 +23,13 @@
   "registry": [
     [
       "1",
-      "Software\\Learning Machines LLC\\Werdens Kantoor",
+      "Software\\Werdens Media\\Werdens Kantoor",
       "InstallDir",
       "[INSTALLFOLDER]"
     ],
     [
       "1",
-      "Software\\Learning Machines LLC\\Werdens Kantoor",
+      "Software\\Werdens Media\\Werdens Kantoor",
       "DesktopShortcutChoice",
       "[DESKTOPSHORTCUTCHOICE]"
     ],
@@ -41,13 +41,13 @@
     ],
     [
       "1",
-      "Software\\Learning Machines LLC\\Werdens Kantoor",
+      "Software\\Werdens Media\\Werdens Kantoor",
       "StartMenuShortcut",
       "#1"
     ],
     [
       "1",
-      "Software\\Learning Machines LLC\\Werdens Kantoor",
+      "Software\\Werdens Media\\Werdens Kantoor",
       "DesktopShortcut",
       "#1"
     ]

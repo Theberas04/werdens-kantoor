@@ -609,7 +609,7 @@ mod tests {
         let native = "c".repeat(64);
         // The same subject under another root, a broken chain, the root's name in another case,
         // or a root with the right name but another certificate.
-        for (chained, other_root) in [(true, "CN=Attacker Root, O=Learning Machines Inc, C=US"), (false, root), (true, "")] {
+        for (chained, other_root) in [(true, "CN=Attacker Root, O=Werdens Media, C=US"), (false, root), (true, "")] {
             assert!(check(evidence(&native, subject, chained, other_root, root_sha256, &all), &native).is_err());
         }
         assert!(check(evidence(&native, subject, true, &root.to_lowercase(), root_sha256, &all), &native).is_err());
@@ -619,7 +619,7 @@ mod tests {
         assert!(check(evidence(&native, subject, true, root, root_sha256, &[identity]), &native).is_err());
         assert!(check(evidence(&native, subject, true, root, root_sha256, &[]), &native).is_err());
         // Another subject, even with this identity's EKU and root.
-        for other in ["CN=Learning Machines Inc", "CN=Learning Machines Inc, O=Learning Machines Inc, L=Atlanta, ST=Georgia, C=US"] {
+        for other in ["CN=Werdens Media", "CN=Werdens Media, O=Werdens Media, L=Atlanta, ST=Georgia, C=US"] {
             assert!(check(evidence(&native, other, true, root, root_sha256, &all), &native).is_err());
         }
         // A validly signed Microsoft executable (the CI reference pwsh.exe) is refused by the pin.

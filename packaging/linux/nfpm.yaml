@@ -13,7 +13,7 @@ release: 1
 section: utils
 priority: optional
 maintainer: ${WERDENSKANTOOR_MAINTAINER}
-vendor: Learning Machines LLC
+vendor: Werdens Media
 homepage: https://github.com/Theberas04/werdens-kantoor
 license: MIT OR Apache-2.0
 description: |-

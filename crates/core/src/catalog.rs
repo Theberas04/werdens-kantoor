@@ -43,7 +43,7 @@ pub struct CraftApp {
     pub kind: AppKind,
     /// Who publishes it, as the card's byline shows it (`Werdens Media`, `Tangency Labs`).
     pub publisher: &'static str,
-    /// The publisher its Windows installer names, when it isn't Werdens Media's (`Learning Machines LLC`).
+    /// The publisher its Windows installer names, when it isn't Werdens Media's (`Werdens Media`).
     pub msi_publisher: Option<&'static str>,
     /// The bundle id when it isn't `nl.werdensmedia.<id>` (a community app brings its own).
     pub bundle: Option<&'static str>,

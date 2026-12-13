@@ -53,7 +53,7 @@ pub(crate) struct WindowsPublisher<'a> {
 /// tests on every platform, so CI checks it everywhere; only Windows uses it to admit anything.
 #[cfg(any(windows, test))]
 pub(crate) const WINDOWS_PUBLISHER: Option<WindowsPublisher<'static>> = Some(WindowsPublisher {
-    subject: "CN=Learning Machines Inc, O=Learning Machines Inc, L=Atlanta, S=Georgia, C=US",
+    subject: "CN=Werdens Media, O=Werdens Media, C=NL",
     root: "CN=Microsoft Identity Verification Root Certificate Authority 2020, O=Microsoft Corporation, C=US",
     root_sha256: "5367f20c7ade0e2bca790915056d086b720c33c1fa2a2661acf787e3292e1270",
     ekus: &[CODE_SIGNING_EKU, "1.3.6.1.4.1.311.97.627281783.214399755.66947568.492752054"],

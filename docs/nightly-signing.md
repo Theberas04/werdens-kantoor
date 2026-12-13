@@ -35,7 +35,7 @@ identity, read on 2026-11-23 from the embedded signature of `photocraft.exe` in 
 v0.23.1's `photocraft-0.23.1-windows-x64-portable.zip` (archive SHA-256 `6317e764…60b1`,
 executable SHA-256 `c118ea72…9165`), and confirmed by a Windows 11 reading of the same file:
 
-- Subject `CN=Learning Machines Inc, O=Learning Machines Inc, L=Atlanta, S=Georgia, C=US`.
+- Subject `CN=Werdens Media, O=Werdens Media, C=NL`.
 - Chain: the leaf, Microsoft ID Verified CS EOC CA 03, Microsoft ID Verified Code Signing
   PCA 2021, and the root Microsoft Identity Verification Root Certificate Authority 2020,
   SHA-256 `5367f20c…1270` (the same as Microsoft's published certificate).

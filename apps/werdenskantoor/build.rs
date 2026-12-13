@@ -22,7 +22,7 @@ fn main() {
     res.set_icon("../../assets/app-icon/werdenskantoor.ico")
         .set("ProductName", "Werdens Kantoor")
         .set("FileDescription", "Werdens Kantoor")
-        .set("CompanyName", "Learning Machines LLC")
+        .set("CompanyName", "Werdens Media")
         .set("LegalCopyright", "Copyright (c) the Werdens Kantoor authors. MIT OR Apache-2.0.")
         .set("OriginalFilename", "werdenskantoor.exe")
         .set("InternalName", "werdenskantoor");
