@@ -144,7 +144,7 @@ mod tests {
         let product = "{FCC27CE8-9613-4A6D-9FCE-282D055B404A}";
         for error in [None, Some(NO_CHECK), Some(OFFLINE), Some(FAILED), Some(REVOKED), Some(CERT_REVOKED)] {
             let facts = CachedFacts { error, product_reads: Cell::new(0) };
-            let result = identity::check(&facts, Path::new("cached.msi"), "GridCraft", &[product.into()], |_, code| code == product);
+            let result = identity::check(&facts, Path::new("cached.msi"), "Werdens Reken", &[product.into()], |_, code| code == product);
             assert_eq!(result.is_ok(), error.is_none(), "{error:?}: {result:?}");
             assert_eq!(facts.product_reads.get(), usize::from(error.is_none()), "{error:?}");
         }

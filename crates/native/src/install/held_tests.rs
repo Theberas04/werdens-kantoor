@@ -59,7 +59,7 @@ fn only_a_development_build_skips_the_publisher_check_for_an_unsigned_launcher()
 
 #[test]
 fn only_an_official_apps_all_users_install_needs_the_publisher() {
-    let official = CraftApp::by_id("photocraft").unwrap();
+    let official = CraftApp::by_id("werdenstekst").unwrap();
     let community = werdenskantoor_core::catalog::SUITE.iter().find(|a| a.kind == AppKind::Community).unwrap();
     assert!(needs_publisher(official, true));
     assert!(!needs_publisher(official, false));

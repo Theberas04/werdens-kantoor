@@ -396,5 +396,5 @@ fn a_community_app_is_refused_before_any_prompt() {
     assert_eq!(community.kind, AppKind::Community);
     let refused = refusal(community).unwrap();
     assert!(refused.contains("Nothing was changed") && refused.contains(community.name), "{refused}");
-    assert_eq!(refusal(CraftApp::by_id("photocraft").unwrap()), None);
+    assert_eq!(refusal(CraftApp::by_id("werdenstekst").unwrap()), None);
 }

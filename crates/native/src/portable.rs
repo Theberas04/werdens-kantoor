@@ -616,7 +616,7 @@ pub(crate) mod tests {
     fn refused_nightly_authentication_never_moves_old_files_or_commits_records() {
         let dir = tempfile::tempdir().unwrap();
         let paths = Paths::under(&dir.path().canonicalize().unwrap()).for_channel(werdenskantoor_core::nightly::InstallChannel::Nightly);
-        let app = CraftApp::by_id("photocraft").unwrap();
+        let app = CraftApp::by_id("werdenstekst").unwrap();
         let adapter = crate::nightly_profile::Adapter::PhotoCraftWindowsV1;
         let file = archive(dir.path(), "signed-successor.zip", &[("photocraft.exe", b"old program"), ("LICENSE-MIT", b"notice")]);
         let old = install_checked(
@@ -676,7 +676,7 @@ pub(crate) mod tests {
         let dir = tempfile::tempdir().unwrap();
         let stable = Paths::under(&dir.path().canonicalize().unwrap());
         let paths = stable.clone().for_channel(werdenskantoor_core::nightly::InstallChannel::Nightly);
-        let app = CraftApp::by_id("photocraft").unwrap();
+        let app = CraftApp::by_id("werdenstekst").unwrap();
         let adapter = crate::nightly_profile::Adapter::PhotoCraftWindowsV1;
         let profile = adapter.profile_root(&paths).unwrap();
         std::fs::create_dir_all(&profile).unwrap();
@@ -718,7 +718,7 @@ pub(crate) mod tests {
         for keep_personal_file in [false, true] {
             let dir = tempfile::tempdir().unwrap();
             let paths = Paths::under(&dir.path().canonicalize().unwrap());
-            let app = CraftApp::by_id("photocraft").unwrap();
+            let app = CraftApp::by_id("werdenstekst").unwrap();
             let destination = paths.apps().join(app.id);
             std::fs::create_dir_all(&destination).unwrap();
             let personal = destination.join("personal.txt");
@@ -740,7 +740,7 @@ pub(crate) mod tests {
     fn failed_fresh_commit_retains_a_new_program_folder_if_an_unrecorded_file_arrives() {
         let dir = tempfile::tempdir().unwrap();
         let paths = Paths::under(&dir.path().canonicalize().unwrap());
-        let app = CraftApp::by_id("photocraft").unwrap();
+        let app = CraftApp::by_id("werdenstekst").unwrap();
         let personal = paths.apps().join(app.id).join("personal.txt");
         let zip = archive(dir.path(), "app.zip", &[("photocraft.exe", b"new program")]);
         let error = install(app, &zip, "1.0.0", None, &paths, None, false, &mut |_| {
@@ -772,7 +772,7 @@ pub(crate) mod tests {
     #[test]
     fn wrapped_layout_validates_explicit_directory_entries() {
         let dir = tempfile::tempdir().unwrap();
-        let app = CraftApp::by_id("photocraft").unwrap();
+        let app = CraftApp::by_id("werdenstekst").unwrap();
         let paths = Paths::under(dir.path());
         let invalid = archive(dir.path(), "invalid-dirs.zip", &[("wrapper/", b""), ("wrapper/photocraft.exe", b"program"), ("outside/", b"")]);
         let error = install(app, &invalid, "0.12.0", None, &paths, None, false, &mut |_| Ok(())).unwrap_err();
@@ -787,7 +787,7 @@ pub(crate) mod tests {
     #[test]
     fn wrapped_packages_install_update_and_remove_at_a_stable_location() {
         let dir = tempfile::tempdir().unwrap();
-        let app = CraftApp::by_id("photocraft").unwrap();
+        let app = CraftApp::by_id("werdenstekst").unwrap();
         let paths = Paths::under(dir.path());
         let parent = dir.path().join("My Tools");
         let mut previous = None;
@@ -832,7 +832,7 @@ pub(crate) mod tests {
     #[test]
     fn rejects_missing_executables_and_ambiguous_or_deep_wrappers() {
         let dir = tempfile::tempdir().unwrap();
-        let app = CraftApp::by_id("photocraft").unwrap();
+        let app = CraftApp::by_id("werdenstekst").unwrap();
         let paths = Paths::under(dir.path());
         for names in [
             vec![],
@@ -852,7 +852,7 @@ pub(crate) mod tests {
     #[test]
     fn wrapped_update_keeps_collision_checks_and_rolls_back_failed_commits() {
         let dir = tempfile::tempdir().unwrap();
-        let app = CraftApp::by_id("photocraft").unwrap();
+        let app = CraftApp::by_id("werdenstekst").unwrap();
         let paths = Paths::under(dir.path());
         let old = archive(dir.path(), "old.zip", &[("photocraft.exe", b"old"), ("lib.dll", b"library")]);
         let record = install(app, &old, "0.11.0", None, &paths, None, false, &mut |_| Ok(())).unwrap();
@@ -884,7 +884,7 @@ pub(crate) mod tests {
         assert!(validate_directory(&root).is_ok());
         assert!(validate_owned_directory(&root, &root).is_ok());
 
-        let app = CraftApp::by_id("photocraft").unwrap();
+        let app = CraftApp::by_id("werdenstekst").unwrap();
         let paths = Paths::under(&home);
         let zip = archive(dir.path(), "app.zip", &[("photocraft.exe", b"program"), ("lib/runtime.dll", b"library")]);
         let record = install(app, &zip, "0.5.0", None, &paths, Some(&home), false, &mut |_| Ok(())).unwrap();
@@ -939,14 +939,14 @@ pub(crate) mod tests {
         let foreign_root = link.join("photocraft");
         std::fs::create_dir(&foreign_root).unwrap();
         std::fs::write(foreign_root.join("photocraft.exe"), b"foreign program").unwrap();
-        assert!(remove(CraftApp::by_id("photocraft").unwrap(), &record).is_err());
+        assert!(remove(CraftApp::by_id("werdenstekst").unwrap(), &record).is_err());
         assert_eq!(std::fs::read(foreign_root.join("photocraft.exe")).unwrap(), b"foreign program");
     }
 
     #[test]
     fn upgrade_downgrade_and_uninstall_preserve_personal_files_and_location() {
         let dir = tempfile::tempdir().unwrap();
-        let app = CraftApp::by_id("photocraft").unwrap();
+        let app = CraftApp::by_id("werdenstekst").unwrap();
         let paths = Paths::under(dir.path());
         let parent = dir.path().join("My Tools");
         let first = archive(dir.path(), "first.zip", &[("photocraft.exe", b"first"), ("obsolete.dll", b"old")]);
@@ -977,7 +977,7 @@ pub(crate) mod tests {
     #[test]
     fn a_failed_manifest_commit_restores_the_previous_program() {
         let dir = tempfile::tempdir().unwrap();
-        let app = CraftApp::by_id("photocraft").unwrap();
+        let app = CraftApp::by_id("werdenstekst").unwrap();
         let paths = Paths::under(dir.path());
         let old = archive(dir.path(), "old.zip", &[("photocraft.exe", b"old"), ("lib.dll", b"library")]);
         let record = install(app, &old, "0.5.0", None, &paths, None, false, &mut |_| Ok(())).unwrap();
@@ -992,7 +992,7 @@ pub(crate) mod tests {
     #[test]
     fn collision_is_rejected_before_replacing_any_old_file() {
         let dir = tempfile::tempdir().unwrap();
-        let app = CraftApp::by_id("photocraft").unwrap();
+        let app = CraftApp::by_id("werdenstekst").unwrap();
         let paths = Paths::under(dir.path());
         let old = archive(dir.path(), "old.zip", &[("photocraft.exe", b"old")]);
         let record = install(app, &old, "0.5.0", None, &paths, None, false, &mut |_| Ok(())).unwrap();
@@ -1007,7 +1007,7 @@ pub(crate) mod tests {
     #[test]
     fn a_new_install_writes_over_unrecorded_files_only_when_asked_to() {
         let dir = tempfile::tempdir().unwrap();
-        let app = CraftApp::by_id("photocraft").unwrap();
+        let app = CraftApp::by_id("werdenstekst").unwrap();
         let paths = Paths::under(dir.path());
         let folder = paths.apps().join("photocraft");
         std::fs::create_dir_all(&folder).unwrap();
@@ -1024,7 +1024,7 @@ pub(crate) mod tests {
     #[test]
     fn installs_official_single_directory_portable_zip() {
         let dir = tempfile::tempdir().unwrap();
-        let app = CraftApp::by_id("photocraft").unwrap();
+        let app = CraftApp::by_id("werdenstekst").unwrap();
         let paths = Paths::under(dir.path());
         let zip = archive(
             dir.path(),
@@ -1048,7 +1048,7 @@ pub(crate) mod tests {
     #[test]
     fn rejects_mixed_root_and_multiple_directory_archives() {
         let dir = tempfile::tempdir().unwrap();
-        let app = CraftApp::by_id("photocraft").unwrap();
+        let app = CraftApp::by_id("werdenstekst").unwrap();
         let paths = Paths::under(dir.path());
         for (name, entries) in [
             ("mixed.zip", vec![("package/photocraft.exe", b"program".as_slice()), ("another/readme.txt", b"other".as_slice())]),

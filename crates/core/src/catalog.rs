@@ -1,4 +1,4 @@
-//! The Craft App Suite: bundled data with a signed hosted startup snapshot.
+//! The Werdens Media-suite: bundled data with a signed hosted startup snapshot.
 //!
 //! The list is data so a later version can fetch it from an API; [`SUITE`] is the built-in copy.
 //!
@@ -34,9 +34,9 @@ pub struct CraftApp {
     /// the launcher works on either side of the rename (MailCraft: `UCS-Care-Group` became `UCSLabs`).
     // lean: one former name; drop it once the old name stops redirecting (Theberas04/werdens-kantoor#1593).
     pub former_repo: Option<&'static str>,
-    /// Older names its release assets may carry (`PdfCraft` shipped as `PrintCraft` until 0.2.1).
+    /// Older names its release assets may carry (`Werdens PDF` shipped as `PrintCraft` until 0.2.1).
     pub former_ids: &'static [&'static str],
-    /// Older display names its installers registered (`PdfCraft`'s MSI said `PrintCraft` until 0.2.1).
+    /// Older display names its installers registered (`Werdens PDF`'s MSI said `PrintCraft` until 0.2.1).
     pub former_names: &'static [&'static str],
     /// The `.app` bundle stem on macOS when it differs from `name` (`Werdens Media` for `Werdens Media Studio`).
     pub mac_bundle_name: Option<&'static str>,
@@ -192,7 +192,7 @@ pub const DISCORD_APP_URL: &str = "discord://-/invite/werdensmedia";
 pub const LAUNCHER: CraftApp = app(
     "werdenskantoor",
     "Werdens Kantoor",
-    "Installs and updates the Craft App Suite",
+    "Installs and updates the Werdens Media-suite",
     [[0x0b, 0x0b, 0x0c], [0x0b, 0x0b, 0x0c], [0xf2, 0xf1, 0xee]],
     "Theberas04/werdens-kantoor",
 );
@@ -352,7 +352,7 @@ mod tests {
     fn pdfcraft_also_answers_to_printcraft() {
         let pdf = CraftApp::by_id("pdfcraft").unwrap();
         assert_eq!(pdf.stems().collect::<Vec<_>>(), ["pdfcraft", "printcraft"]);
-        assert_eq!(pdf.names().collect::<Vec<_>>(), ["PdfCraft", "PrintCraft"]);
+        assert_eq!(pdf.names().collect::<Vec<_>>(), ["Werdens PDF", "PrintCraft"]);
         assert_eq!(pdf.website(), "https://github.com/Theberas04/werdens-kantoor/apps/pdfcraft");
         assert_eq!(CraftApp::by_id("wordcraft").unwrap().website(), "https://github.com/Theberas04/werdens-kantoor/apps/wordcraft");
     }
@@ -360,7 +360,7 @@ mod tests {
     /// Apps can specify custom macOS bundle names and platform support.
     #[test]
     fn mac_bundle_names_and_platform_support() {
-        let photo = CraftApp::by_id("photocraft").unwrap();
+        let photo = CraftApp::by_id("werdenstekst").unwrap();
         assert_eq!(photo.mac_bundle_name(), "PhotoCraft");
         assert_eq!(photo.mac_bundle_names().collect::<Vec<_>>(), ["PhotoCraft"]);
         assert!(photo.runs_on(crate::Os::FreeBsd));

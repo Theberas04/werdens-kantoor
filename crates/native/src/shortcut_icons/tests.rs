@@ -10,7 +10,7 @@ fn desktop_icon_is_set_replaced_and_removed_in_its_group_only() {
     assert!(custom.ends_with("[Desktop Action new]\nIcon=other\n"), "{custom}");
     assert_eq!(with_desktop_icon(&custom, Some("nl.werdensmedia.photocraft")), entry, "restoring gives the first text back");
 
-    let bare = "[Desktop Entry]\nName=WordCraft\nExec=w\n";
+    let bare = "[Desktop Entry]\nName=Werdens Tekst\nExec=w\n";
     let added = with_desktop_icon(bare, Some("/i.png"));
     assert_eq!(desktop_icon(&added), Some("/i.png"));
     assert_eq!(with_desktop_icon(&added, None), bare);
@@ -41,7 +41,7 @@ fn finds_named_files_to_the_given_depth() {
 fn the_first_bytes_are_kept_until_the_shortcut_is_someone_elses_again() {
     let root = tempfile::tempdir().unwrap();
     let (backups, shortcut) = (root.path().join("backups"), root.path().join("PhotoCraft.lnk"));
-    let app = CraftApp::by_id("photocraft").unwrap();
+    let app = CraftApp::by_id("werdenstekst").unwrap();
     let kept = || std::fs::read(backup_path(&backups, app, &shortcut)).unwrap();
 
     keep_backup(&backups, app, &shortcut, b"first", b"ours 1").unwrap();
@@ -113,7 +113,7 @@ mod windows {
             std::fs::create_dir_all(folder).unwrap();
         }
         std::fs::write(&fixture.exe, b"MZ").unwrap();
-        (fixture, CraftApp::by_id("photocraft").unwrap())
+        (fixture, CraftApp::by_id("werdenstekst").unwrap())
     }
 
     #[test]
@@ -260,7 +260,7 @@ mod linux_tests {
     #[test]
     fn apply_linux_ignores_stale_appimage_entries_and_reports_shared_flatpak_exports() {
         let root = tempfile::tempdir().unwrap();
-        let app = CraftApp::by_id("photocraft").unwrap();
+        let app = CraftApp::by_id("werdenstekst").unwrap();
         let old_appimage = root.path().join("photocraft-old.AppImage");
         let current_appimage = root.path().join("photocraft-new.AppImage");
         std::fs::write(&old_appimage, b"").unwrap();

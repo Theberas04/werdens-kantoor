@@ -13,7 +13,7 @@
 項目，包含按鈕、選單、狀態、錯誤訊息、月份、表格欄位與各應用程式標語。譯文由英文原始字串
 重新撰寫，採用「應用程式、資料夾、設定、解除安裝、下載、更新、系統匣、捷徑、儲存庫、檢查碼」
 等台灣用語，並經台灣用語審核；沒有複製其他語系的翻譯。未翻譯的文字仍顯示英文。產品名稱
-（Werdens Kantoor、Launcher、Craft App Suite、PhotoCraft 等）與指令 ID 維持原文。
+（Werdens Kantoor、Launcher、Werdens Media-suite、PhotoCraft 等）與指令 ID 維持原文。
 
 想在桌面版臨時試用而不改設定，可以設定環境變數：
 
@@ -55,7 +55,7 @@ mechanism and covers 368 interface entries: buttons, menus, status and error mes
 table columns and app taglines. Translations were written from the English source strings with
 Taiwan software terminology (應用程式, 資料夾, 設定, 解除安裝, 下載, 更新, 系統匣, 捷徑, 儲存庫,
 檢查碼) and reviewed for Taiwan usage; no other catalog's translations were copied. Untranslated
-strings fall back to English. Product names (Werdens Kantoor, Launcher, Craft App Suite,
+strings fall back to English. Product names (Werdens Kantoor, Launcher, Werdens Media-suite,
 PhotoCraft and the other apps) and command IDs stay as published.
 
 To try it on the desktop without changing the setting:

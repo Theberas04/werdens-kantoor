@@ -1,4 +1,4 @@
-# Hungarian (hu) catalog for ArtCraft Launcher.
+# Hungarian (hu) catalog for Werdens Kantoor.
 # Format: context<TAB>source<TAB>translation
 # Empty context = plain UI string (tl!, t).
 # @id = command-id keyed (tr_id).
@@ -6,21 +6,21 @@
 # @msg = status/error message template (message, msg).
 # Other context = disambiguation for tr_ctx.
 #
-# Clean-room: written from the meaning of ArtCraft Launcher's English labels in neutral Hungarian,
+# Clean-room: written from the meaning of Werdens Kantoor's English labels in neutral Hungarian,
 # using the terms Hungarian-speaking users of creative software know. The user is addressed with
 # the informal "te", as in most current creative and community software.
 #
 # Coverage: the whole interface — every menu string and tl! literal (complete_menus = true).
-# Left in English on purpose: product name "ArtCraft Launcher" (and its "Launcher" tag), suite
-# name "Craft App Suite",
-# app names (PhotoCraft, LightCraft, FilmCraft, DesignCraft, VectorCraft, PdfCraft, EffectCraft,
-# WordCraft, DeckCraft, GridCraft, CADCraft, SoundCraft, FigCraft), "GitHub", "Discord".
+# Left in English on purpose: product name "Werdens Kantoor" (and its "Launcher" tag), suite
+# name "Werdens Media-suite",
+# app names (PhotoCraft, LightCraft, FilmCraft, DesignCraft, VectorCraft, Werdens PDF, EffectCraft,
+# Werdens Tekst, Werdens Presentatie, Werdens Reken, CADCraft, SoundCraft, FigCraft), "GitHub", "Discord".
 # Shortcut keys keep their key-cap names (Shift, Alt, Ctrl, Cmd, Esc).
 # Trailing "…" (U+2026) must be preserved. Placeholders {name}, {n}, {version}, {count}, {v},
 # {what}, {unit}, {real}, {e} must appear in translation.
 
 	Launcher	Launcher
-	Craft App Suite	Craft App Suite
+	Werdens Media-suite	Werdens Media-suite
 	by {name}	készítette: {name}
 	Open Source Tools for Creatives, Makers, and Builders	Nyílt forráskódú eszközök alkotóknak, barkácsolóknak és fejlesztőknek
 	Settings	Beállítások
@@ -52,8 +52,8 @@
 	Open	Megnyitás
 	Open {version}	{version} megnyitása
 	Open {installed} without updating. {latest} stays available.	{installed} megnyitása frissítés nélkül. A(z) {latest} továbbra is elérhető.
-	{latest} is out, but ArtCraft Launcher can't install it over this copy.	Megjelent a(z) {latest}, de az ArtCraft Launcher nem tudja ennek a példánynak a helyére telepíteni.
-	ArtCraft Launcher can't install version {version} over this copy.	Az ArtCraft Launcher nem tudja a(z) {version} verziót ennek a példánynak a helyére telepíteni.
+	{latest} is out, but Werdens Kantoor can't install it over this copy.	Megjelent a(z) {latest}, de az Werdens Kantoor nem tudja ennek a példánynak a helyére telepíteni.
+	Werdens Kantoor can't install version {version} over this copy.	Az Werdens Kantoor nem tudja a(z) {version} verziót ennek a példánynak a helyére telepíteni.
 	Download for {os}	Letöltés {os} rendszerre
 	Download	Letöltés
 	Coming soon	Hamarosan
@@ -86,7 +86,7 @@
 	{name} wasn't opened: a quote in its launch options isn't closed.	A(z) {name} nem nyílt meg: az indítási beállításaiban egy idézőjel nincs lezárva.
 	Save	Mentés
 	All releases	Minden kiadás
-	ArtCraft Launcher {version} is available.	Elérhető az ArtCraft Launcher új verziója: {version}.
+	Werdens Kantoor {version} is available.	Elérhető az Werdens Kantoor új verziója: {version}.
 	Dismiss	Elrejtés
 	Update and restart	Frissítés és újraindítás
 	A new version is available. Would you like to relaunch with the updated version?	Új verzió érhető el. Újraindítod az alkalmazást a frissítéshez?
@@ -97,7 +97,7 @@
 	Released {date}	Megjelent: {date}
 	Open on GitHub	Megnyitás a GitHubon
 	Close	Bezárás
-	ArtCraft Launcher {version}	ArtCraft Launcher {version}
+	Werdens Kantoor {version}	Werdens Kantoor {version}
 	Only when I ask	Csak kézi kereséskor
 	Automatically download and install updates	Frissítések automatikus letöltése és telepítése
 	Ask for permission once when updating all apps	Engedély kérése csak egyszer az összes alkalmazás frissítésekor
@@ -110,15 +110,15 @@
 	Updates always use the format an app was installed with.	A frissítések mindig az eredeti telepítés csomagformátumát használják.
 	Running in the background	Futtatás a háttérben
 	Keep running in the tray when the window is closed	Az ablak bezárásakor kerüljön a tálcára
-	Hide ArtCraft Launcher from the Dock while in the background	ArtCraft Launcher elrejtése a Dockból a háttérben
-	ArtCraft Launcher is still running	Az ArtCraft Launcher továbbra is fut
+	Hide Werdens Kantoor from the Dock while in the background	Werdens Kantoor elrejtése a Dockból a háttérben
+	Werdens Kantoor is still running	Az Werdens Kantoor továbbra is fut
 	It's in the tray: open it or quit it from the tray icon, or turn this off in the settings.	A tálcára került: az ikonjáról megnyitható vagy bezárható, vagy kapcsolja ki ezt a beállításokban.
 	Show the window on the current desktop	Ablak megjelenítése az aktuális asztalon
-	Start ArtCraft Launcher when I log in	ArtCraft Launcher indítása bejelentkezéskor
+	Start Werdens Kantoor when I log in	Werdens Kantoor indítása bejelentkezéskor
 	Community	Közösség
-	Questions, ideas and news from the ArtCraft team	Kérdések, ötletek és hírek az ArtCraft csapatától
+	Questions, ideas and news from the Werdens Media team	Kérdések, ötletek és hírek az Werdens Media csapatától
 	Appearance	Megjelenés
-	Quit ArtCraft Launcher	Kilépés az ArtCraft Launcherből
+	Quit Werdens Kantoor	Kilépés az Werdens Kantoorből
 	Done	Kész
 	Uninstall {name}?	{name} eltávolítása?
 	The app will be moved to the Trash. Your documents and settings stay.	Az alkalmazás a Kukába kerül. A dokumentumaid és beállításaid megmaradnak.
@@ -161,7 +161,7 @@
 	Open link	Hivatkozás megnyitása
 	Update	Frissítés
 	{name} icon	{name} ikonja
-	Loading ArtCraft Launcher…	ArtCraft Launcher betöltése…
+	Loading Werdens Kantoor…	Werdens Kantoor betöltése…
 	Cancel update	Frissítés megszakítása
 	Stop waiting; the update can be started again later	Megszakítja a várakozást. A frissítést később újra elindíthatod.
 	Download again	Újbóli letöltés
@@ -192,7 +192,7 @@
 	Tarball (.tar.gz)	Tömörített archívum (.tar.gz)
 
 # Contextual: each app's tagline, keyed by app id
-artcraft	AI image and video creation	Képek és videók készítése MI-vel
+werdensmedia	AI image and video creation	Képek és videók készítése MI-vel
 photocraft	Image editing	Képszerkesztés
 vectorcraft	Vector illustration	Vektoros illusztráció
 filmcraft	Video editing, color and sound	Videószerkesztés, színkorrekció és hang
@@ -231,8 +231,8 @@ month	Dec	dec.
 	Installing for {platform}	Telepítés {platform} rendszerre
 	Downloads for {platform}	Letöltések {platform} rendszerre
 	No downloads for this system	Nincsenek letöltések ehhez a rendszerhez
-	Join the ArtCraft community on Discord	Csatlakozz az ArtCraft közösségéhez a Discordon
-	ArtCraft on {name}	ArtCraft – {name}
+	Join the Werdens Media community on Discord	Csatlakozz az Werdens Media közösségéhez a Discordon
+	Werdens Media on {name}	Werdens Media – {name}
 	Couldn't open {name}: {e}	{name} nem nyitható meg: {e}
 	Download cancelled	Letöltés megszakítva
 	Available to install	Telepíthető
@@ -252,7 +252,7 @@ month	Dec	dec.
 	Version {version} installed	Telepített verzió: {version}
 	Version {latest}	Verzió: {latest}
 	No release published yet	Még nem jelent meg kiadás
-	ArtCraft Launcher	ArtCraft Launcher
+	Werdens Kantoor	Werdens Kantoor
 	App	Alkalmazás
 	Latest	Legújabb
 	Released	Megjelent
@@ -274,7 +274,7 @@ month	Dec	dec.
 	Couldn't check for updates: {f}	Nem sikerült frissítéseket keresni: {f}
 	Website (coming soon)	Webhely (hamarosan)
 	GitHub repository	GitHub-tároló
-	ArtCraft	ArtCraft
+	Werdens Media	Werdens Media
 	Update 1 app	1 alkalmazás frissítése
 	Update all ({count})	Összes frissítése ({count})
 	⊞  Grid	⊞  Rács
@@ -287,11 +287,11 @@ month	Dec	dec.
 	Full changelog	Teljes változásnapló
 	link	hivatkozás
 	No apps match	Nincs találat
-	Open ArtCraft Launcher to update.	Nyisd meg az ArtCraft Launchert a frissítéshez.
+	Open Werdens Kantoor to update.	Nyisd meg az Werdens Kantoort a frissítéshez.
 	{name} {v} is available	Elérhető: {name} {v}
 	{count} updates are available	{count} frissítés elérhető
 	These notes weren't fetched (GitHub's request limit was reached). They're on the release page.	A kiadási információkat nem sikerült betölteni, mert elértük a GitHub lekérdezési korlátját. A kiadás oldalán megtalálod őket.
-	When on, opening the launcher from the menu bar brings its window to the desktop you're on. When off, macOS switches you to the desktop the window was on.	Ha be van kapcsolva, a menüsorból megnyitott ArtCraft Launcher ablaka az aktuális asztalon jelenik meg. Ha ki van kapcsolva, a macOS arra az asztalra vált, ahol az ablak található.
+	When on, opening the launcher from the menu bar brings its window to the desktop you're on. When off, macOS switches you to the desktop the window was on.	Ha be van kapcsolva, a menüsorból megnyitott Werdens Kantoor ablaka az aktuális asztalon jelenik meg. Ha ki van kapcsolva, a macOS arra az asztalra vált, ahol az ablak található.
 	Couldn't change the login item: {e}	Az automatikus indítás beállítását nem sikerült módosítani: {e}
 
 # Contextual: table column headers
@@ -328,7 +328,7 @@ filter	Installed	Telepítve
 
 # Message templates (@msg): toasts from the backend. {placeholders} match any text.
 @msg	Couldn't open {name}: {e}	{name} nem nyitható meg: {e}
-@msg	ArtCraft Launcher couldn't start its window on {backend}: {e}	Nem sikerült elindítani az ArtCraft Launcher ablakát ({backend}): {e}
+@msg	Werdens Kantoor couldn't start its window on {backend}: {e}	Nem sikerült elindítani az Werdens Kantoor ablakát ({backend}): {e}
 @msg	Download cancelled	Letöltés megszakítva
 @msg	{name} updated to {version}	{name} frissítve. Verzió: {version}
 @msg	{name} installed: {version}	{name} telepítve: {version}
@@ -359,7 +359,7 @@ filter	Installed	Telepítve
 @id	launcher.notes	Újdonságok
 @id	launcher.dismiss	Elrejtés
 @id	settings.open	Beállítások
-@id	settings.quit	Kilépés az ArtCraft Launcherből
+@id	settings.quit	Kilépés az Werdens Kantoorből
 @id	view.grid	Rács
 @id	view.table	Táblázat
 @id	filter.all	Összes
@@ -383,16 +383,16 @@ filter	Installed	Telepítve
 @id	linux.preferred_kind	Új alkalmazások csomagformátuma
 @id	tray.close_to_tray	Az ablak bezárásakor kerüljön a tálcára
 @id	tray.show_on_current_desktop	Ablak megjelenítése az aktuális asztalon
-@id	tray.login_item	ArtCraft Launcher indítása bejelentkezéskor
+@id	tray.login_item	Werdens Kantoor indítása bejelentkezéskor
 @id	appearance.theme	Megjelenés
 
 # Tray (menu bar) menu and tooltip
-	Show ArtCraft Launcher	ArtCraft Launcher megjelenítése
+	Show Werdens Kantoor	Werdens Kantoor megjelenítése
 	Check for Updates	Frissítések keresése
-	Visit getartcraft.com	getartcraft.com megnyitása
-	ArtCraft on GitHub	ArtCraft a GitHubon
-	Join the ArtCraft Discord	Csatlakozás az ArtCraft Discord-közösségéhez
-@plural	ArtCraft Launcher · {n} update available|ArtCraft Launcher · {n} updates available	ArtCraft Launcher · {n} frissítés elérhető|ArtCraft Launcher · {n} frissítés elérhető
+	Visit github.com/Theberas04/werdens-kantoor	github.com/Theberas04/werdens-kantoor megnyitása
+	Werdens Media on GitHub	Werdens Media a GitHubon
+	Join the Werdens Media Discord	Csatlakozás az Werdens Media Discord-közösségéhez
+@plural	Werdens Kantoor · {n} update available|Werdens Kantoor · {n} updates available	Werdens Kantoor · {n} frissítés elérhető|Werdens Kantoor · {n} frissítés elérhető
 
 	Download size: {size}	Letöltési méret: {size}
 	Install folder	Telepítési mappa
@@ -407,7 +407,7 @@ filter	Installed	Telepítve
 @msg	couldn't use install folder {path}: {reason}	a(z) {path} telepítési mappa nem használható: {reason}
 @msg	this release has no AppImage for a custom install folder	ez a kiadás nem tartalmaz AppImage-fájlt egyéni telepítési mappához
 @msg	custom install folders aren't supported on this system	ezen a rendszeren nem támogatottak az egyéni telepítési mappák
-@msg	{path} already exists and wasn't installed by ArtCraft Launcher	a(z) {path} már létezik, és nem az ArtCraft Launcher telepítette
+@msg	{path} already exists and wasn't installed by Werdens Kantoor	a(z) {path} már létezik, és nem az Werdens Kantoor telepítette
 @msg	couldn't move {path} to Trash ({reason}). Remove it in Finder instead.	a(z) {path} nem helyezhető a Kukába ({reason}). Távolítsa el a Finderben.
 @msg	Desktop shortcut created for {name}	Asztali parancsikon létrehozva: {name}
 @msg	Couldn't create the desktop shortcut: {e}	Nem sikerült létrehozni az asztali parancsikont: {e}
@@ -452,8 +452,8 @@ materialcraft	Combine noises, patterns and filters.	Kombinálj zajokat, mintáka
 materialcraft	Live previews	Élő előnézetek
 materialcraft	Preview materials in 2D and on 3D models.	Tekintsd meg az anyagokat 2D-ben és 3D modelleken.
 	Advanced	Haladó
-	Migrate Flatpak bundles to ArtCraft OCI (experimental)	Flatpak-csomagok átállítása ArtCraft OCI-ra (kísérleti)
-	On update, switch first party apps when the matching package is available. Otherwise, keep using bundles.	Frissítéskor állítsa át az ArtCraft alkalmazásait, ha elérhető a megfelelő csomag. Egyébként továbbra is önálló csomagokat használjon.
+	Migrate Flatpak bundles to Werdens Media OCI (experimental)	Flatpak-csomagok átállítása Werdens Media OCI-ra (kísérleti)
+	On update, switch first party apps when the matching package is available. Otherwise, keep using bundles.	Frissítéskor állítsa át az Werdens Media alkalmazásait, ha elérhető a megfelelő csomag. Egyébként továbbra is önálló csomagokat használjon.
 	The OCI repository is a preview with GPG verification disabled.	Az OCI-tároló előzetes verzió, kikapcsolt GPG-ellenőrzéssel.
 anicraft	2D vector animation	2D vektoros animáció
 anicraft	Vector animation on a timeline you know.	Vektoranimáció egy ismerős idővonalon.
@@ -675,7 +675,7 @@ stencilcraft	Vinyl, stencil and laser cut studio	Vinil-, sablon- és lézervág�
 	Follow the system or choose a mode.	Follow the system or choose a mode.
 	Launcher color palette.	Launcher color palette.
 	Logo	Logo
-	The ArtCraft logo in the header.	The ArtCraft logo in the header.
+	The Werdens Media logo in the header.	The Werdens Media logo in the header.
 	Wordmark	Wordmark
 	Wordmark, accent A	Wordmark, accent A
 	Accent wordmark	Accent wordmark
@@ -734,7 +734,7 @@ stencilcraft	Vinyl, stencil and laser cut studio	Vinil-, sablon- és lézervág�
 	When you close the window. Open or quit it from the tray icon.	When you close the window. Open or quit it from the tray icon.
 	Open on the current desktop	Open on the current desktop
 	Shows the window on the desktop you are using.	Shows the window on the desktop you are using.
-	Opens ArtCraft Launcher when you sign in.	Opens ArtCraft Launcher when you sign in.
+	Opens Werdens Kantoor when you sign in.	Opens Werdens Kantoor when you sign in.
 	Start with Windows	Start with Windows
 	Start at login	Start at login
 	Only show apps made by the Craft team.	Only show apps made by the Craft team.
@@ -771,7 +771,7 @@ stencilcraft	Vinyl, stencil and laser cut studio	Vinil-, sablon- és lézervág�
 	Full release notes	Full release notes
 	Scales text only. Controls and icons stay the same size.	Scales text only. Controls and icons stay the same size.
 	Sets app icon size on cards in Apps and Nightly.	Sets app icon size on cards in Apps and Nightly.
-	ArtCraft apps only · Community apps keep their own icons	ArtCraft apps only · Community apps keep their own icons
+	Werdens Media apps only · Community apps keep their own icons	Werdens Media apps only · Community apps keep their own icons
 	Custom icon	Custom icon
 	Default icon	Default icon
 	Change	Change

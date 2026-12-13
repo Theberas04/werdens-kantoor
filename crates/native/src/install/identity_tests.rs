@@ -29,14 +29,14 @@ fn facts(root: &str, upgrade: &str) -> Facts {
     Facts { root: Ok(root.into()), revocation: Ok(()), upgrade: Ok(upgrade.into()) }
 }
 
-/// Windows Installer links GridCraft's UpgradeCode to its installed product, nothing else.
+/// Windows Installer links Werdens Reken's UpgradeCode to its installed product, nothing else.
 fn registry(upgrade: &str, product: &str) -> bool {
     upgrade.eq_ignore_ascii_case(GRIDCRAFT_UPGRADE) && product.eq_ignore_ascii_case(GRIDCRAFT_PRODUCT)
 }
 
 fn run(facts: &Facts, removed: &[&str]) -> Result<(), String> {
     let removed: Vec<String> = removed.iter().map(|s| s.to_string()).collect();
-    check(facts, Path::new(r"C:\runs\chosen.msi"), "GridCraft", &removed, registry)
+    check(facts, Path::new(r"C:\runs\chosen.msi"), "Werdens Reken", &removed, registry)
 }
 
 #[test]
@@ -75,7 +75,7 @@ fn direct_helper_admission_refuses_revocation_before_reading_the_product() {
 #[test]
 fn a_package_of_another_product_is_refused() {
     let error = run(&facts(SIGNING_ROOT_SHA256, LAUNCHER_UPGRADE), &[GRIDCRAFT_PRODUCT]).unwrap_err();
-    assert!(error.contains("isn't a package of GridCraft"), "{error}");
+    assert!(error.contains("isn't a package of Werdens Reken"), "{error}");
 }
 
 #[test]
@@ -87,14 +87,14 @@ fn every_removed_registration_must_belong_to_the_package() {
 
 #[test]
 fn an_upgrade_code_that_is_not_a_guid_is_refused_without_asking_the_registry() {
-    for upgrade in ["", "GridCraft", "{5511327B-F305-41BE-92D0-EB84944E7C4D", "{5511327B-F305-41BE-92D0-EB84944E7C4D}\n"] {
+    for upgrade in ["", "Werdens Reken", "{5511327B-F305-41BE-92D0-EB84944E7C4D", "{5511327B-F305-41BE-92D0-EB84944E7C4D}\n"] {
         let removed = vec![GRIDCRAFT_PRODUCT.to_string()];
-        let result = check(&facts(SIGNING_ROOT_SHA256, upgrade), Path::new("x.msi"), "GridCraft", &removed, |_, _| panic!("asked"));
+        let result = check(&facts(SIGNING_ROOT_SHA256, upgrade), Path::new("x.msi"), "Werdens Reken", &removed, |_, _| panic!("asked"));
         assert!(result.is_err(), "{upgrade:?}");
     }
 }
 
-/// The packed form Windows Installer used for GridCraft's UpgradeCode on a real machine
+/// The packed form Windows Installer used for Werdens Reken's UpgradeCode on a real machine
 /// (`HKLM\SOFTWARE\Classes\Installer\UpgradeCodes\B7231155503FEB14290DBE4849E4C7D4`).
 #[test]
 fn a_guid_packs_the_way_windows_installer_names_its_keys() {

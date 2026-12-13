@@ -23,7 +23,7 @@ assets/fonts/                           Figtree (OFL-1.1) and font assets for pa
 
 `core` depends on no other workspace crate and builds for `wasm32-unknown-unknown`. `native` uses `core`. `ui-egui` uses `core`, and `native` only behind `cfg(not(target_arch = "wasm32"))` or through a trait the desktop shell implements. Windows, tray icons and notifications are opened only in the apps. File-system, process and OS code is `cfg(not(target_arch = "wasm32"))`.
 
-The product name in user-facing text is Werdens Kantoor, and the suite is the Craft App Suite. Machine names stay lowercase: crates and binaries (`werdenskantoor`, `werdenskantoor-*`), file names, and the app id `nl.werdensmedia.werdenskantoor`.
+The product name in user-facing text is Werdens Kantoor, and the suite is the Werdens Media-suite. Machine names stay lowercase: crates and binaries (`werdenskantoor`, `werdenskantoor-*`), file names, and the app id `nl.werdensmedia.werdenskantoor`.
 
 ## Errors and tests
 
@@ -39,7 +39,7 @@ Animations follow the OS: with Windows' "Animation effects" off, macOS' "Reduce 
 
 ## Languages
 
-Every user-facing string goes through `crates/ui-egui/src/i18n`: `tl!("…")` for literals, `fmt` for `{placeholders}`, `tn` for counts. English in the code is the lookup key. Catalogs are the `*.tsv` files there. Product and app names (Werdens Kantoor, Craft App Suite, PhotoCraft, ...) stay in English.
+Every user-facing string goes through `crates/ui-egui/src/i18n`: `tl!("…")` for literals, `fmt` for `{placeholders}`, `tn` for counts. English in the code is the lookup key. Catalogs are the `*.tsv` files there. Product and app names (Werdens Kantoor, Werdens Media-suite, PhotoCraft, ...) stay in English.
 
 A CJK language is drawn with the system's own CJK font (`crates/ui-egui/src/cjk_font.rs`, desktop only; English where there is none). Georgian borrows the system's Georgian font the same way. On desktop the font stack is crates/ui-egui/src/ui_fonts.rs: it also loads a system font for any other script a visible character needs (Devanagari, Arabic, ...) when one is installed. The web build has no system fonts.
 

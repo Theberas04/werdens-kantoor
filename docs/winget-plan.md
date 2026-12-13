@@ -14,8 +14,8 @@ _Implements [winget-spec.md](winget-spec.md). Steps run in order; each lists its
 - Merge storytold/craft-common-actions#133 after fixing its P3s (docs say x64 only; no x86).
 - PR storytold/craft-common-actions#485: `actions/msi-lint`, run in `release.yml`'s Windows job after packaging (`packaging-lint.yml` runs on Linux and never sees an MSI). It reads `CustomAction`, `Property`, `File` and the search tables through the WindowsInstaller COM object (CI only, never shipped) and fails on a script custom action (JScript/VBScript), or an action whose `Source` (resolved through `Binary`, `File`, `Property` or a search), `Target` or property values (with `[#File]` read as the file's name) name a script host, a script file or `%ComSpec%` (spec req. 3).
 - PR: `release.yml` creates the release as a draft and publishes it only after the lint and the Windows jobs pass (req. 4).
-- Check: synthetic test MSIs (`test-msi-lint.yml`): a clean MSI that uses `WixShellExec` like the apps passes; MSIs with a script action, PdfCraft 0.23.0's type-34 pattern, `[SystemFolder]cmd.exe`, a batch file, a type-2 program from a `Binary` row, a type-50 PowerShell action whose arguments don't name it, one filled by a registry search, a type-51 command line, and `WixShellExec` pointed through `[#File]` at an installed `.cmd` each fail.
-- Check (done 2026-12-05): a mirror of the lint's rules on the real release MSIs fails PdfCraft 0.23.0 and passes every app's latest x64 MSI, so turning the lint on breaks no caller.
+- Check: synthetic test MSIs (`test-msi-lint.yml`): a clean MSI that uses `WixShellExec` like the apps passes; MSIs with a script action, Werdens PDF 0.23.0's type-34 pattern, `[SystemFolder]cmd.exe`, a batch file, a type-2 program from a `Binary` row, a type-50 PowerShell action whose arguments don't name it, one filled by a registry search, a type-51 command line, and `WixShellExec` pointed through `[#File]` at an installed `.cmd` each fail.
+- Check (done 2026-12-05): a mirror of the lint's rules on the real release MSIs fails Werdens PDF 0.23.0 and passes every app's latest x64 MSI, so turning the lint on breaks no caller.
 - Done when every caller of the shared release workflow runs the lint; `windows-launch-check` stays per-app opt-in until each app's step-12 fix ships.
 
 ## 3. App MSIs (each app repo)
@@ -26,7 +26,7 @@ _Implements [winget-spec.md](winget-spec.md). Steps run in order; each lists its
   - `Scope="perMachine"`, to change to `perUserOrMachine`: Craft Anything, LoopCraft, MaterialCraft, StencilCraft, TextureCraft; the other 14 apps already use `perUserOrMachine`;
   - every custom action is WiX's `WixShellExec`/`WixUnelevatedShellExec` (start the app after install), so no script host;
   - no x64 exe imports the CRT DLLs (static CRT already), so no CRT change.
-- Release each app. PdfCraft's release supersedes 0.23.0, also in winget-pkgs (bot PR #493004).
+- Release each app. Werdens PDF's release supersedes 0.23.0, also in winget-pkgs (bot PR #493004).
 - Check: an existing per-user copy upgrades in place to the dual-purpose MSI with `MSIINSTALLPERUSER=1`.
 - Done when every app has `windows-launch-check` on, and its latest release passed the lint and the check before it was published (spec req. 4).
 

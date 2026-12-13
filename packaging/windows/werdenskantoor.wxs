@@ -34,7 +34,7 @@
       Scope="perUser"
       Compressed="yes"
       Language="1033">
-    <SummaryInformation Description="Werdens Kantoor: install and update the Craft App Suite" Manufacturer="Werdens Media" />
+    <SummaryInformation Description="Werdens Kantoor: install and update the Werdens Media-suite" Manufacturer="Werdens Media" />
     <!-- Same-version upgrades let successive pre-releases of one X.Y.Z replace each other
          (MSI versions are numeric, so 1.2.3-rc.1 and 1.2.3-rc.2 are both 1.2.3). -->
     <MajorUpgrade AllowSameVersionUpgrades="yes"
@@ -142,7 +142,7 @@
     <Property Id="WerdensmediaLauncherVersion" Value="$(var.DisplayVersion)" />
 
     <!-- Finish page: say where to find the launcher, and offer to start it (ticked by default). -->
-    <Property Id="WIXUI_EXITDIALOGOPTIONALTEXT" Value="Werdens Kantoor $(var.DisplayVersion) is installed. Start it any time from the Start menu to install and update the Craft App Suite." />
+    <Property Id="WIXUI_EXITDIALOGOPTIONALTEXT" Value="Werdens Kantoor $(var.DisplayVersion) is installed. Start it any time from the Start menu to install and update the Werdens Media-suite." />
     <Property Id="WIXUI_EXITDIALOGOPTIONALCHECKBOXTEXT" Value="Launch Werdens Kantoor" />
     <Property Id="WIXUI_EXITDIALOGOPTIONALCHECKBOX" Value="1" />
     <Property Id="WixShellExecTarget" Value="[#WerdensmediaLauncherExe]" />
@@ -172,7 +172,7 @@
 
       <Component Id="WerdensmediaLauncherShortcut" Directory="ProgramMenuFolder" Guid="870F3DFA-BC0F-497F-85D5-A361B04826AF">
         <Shortcut Id="StartMenuShortcut" Name="Werdens Kantoor"
-            Description="Install and update the Craft App Suite"
+            Description="Install and update the Werdens Media-suite"
             Target="[#WerdensmediaLauncherExe]" WorkingDirectory="INSTALLFOLDER">
           <ShortcutProperty Key="System.AppUserModel.ID" Value="nl.werdensmedia.werdenskantoor" />
         </Shortcut>
@@ -183,7 +183,7 @@
       <Component Id="WerdensmediaLauncherDesktopShortcut" Directory="DesktopFolder" Guid="CF06DCF3-BE5A-4A2B-B3BF-F553CC6E5D60"
           Condition="INSTALLDESKTOPSHORTCUT = &quot;1&quot;">
         <Shortcut Id="DesktopShortcut" Name="Werdens Kantoor"
-            Description="Install and update the Craft App Suite"
+            Description="Install and update the Werdens Media-suite"
             Target="[#WerdensmediaLauncherExe]" WorkingDirectory="INSTALLFOLDER">
           <ShortcutProperty Key="System.AppUserModel.ID" Value="nl.werdensmedia.werdenskantoor" />
         </Shortcut>

@@ -390,7 +390,7 @@ impl Adapter {
         (self.platform.os == Os::MacOs).then(|| (format!("{} Nightly.app", self.display()), self.package_id()))
     }
 
-    /// The Nightly display name (`PhotoCraft`, `CraftAnything`, `PdfCraft`), derived from the
+    /// The Nightly display name (`PhotoCraft`, `CraftAnything`, `Werdens PDF`), derived from the
     /// signed catalog's `name` without spaces so bundle names, plist keys and scheduling keys
     /// match `craft-common-actions`.
     pub(crate) fn display(self) -> String {
@@ -609,13 +609,13 @@ mod tests {
         // Without an admitted adapter (no Arm64 Windows or Linux Nightly yet) nothing is offered,
         // whatever trust the OS has.
         for platform in [Platform { os: Os::Windows, arch: Arch::Arm64 }, Platform { os: Os::Linux, arch: Arch::Arm64 }] {
-            assert!(admit_new(CraftApp::by_id("photocraft").unwrap(), platform).is_err(), "{platform:?}");
+            assert!(admit_new(CraftApp::by_id("werdenstekst").unwrap(), platform).is_err(), "{platform:?}");
             assert!(!new_installs_available(platform), "{platform:?}");
         }
     }
 
     fn fixture() -> (&'static CraftApp, Release, Artifact, Platform) {
-        let app = CraftApp::by_id("photocraft").unwrap();
+        let app = CraftApp::by_id("werdenstekst").unwrap();
         let release = Release {
             tag: "v1.0.0-nightly.20261120.123456.1.gabcdefabcdef".into(),
             version: werdenskantoor_core::version::parse("v1.0.0-nightly.20261120.123456.1.gabcdefabcdef"),
@@ -720,7 +720,7 @@ mod tests {
 
     #[test]
     fn mac_admission_needs_the_nightly_pin_and_the_stable_signing_team() {
-        let stable = CraftApp::by_id("photocraft").unwrap().mac_team;
+        let stable = CraftApp::by_id("werdenstekst").unwrap().mac_team;
         assert!(stable.is_some());
         assert!(pinned_mac_team(None, stable).is_err(), "catalog signing metadata alone does not configure the Nightly");
         assert!(pinned_mac_team(Some("OTHERTEAM1"), stable).is_err(), "a pin that drifts from stable's team is refused");
@@ -1015,16 +1015,16 @@ mod tests {
 
         let pdf = CraftApp::by_id("pdfcraft").unwrap();
         let pdf_linux = for_app(pdf, linux).unwrap();
-        assert_eq!(pdf_linux.display(), "PdfCraft");
+        assert_eq!(pdf_linux.display(), "Werdens PDF");
         assert_eq!(pdf_linux.package_id(), "nl.werdensmedia.pdfcraft.nightly");
         assert_eq!(pdf_linux.flatpak_id(), "nl.werdensmedia.pdfcraft.nightly");
         assert_eq!(pdf_linux.executable(), Path::new("pdfcraft"));
         assert_eq!(pdf_linux.binary(), Some(PathBuf::from("pdfcraft-bin")));
-        assert_eq!(format!("{pdf_linux:?}"), "PdfCraftLinuxV1");
+        assert_eq!(format!("{pdf_linux:?}"), "WerdenspdfLinuxV1");
 
         let pdf_mac = for_app(pdf, mac).unwrap();
-        assert_eq!(pdf_mac.bundle(), Some(("PdfCraft Nightly.app".into(), "nl.werdensmedia.pdfcraft.nightly".into())));
-        assert_eq!(format!("{pdf_mac:?}"), "PdfCraftMacV1");
+        assert_eq!(pdf_mac.bundle(), Some(("Werdens PDF Nightly.app".into(), "nl.werdensmedia.pdfcraft.nightly".into())));
+        assert_eq!(format!("{pdf_mac:?}"), "WerdenspdfMacV1");
 
         // Community apps and unknown IDs are refused.
         assert!(for_app(CraftApp::by_id("solidcraft").unwrap(), linux).is_err());
@@ -1109,7 +1109,7 @@ mod tests {
         for artifact in changes {
             assert!(adapter(app, &release, &artifact, platform).is_err(), "{:?}", artifact.asset.name);
         }
-        let photocraft = CraftApp::by_id("photocraft").unwrap();
+        let photocraft = CraftApp::by_id("werdenstekst").unwrap();
         assert!(adapter(photocraft, &release, &good, platform).is_err(), "PhotoCraft cannot install CADCraft's payload");
         let community = CraftApp { kind: werdenskantoor_core::catalog::AppKind::Community, ..*app };
         assert!(adapter(&community, &release, &good, platform).is_err(), "a community build is not the official app");

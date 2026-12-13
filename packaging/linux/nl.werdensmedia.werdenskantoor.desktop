@@ -2,7 +2,7 @@
 Type=Application
 Name=Werdens Kantoor
 GenericName=App Launcher
-Comment=Install, update and launch the Craft App Suite
+Comment=Install, update and launch the Werdens Media-suite
 Exec=werdenskantoor
 TryExec=werdenskantoor
 Icon=nl.werdensmedia.werdenskantoor

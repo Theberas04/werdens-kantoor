@@ -632,7 +632,7 @@ repo = "storytold/photocraft"
         assert!(empty.apps.is_empty());
         assert!(empty.nightly_absences.contains_key("photocraft"));
         let now = empty.last_fetched.unwrap();
-        assert_eq!(empty.answer(CraftApp::by_id("photocraft").unwrap(), now), FeedAnswer::AskGitHub);
+        assert_eq!(empty.answer(CraftApp::by_id("werdenstekst").unwrap(), now), FeedAnswer::AskGitHub);
     }
 
     #[test]

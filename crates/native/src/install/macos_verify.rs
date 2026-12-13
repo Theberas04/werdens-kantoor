@@ -315,7 +315,7 @@ mod tests {
         let sc = identity_requirement(solidcraft(), "G5QA5U5X2S").unwrap();
         assert!(sc.contains("identifier \"io.tangencylabs.solidcraft\""));
         assert!(sc.contains("identifier \"nl.werdensmedia.solidcraft\""));
-        let photo = CraftApp::by_id("photocraft").unwrap();
+        let photo = CraftApp::by_id("werdenstekst").unwrap();
         let official = identity_requirement(photo, photo.mac_team.unwrap()).unwrap();
         assert!(official.contains("DJ6XS33FX8"));
         assert!(official.contains("identifier \"nl.werdensmedia.photocraft\""));

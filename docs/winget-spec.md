@@ -8,7 +8,7 @@ On Windows, WinGet installs, updates and downgrades every Craft app that ships a
 
 ## Why now
 
-PdfCraft 0.23.0's MSI ran hidden PowerShell that P/Invoked `shell32` after install, and Defender blocked it as malicious (fixed in storytold/pdfcraft#8791). The launcher's all-users downgrade still starts hidden, elevated PowerShell with an encoded script (`install.rs` → `msi_batch::outer_script`), the same pattern as the October antivirus incident ([incident-2026-10-windows-antivirus.md](incident-2026-10-windows-antivirus.md)). Moving installs to WinGet and the signed helper removes that route.
+Werdens PDF 0.23.0's MSI ran hidden PowerShell that P/Invoked `shell32` after install, and Defender blocked it as malicious (fixed in storytold/pdfcraft#8791). The launcher's all-users downgrade still starts hidden, elevated PowerShell with an encoded script (`install.rs` → `msi_batch::outer_script`), the same pattern as the October antivirus incident ([incident-2026-10-windows-antivirus.md](incident-2026-10-windows-antivirus.md)). Moving installs to WinGet and the signed helper removes that route.
 
 ## Relation to #565
 
@@ -88,7 +88,7 @@ The launcher's existing violations stay under RFC-0102's transition clause until
   - `elevationRequired` package installed through the elevated helper on a standard-user account with an admin's credentials;
   - a WinGet-owned copy downgrades to an older published version, stays WinGet-owned, and keeps its user data;
   - WinGet 1.5 is treated as too old (fallback), not as a failed install.
-- The lint fails PdfCraft 0.23.0's MSI, fails a test MSI whose type-50 action runs PowerShell from its `Source` property with harmless arguments, and passes the fixed PdfCraft MSI. Checked 2026-12-05 with a mirror of the lint's rules on the real release MSIs: 0.23.0 fails on its PowerShell action, and every app's latest x64 MSI passes (storytold/craft-common-actions#485).
+- The lint fails Werdens PDF 0.23.0's MSI, fails a test MSI whose type-50 action runs PowerShell from its `Source` property with harmless arguments, and passes the fixed Werdens PDF MSI. Checked 2026-12-05 with a mirror of the lint's rules on the real release MSIs: 0.23.0 fails on its PowerShell action, and every app's latest x64 MSI passes (storytold/craft-common-actions#485).
 - `git grep -i 'powershell\.exe' -- crates/native/src ':!*tests*'` (non-test code that starts PowerShell) finds only `nightly_signing.rs` after plan step 5, and nothing after step 6 (the end state).
 - macOS `osascript` and Linux `pkexec` scripts are out of this Windows scope; they follow RFC-0102's open question 2.
 

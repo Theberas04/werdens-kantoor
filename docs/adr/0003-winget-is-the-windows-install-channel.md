@@ -1,6 +1,6 @@
 # WinGet is the Windows install channel; only the signed helper elevates
 
-On Windows the launcher installs, updates and downgrades Craft apps through WinGet (`winget.exe`, exact IDs, one call per app), and falls back to running our MSI with `msiexec` only where WinGet isn't usable. Anything that needs admin rights runs in one signed helper (Theberas04/werdens-kantoor#1080), elevated once per batch; the launcher never elevates itself, and nothing in the install path starts PowerShell or any other script host, hides a window or encodes a command. Two Defender incidents (the launcher's elevated PowerShell in October 2026, PdfCraft 0.23.0's MSI custom action in November 2026) came from that pattern, not from elevation as such.
+On Windows the launcher installs, updates and downgrades Craft apps through WinGet (`winget.exe`, exact IDs, one call per app), and falls back to running our MSI with `msiexec` only where WinGet isn't usable. Anything that needs admin rights runs in one signed helper (Theberas04/werdens-kantoor#1080), elevated once per batch; the launcher never elevates itself, and nothing in the install path starts PowerShell or any other script host, hides a window or encodes a command. Two Defender incidents (the launcher's elevated PowerShell in October 2026, Werdens PDF 0.23.0's MSI custom action in November 2026) came from that pattern, not from elevation as such.
 
 These rules describe the target state. They hold once [the plan's](../winget-plan.md) steps 5 and 6 have shipped; until then `msi_session.rs` still elevates the launcher, `msi_batch.rs` still runs PowerShell and `nightly_signing.rs` still checks signatures through PowerShell, under RFC-0102's transition clause.
 
@@ -18,4 +18,4 @@ These rules describe the target state. They hold once [the plan's](../winget-pla
 - Manifest fields (machine scope, `ALLUSERS=1`, elevation, a user-scope entry) depend on SpecterShell's bot configuration. A package without them fails the D10 health check and stays on the fallback.
 - A downgrade is two WinGet calls, uninstall and then install of the older version, because WinGet's command line never moves an installed package to an older version. Between the two the app isn't installed; if the install fails, the launcher reports it and offers to install again, and user data stays.
 - The helper is the one place with elevated code and an unsafe exception; it gets maintainer review under rule 13.
-- craft-common-actions' packaging lint rejects any MSI custom action that runs a script host, so the PdfCraft case can't ship again.
+- craft-common-actions' packaging lint rejects any MSI custom action that runs a script host, so the Werdens PDF case can't ship again.

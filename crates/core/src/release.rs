@@ -912,7 +912,7 @@ mod tests {
     }
     #[test]
     fn a_feed_repo_rename_or_a_missing_prerelease_flag_cannot_bring_photocraft_nightlies_back() {
-        let app = crate::CraftApp::by_id("photocraft").unwrap();
+        let app = crate::CraftApp::by_id("werdenstekst").unwrap();
         let feed =
             crate::feed::Feed::parse(r#"{"repo_renames":[{"old_name":"storytold/photocraft","new_name":"storytold/photocraft-studio"}]}"#).unwrap();
         let query = ReleaseQuery::for_app(app, feed.repo_for(app));

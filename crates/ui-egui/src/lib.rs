@@ -1,4 +1,4 @@
-//! Werdens Kantoor's interface: the Craft App Suite as a grid of cards or a table, with
+//! Werdens Kantoor's interface: the Werdens Media-suite as a grid of cards or a table, with
 //! install, update, open and remove, shared by the desktop and web builds.
 //!
 //! The UI is thin: it draws [`model::AppEntry`]s and sends

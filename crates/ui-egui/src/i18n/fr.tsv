@@ -1,4 +1,4 @@
-# French (fr) catalog for ArtCraft Launcher.
+# French (fr) catalog for Werdens Kantoor.
 # Format: context<TAB>source<TAB>translation
 # Empty context = plain UI string (tl!, t).
 # @id = command-id keyed (tr_id).
@@ -6,19 +6,19 @@
 # @msg = status/error message template (message, msg).
 # Other context = disambiguation for tr_ctx.
 #
-# Clean-room: written from the meaning of ArtCraft Launcher's English labels, in neutral
+# Clean-room: written from the meaning of Werdens Kantoor's English labels, in neutral
 # international French (the interface addresses the user as "vous").
 #
 # Coverage: the whole interface: every menu string and tl! literal (complete_menus = true).
-# Left in English on purpose: product name "ArtCraft Launcher" (and its "Launcher" tag), suite
-# name "Craft App Suite", app names (PhotoCraft, LightCraft, FilmCraft, DesignCraft, VectorCraft,
-# PdfCraft, EffectCraft, WordCraft, DeckCraft, GridCraft, CADCraft, SoundCraft, FigCraft), "GitHub",
+# Left in English on purpose: product name "Werdens Kantoor" (and its "Launcher" tag), suite
+# name "Werdens Media-suite", app names (PhotoCraft, LightCraft, FilmCraft, DesignCraft, VectorCraft,
+# Werdens PDF, EffectCraft, Werdens Tekst, Werdens Presentatie, Werdens Reken, CADCraft, SoundCraft, FigCraft), "GitHub",
 # "Discord".
 # Trailing "…" (U+2026) must be preserved. Placeholders {name}, {n}, {version}, {count}, {v},
 # {what}, {unit}, {real}, {e} must appear in translation.
 
 	Launcher	Launcher
-	Craft App Suite	Craft App Suite
+	Werdens Media-suite	Werdens Media-suite
 	by {name}	par {name}
 	Open Source Tools for Creatives, Makers, and Builders	Des outils open source pour les créatifs, les makers et les bâtisseurs
 	Settings	Réglages
@@ -50,8 +50,8 @@
 	Open	Ouvrir
 	Open {version}	Ouvrir {version}
 	Open {installed} without updating. {latest} stays available.	Ouvrir {installed} sans mettre à jour. {latest} reste disponible.
-	{latest} is out, but ArtCraft Launcher can't install it over this copy.	{latest} est sortie, mais ArtCraft Launcher ne peut pas l’installer par-dessus cette copie.
-	ArtCraft Launcher can't install version {version} over this copy.	ArtCraft Launcher ne peut pas installer la version {version} par-dessus cette copie.
+	{latest} is out, but Werdens Kantoor can't install it over this copy.	{latest} est sortie, mais Werdens Kantoor ne peut pas l’installer par-dessus cette copie.
+	Werdens Kantoor can't install version {version} over this copy.	Werdens Kantoor ne peut pas installer la version {version} par-dessus cette copie.
 	Download for {os}	Télécharger pour {os}
 	Download	Télécharger
 	Coming soon	Bientôt disponible
@@ -84,7 +84,7 @@
 	{name} wasn't opened: a quote in its launch options isn't closed.	{name} n'a pas été ouvert : un guillemet n'est pas fermé dans ses options de lancement.
 	Save	Enregistrer
 	All releases	Toutes les versions
-	ArtCraft Launcher {version} is available.	ArtCraft Launcher {version} est disponible.
+	Werdens Kantoor {version} is available.	Werdens Kantoor {version} est disponible.
 	Dismiss	Ignorer
 	Update and restart	Mettre à jour et redémarrer
 	A new version is available. Would you like to relaunch with the updated version?	Une nouvelle version est disponible. Redémarrer avec la nouvelle version ?
@@ -95,7 +95,7 @@
 	Released {date}	Publiée le {date}
 	Open on GitHub	Ouvrir sur GitHub
 	Close	Fermer
-	ArtCraft Launcher {version}	ArtCraft Launcher {version}
+	Werdens Kantoor {version}	Werdens Kantoor {version}
 	Only when I ask	Seulement à ma demande
 	Automatically download and install updates	Télécharger et installer les mises à jour automatiquement
 	Ask for permission once when updating all apps	Demander l'autorisation une seule fois lors de la mise à jour de toutes les applications
@@ -108,15 +108,15 @@
 	Updates always use the format an app was installed with.	Les mises à jour utilisent toujours le format avec lequel l'application a été installée.
 	Running in the background	Exécution en arrière-plan
 	Keep running in the tray when the window is closed	Rester actif dans la zone de notification à la fermeture de la fenêtre
-	Hide ArtCraft Launcher from the Dock while in the background	Masquer ArtCraft Launcher du Dock en arrière-plan
-	ArtCraft Launcher is still running	ArtCraft Launcher est toujours en cours
+	Hide Werdens Kantoor from the Dock while in the background	Masquer Werdens Kantoor du Dock en arrière-plan
+	Werdens Kantoor is still running	Werdens Kantoor est toujours en cours
 	It's in the tray: open it or quit it from the tray icon, or turn this off in the settings.	Il est dans la zone de notification : ouvrez-le ou quittez-le depuis son icône, ou désactivez ceci dans les réglages.
 	Show the window on the current desktop	Afficher la fenêtre sur le bureau actuel
-	Start ArtCraft Launcher when I log in	Lancer ArtCraft Launcher à l'ouverture de session
+	Start Werdens Kantoor when I log in	Lancer Werdens Kantoor à l'ouverture de session
 	Community	Communauté
-	Questions, ideas and news from the ArtCraft team	Questions, idées et actualités de l'équipe ArtCraft
+	Questions, ideas and news from the Werdens Media team	Questions, idées et actualités de l'équipe Werdens Media
 	Appearance	Apparence
-	Quit ArtCraft Launcher	Quitter ArtCraft Launcher
+	Quit Werdens Kantoor	Quitter Werdens Kantoor
 	Done	Terminé
 	Uninstall {name}?	Désinstaller {name} ?
 	The app will be moved to the Trash. Your documents and settings stay.	L'application sera placée dans la Corbeille. Vos documents et réglages sont conservés.
@@ -159,7 +159,7 @@
 	Open link	Ouvrir le lien
 	Update	Mettre à jour
 	{name} icon	Icône de {name}
-	Loading ArtCraft Launcher…	Chargement d'ArtCraft Launcher…
+	Loading Werdens Kantoor…	Chargement d'Werdens Kantoor…
 	Cancel update	Annuler la mise à jour
 	Stop waiting; the update can be started again later	Ne plus attendre ; la mise à jour pourra être relancée plus tard
 	Download again	Télécharger à nouveau
@@ -190,7 +190,7 @@
 	Tarball (.tar.gz)	Archive (.tar.gz)
 
 # Contextual: each app's tagline, keyed by app id
-artcraft	AI image and video creation	Création d'images et de vidéos par IA
+werdensmedia	AI image and video creation	Création d'images et de vidéos par IA
 photocraft	Image editing	Retouche d'images
 vectorcraft	Vector illustration	Illustration vectorielle
 filmcraft	Video editing, color and sound	Montage vidéo, étalonnage et son
@@ -229,8 +229,8 @@ month	Dec	déc.
 	Installing for {platform}	Installation pour {platform}
 	Downloads for {platform}	Téléchargements pour {platform}
 	No downloads for this system	Aucun téléchargement pour ce système
-	Join the ArtCraft community on Discord	Rejoindre la communauté ArtCraft sur Discord
-	ArtCraft on {name}	ArtCraft sur {name}
+	Join the Werdens Media community on Discord	Rejoindre la communauté Werdens Media sur Discord
+	Werdens Media on {name}	Werdens Media sur {name}
 	Couldn't open {name}: {e}	Impossible d'ouvrir {name} : {e}
 	Download cancelled	Téléchargement annulé
 	Available to install	Disponible à l'installation
@@ -250,7 +250,7 @@ month	Dec	déc.
 	Version {version} installed	Version {version} installée
 	Version {latest}	Version {latest}
 	No release published yet	Aucune version publiée pour l'instant
-	ArtCraft Launcher	ArtCraft Launcher
+	Werdens Kantoor	Werdens Kantoor
 	App	Application
 	Latest	Dernière
 	Released	Publiée
@@ -271,7 +271,7 @@ month	Dec	déc.
 	Downloads the new version, replaces this one and opens it again	Télécharge la nouvelle version, remplace celle-ci et la rouvre
 	Couldn't check for updates: {f}	Impossible de rechercher les mises à jour : {f}
 	GitHub repository	Dépôt GitHub
-	ArtCraft	ArtCraft
+	Werdens Media	Werdens Media
 	Update 1 app	Mettre à jour 1 application
 	Update all ({count})	Tout mettre à jour ({count})
 	⊞  Grid	⊞  Grille
@@ -284,7 +284,7 @@ month	Dec	déc.
 	Full changelog	Journal des modifications complet
 	link	lien
 	No apps match	Aucune application ne correspond
-	Open ArtCraft Launcher to update.	Ouvrez ArtCraft Launcher pour mettre à jour.
+	Open Werdens Kantoor to update.	Ouvrez Werdens Kantoor pour mettre à jour.
 	{name} {v} is available	{name} {v} est disponible
 	{count} updates are available	{count} mises à jour sont disponibles
 	These notes weren't fetched (GitHub's request limit was reached). They're on the release page.	Ces notes n'ont pas pu être récupérées (la limite de requêtes de GitHub a été atteinte). Elles sont sur la page de la version.
@@ -310,7 +310,7 @@ filter	Installed	Installées
 
 # Message templates (@msg): toasts from the backend. {placeholders} match any text.
 @msg	Couldn't open {name}: {e}	Impossible d'ouvrir {name} : {e}
-@msg	ArtCraft Launcher couldn't start its window on {backend}: {e}	Impossible de démarrer la fenêtre d'ArtCraft Launcher avec {backend} : {e}
+@msg	Werdens Kantoor couldn't start its window on {backend}: {e}	Impossible de démarrer la fenêtre d'Werdens Kantoor avec {backend} : {e}
 @msg	Download cancelled	Téléchargement annulé
 @msg	{name} updated to {version}	{name} mis à jour vers {version}
 @msg	{name} installed: {version}	{name} installé : {version}
@@ -341,7 +341,7 @@ filter	Installed	Installées
 @id	launcher.notes	Nouveautés
 @id	launcher.dismiss	Ignorer
 @id	settings.open	Réglages
-@id	settings.quit	Quitter ArtCraft Launcher
+@id	settings.quit	Quitter Werdens Kantoor
 @id	view.grid	Grille
 @id	view.table	Tableau
 @id	filter.all	Toutes
@@ -365,15 +365,15 @@ filter	Installed	Installées
 @id	linux.preferred_kind	Installer les nouvelles applications en tant que
 @id	tray.close_to_tray	Rester actif dans la zone de notification à la fermeture de la fenêtre
 @id	tray.show_on_current_desktop	Afficher la fenêtre sur le bureau actuel
-@id	tray.login_item	Lancer ArtCraft Launcher à l'ouverture de session
+@id	tray.login_item	Lancer Werdens Kantoor à l'ouverture de session
 @id	appearance.theme	Apparence
 
 # Tray (menu bar) menu and tooltip
-	Show ArtCraft Launcher	Afficher ArtCraft Launcher
+	Show Werdens Kantoor	Afficher Werdens Kantoor
 	Check for Updates	Rechercher des mises à jour
-	Visit getartcraft.com	Visiter getartcraft.com
-	ArtCraft on GitHub	ArtCraft sur GitHub
-	Join the ArtCraft Discord	Rejoindre le Discord d'ArtCraft
+	Visit github.com/Theberas04/werdens-kantoor	Visiter github.com/Theberas04/werdens-kantoor
+	Werdens Media on GitHub	Werdens Media sur GitHub
+	Join the Werdens Media Discord	Rejoindre le Discord d'Werdens Media
 	App details	Détails de l'application
 	More actions for {name}	Autres actions pour {name}
 	Close (Esc)	Fermer (Esc)
@@ -389,7 +389,7 @@ filter	Installed	Installées
 	Next picture (→)	Image suivante (→)
 	Loading pictures…	Chargement des images…
 	Pictures couldn't be loaded. Reopen this page to try again.	Impossible de charger les images. Rouvrir la page permet de réessayer.
-@plural	ArtCraft Launcher · {n} update available|ArtCraft Launcher · {n} updates available	ArtCraft Launcher · {n} mise à jour disponible|ArtCraft Launcher · {n} mises à jour disponibles
+@plural	Werdens Kantoor · {n} update available|Werdens Kantoor · {n} updates available	Werdens Kantoor · {n} mise à jour disponible|Werdens Kantoor · {n} mises à jour disponibles
 
 	Download size: {size}	Taille du téléchargement : {size}
 	Install folder	Dossier d’installation
@@ -404,7 +404,7 @@ filter	Installed	Installées
 @msg	couldn't use install folder {path}: {reason}	impossible d’utiliser le dossier d’installation {path} : {reason}
 @msg	this release has no AppImage for a custom install folder	cette version ne propose pas d’AppImage pour un dossier d’installation personnalisé
 @msg	custom install folders aren't supported on this system	les dossiers d’installation personnalisés ne sont pas pris en charge sur ce système
-@msg	{path} already exists and wasn't installed by ArtCraft Launcher	{path} existe déjà et n’a pas été installé par ArtCraft Launcher
+@msg	{path} already exists and wasn't installed by Werdens Kantoor	{path} existe déjà et n’a pas été installé par Werdens Kantoor
 @msg	couldn't move {path} to Trash ({reason}). Remove it in Finder instead.	impossible de déplacer {path} vers la Corbeille ({reason}). Supprimez-le dans le Finder.
 @msg	Desktop shortcut created for {name}	Raccourci bureau créé pour {name}
 @msg	Couldn't create the desktop shortcut: {e}	Impossible de créer le raccourci bureau : {e}
@@ -449,8 +449,8 @@ materialcraft	Combine noises, patterns and filters.	Combinez bruits, motifs et f
 materialcraft	Live previews	Aperçus en direct
 materialcraft	Preview materials in 2D and on 3D models.	Visualisez les matériaux en 2D et sur des modèles 3D.
 	Advanced	Avancé
-	Migrate Flatpak bundles to ArtCraft OCI (experimental)	Migrer les paquets Flatpak vers ArtCraft OCI (expérimental)
-	On update, switch first party apps when the matching package is available. Otherwise, keep using bundles.	Lors des mises à jour, migrer les applications ArtCraft si le paquet correspondant est disponible. Sinon, continuer à utiliser les paquets autonomes.
+	Migrate Flatpak bundles to Werdens Media OCI (experimental)	Migrer les paquets Flatpak vers Werdens Media OCI (expérimental)
+	On update, switch first party apps when the matching package is available. Otherwise, keep using bundles.	Lors des mises à jour, migrer les applications Werdens Media si le paquet correspondant est disponible. Sinon, continuer à utiliser les paquets autonomes.
 	The OCI repository is a preview with GPG verification disabled.	Le dépôt OCI est une version préliminaire avec la vérification GPG désactivée.
 anicraft	2D vector animation	Animation vectorielle 2D
 anicraft	Vector animation on a timeline you know.	Animation vectorielle sur une chronologie familière.
@@ -672,7 +672,7 @@ stencilcraft	Vinyl, stencil and laser cut studio	Studio de vinyle, pochoirs et d
 	Follow the system or choose a mode.	Follow the system or choose a mode.
 	Launcher color palette.	Launcher color palette.
 	Logo	Logo
-	The ArtCraft logo in the header.	The ArtCraft logo in the header.
+	The Werdens Media logo in the header.	The Werdens Media logo in the header.
 	Wordmark	Wordmark
 	Wordmark, accent A	Wordmark, accent A
 	Accent wordmark	Accent wordmark
@@ -731,7 +731,7 @@ stencilcraft	Vinyl, stencil and laser cut studio	Studio de vinyle, pochoirs et d
 	When you close the window. Open or quit it from the tray icon.	When you close the window. Open or quit it from the tray icon.
 	Open on the current desktop	Open on the current desktop
 	Shows the window on the desktop you are using.	Shows the window on the desktop you are using.
-	Opens ArtCraft Launcher when you sign in.	Opens ArtCraft Launcher when you sign in.
+	Opens Werdens Kantoor when you sign in.	Opens Werdens Kantoor when you sign in.
 	Start with Windows	Start with Windows
 	Start at login	Start at login
 	Only show apps made by the Craft team.	Only show apps made by the Craft team.
@@ -768,7 +768,7 @@ stencilcraft	Vinyl, stencil and laser cut studio	Studio de vinyle, pochoirs et d
 	Full release notes	Full release notes
 	Scales text only. Controls and icons stay the same size.	Scales text only. Controls and icons stay the same size.
 	Sets app icon size on cards in Apps and Nightly.	Sets app icon size on cards in Apps and Nightly.
-	ArtCraft apps only · Community apps keep their own icons	ArtCraft apps only · Community apps keep their own icons
+	Werdens Media apps only · Community apps keep their own icons	Werdens Media apps only · Community apps keep their own icons
 	Custom icon	Custom icon
 	Default icon	Default icon
 	Change	Change

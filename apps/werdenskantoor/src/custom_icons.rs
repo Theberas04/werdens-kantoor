@@ -177,7 +177,7 @@ mod tests {
     #[test]
     fn a_new_picture_keeps_the_ico_of_the_one_before() {
         let folder = tempfile::tempdir().unwrap();
-        let (app, png) = (CraftApp::by_id("photocraft").unwrap(), folder.path().join("photocraft.png"));
+        let (app, png) = (CraftApp::by_id("werdenstekst").unwrap(), folder.path().join("werdenstekst.png"));
         DynamicImage::new_rgba8(32, 32).write_to(&mut File::create(&png).unwrap(), ImageFormat::Png).unwrap();
         let first = ico_for(app, &png).unwrap();
         DynamicImage::new_rgba8(48, 48).write_to(&mut File::create(&png).unwrap(), ImageFormat::Png).unwrap();
@@ -190,19 +190,19 @@ mod tests {
     fn a_png_becomes_an_ico_windows_can_read() {
         assert_ne!(fingerprint(b"one"), fingerprint(b"two"));
         let folder = tempfile::tempdir().unwrap();
-        let png = folder.path().join("photocraft.png");
+        let png = folder.path().join("werdenstekst.png");
         // No alpha, as a picture picked as a JPEG is stored.
         DynamicImage::new_rgb8(300, 120).write_to(&mut File::create(&png).unwrap(), ImageFormat::Png).unwrap();
-        let ico = ico_for(CraftApp::by_id("photocraft").unwrap(), &png).unwrap();
+        let ico = ico_for(CraftApp::by_id("werdenstekst").unwrap(), &png).unwrap();
         let picture = image::open(&ico).unwrap();
         assert!(picture.width() <= 256 && picture.height() <= 256, "an .ico picture is 256 pixels at most");
-        assert_eq!(ico_for(CraftApp::by_id("photocraft").unwrap(), &png).unwrap(), ico, "the same picture keeps its file");
+        assert_eq!(ico_for(CraftApp::by_id("werdenstekst").unwrap(), &png).unwrap(), ico, "the same picture keeps its file");
     }
 
     #[test]
     fn a_new_picture_keeps_the_png_of_the_one_before() {
         let folder = tempfile::tempdir().unwrap();
-        let (app, png) = (CraftApp::by_id("photocraft").unwrap(), folder.path().join("photocraft.png"));
+        let (app, png) = (CraftApp::by_id("werdenstekst").unwrap(), folder.path().join("werdenstekst.png"));
         DynamicImage::new_rgba8(32, 32).write_to(&mut File::create(&png).unwrap(), ImageFormat::Png).unwrap();
         let first = png_for(app, &png).unwrap();
         DynamicImage::new_rgba8(48, 48).write_to(&mut File::create(&png).unwrap(), ImageFormat::Png).unwrap();

@@ -1268,7 +1268,7 @@ pub(crate) fn launch_with_notice(app: &CraftApp, installed: &Installed, paths: &
 }
 
 /// Whether `location` names a program that is really there. Only a full path counts: detection
-/// stores the bare app name (`WordCraft`) when it can't find the exe, and `exists()` on that
+/// stores the bare app name (`Werdens Tekst`) when it can't find the exe, and `exists()` on that
 /// looks in the launcher's working folder, which is its own install folder. With the apps in a
 /// custom folder beside the launcher, a folder of that name is there, so the bare name would be
 /// passed to spawn and fail with "program not found" instead of asking for a reinstall.
@@ -3406,7 +3406,7 @@ mod tests {
     /// folder of that name (an app folder beside the launcher in a custom install folder).
     #[test]
     fn a_bare_name_location_is_not_found_even_when_the_working_folder_has_it() {
-        let dir = tempfile::Builder::new().prefix("WordCraft-").tempdir_in(".").unwrap();
+        let dir = tempfile::Builder::new().prefix("Werdens Tekst-").tempdir_in(".").unwrap();
         let name = Path::new(dir.path().file_name().unwrap());
         assert!(name.exists(), "the bare name resolves against the working folder");
         assert!(!is_resolved_location(name));
@@ -3418,7 +3418,7 @@ mod tests {
     #[cfg(windows)]
     #[test]
     fn an_update_takes_the_folder_only_from_the_records_own_scope() {
-        let folder = Some(PathBuf::from(r"C:\Users\a\AppData\Local\Programs\Werdens Media\DeckCraft"));
+        let folder = Some(PathBuf::from(r"C:\Users\a\AppData\Local\Programs\Werdens Media\Werdens Presentatie"));
         assert_eq!(keep_if_in_scope(folder.clone(), true), folder);
         assert_eq!(keep_if_in_scope(folder, false), None);
         assert_eq!(keep_if_in_scope(None, true), None);
@@ -3552,7 +3552,7 @@ mod tests {
         assert!(!missing.exists());
         assert!(selected_folder("relative/folder", true).is_err());
         assert!(selected_folder("bad\nfolder", true).is_err());
-        let app = CraftApp::by_id("photocraft").unwrap();
+        let app = CraftApp::by_id("werdenstekst").unwrap();
         let locations = InstallLocations { root: Some(dir.path().display().to_string()), ..Default::default() };
         assert_eq!(destination(app, PackageKind::Msi, None, None, &locations).unwrap(), Some(dir.path().join("PhotoCraft")));
         assert_eq!(destination(app, PackageKind::PortableZip, None, None, &locations).unwrap(), Some(dir.path().to_path_buf()));
@@ -3575,7 +3575,7 @@ mod tests {
     #[test]
     fn updates_stay_beside_the_launchers_copy_and_new_installs_use_the_chosen_folder() {
         let dir = tempfile::tempdir().unwrap();
-        let app = CraftApp::by_id("photocraft").unwrap();
+        let app = CraftApp::by_id("werdenstekst").unwrap();
         let path = dir.path().join("old.AppImage");
         let rec = record("0.5.0", PackageKind::AppImage, path.clone(), vec![], false);
         let launcher = Installed {
@@ -3693,7 +3693,7 @@ mod tests {
     #[test]
     fn a_new_install_reports_what_it_would_write_over() {
         let dir = tempfile::tempdir().unwrap();
-        let app = CraftApp::by_id("photocraft").unwrap();
+        let app = CraftApp::by_id("werdenstekst").unwrap();
         let paths = Paths::under(dir.path());
         let locations = InstallLocations { root: Some(dir.path().display().to_string()), ..Default::default() };
         let asset = Asset { name: "photocraft.zip".into(), ..Default::default() };
@@ -3816,7 +3816,7 @@ mod tests {
     #[cfg(windows)]
     #[test]
     fn a_downgrade_refuses_anything_but_an_msi_over_an_msi_install() {
-        let app = CraftApp::by_id("photocraft").unwrap();
+        let app = CraftApp::by_id("werdenstekst").unwrap();
         let tagged = |v: &str| Release { tag: format!("v{v}"), version: version::parse(v), ..Release::default() };
         let msi = |v: &str| Asset {
             name: format!("photocraft-{v}-windows-x64.msi"),
@@ -3932,7 +3932,7 @@ mod tests {
                 PackageKind::Dmg,
                 "wordcraft-0.3.0-macos-universal.dmg",
                 InstallSource::MacApp,
-                dir.path().join("WordCraft.app"),
+                dir.path().join("Werdens Tekst.app"),
                 None,
                 cfg!(target_os = "macos"),
             ),
@@ -4821,7 +4821,7 @@ mod tests {
         let desktop = data.join("applications/nl.werdensmedia.wordcraft.desktop");
         std::fs::create_dir_all(desktop.parent().unwrap()).unwrap();
         // Unmarked desktop entry written by AppRun using canonical `/var/home/...` path.
-        let app_run_entry = format!("[Desktop Entry]\nType=Application\nName=WordCraft\nExec=\"{}\" %F\n", old_via_real.display());
+        let app_run_entry = format!("[Desktop Entry]\nType=Application\nName=Werdens Tekst\nExec=\"{}\" %F\n", old_via_real.display());
         std::fs::write(&desktop, &app_run_entry).unwrap();
 
         // `entry_runs_in` recognizes the symlinked path as the same AppImage.
@@ -4876,7 +4876,7 @@ mod tests {
             origin: None,
             installation: None,
         };
-        let app = werdenskantoor_core::CraftApp::by_id("photocraft").unwrap();
+        let app = werdenskantoor_core::CraftApp::by_id("werdenstekst").unwrap();
         let available = available_kinds();
         if let Some(first) = available.first() {
             assert_eq!(choose_kinds(app, None, None, &[]).first(), Some(first));
@@ -4892,7 +4892,7 @@ mod tests {
 
     #[test]
     fn freebsd_tarball_updates_prefer_pkg_and_pkg_updates_never_overlay_a_tarball() {
-        let app = CraftApp::by_id("photocraft").unwrap();
+        let app = CraftApp::by_id("werdenstekst").unwrap();
         let old = record("1.0.0", PackageKind::TarGz, "/usr/local/bin/photocraft".into(), vec![], true);
         let mut installed = Installed {
             version: None,
@@ -4934,11 +4934,11 @@ mod tests {
     fn arch_packages_from_a_repository_are_updated_with_the_system() {
         let app = werdenskantoor_core::CraftApp::by_id("wordcraft").unwrap();
         let hint = pacman_update_hint(app, "wordcraft-bin", Some("omarchy"));
-        assert!(hint.starts_with("WordCraft was installed from the omarchy repository or the AUR (wordcraft-bin)."));
+        assert!(hint.starts_with("Werdens Tekst was installed from the omarchy repository or the AUR (wordcraft-bin)."));
         assert!(hint.ends_with("or sudo pacman -Syu"));
 
         let aur_hint = pacman_update_hint(app, "wordcraft-bin", None);
-        assert!(aur_hint.starts_with("WordCraft was installed from the AUR (wordcraft-bin)."));
+        assert!(aur_hint.starts_with("Werdens Tekst was installed from the AUR (wordcraft-bin)."));
 
         let si = "Repository      : omarchy\nName            : wordcraft-bin\nVersion         : 0.6.1-1\n";
         assert_eq!(parse_pacman_repo(si).as_deref(), Some("omarchy"));
@@ -4970,7 +4970,7 @@ mod tests {
         assert_eq!(choose_kinds_with(sc, None, None, &[], &[PackageKind::Dmg], false), [PackageKind::Dmg]);
         let unsigned = werdenskantoor_core::CraftApp { mac_team: None, ..*sc };
         assert_eq!(choose_kinds_with(&unsigned, None, None, &[], &[PackageKind::Dmg], false), Vec::<PackageKind>::new());
-        let photo = werdenskantoor_core::CraftApp::by_id("photocraft").unwrap();
+        let photo = werdenskantoor_core::CraftApp::by_id("werdenstekst").unwrap();
         assert_eq!(choose_kinds_with(photo, None, None, &[], &[PackageKind::Dmg], false), [PackageKind::Dmg]);
     }
 
@@ -5017,7 +5017,7 @@ mod tests {
 
     #[test]
     fn flatpark_flatpaks_are_externally_managed_and_not_updated_via_bundle() {
-        let app = werdenskantoor_core::CraftApp::by_id("photocraft").unwrap();
+        let app = werdenskantoor_core::CraftApp::by_id("werdenstekst").unwrap();
         let flatpark_installed = Installed {
             version: version::parse("0.19.0"),
             source: InstallSource::Flatpak,
@@ -5070,7 +5070,7 @@ mod tests {
     #[test]
     #[cfg(target_os = "linux")]
     fn update_flatpak_app_respects_cancellation() {
-        let app = werdenskantoor_core::CraftApp::by_id("photocraft").unwrap();
+        let app = werdenskantoor_core::CraftApp::by_id("werdenstekst").unwrap();
         let stop = Stop::default();
         stop.cancel();
         let mut phase = |_| ();
@@ -5094,7 +5094,7 @@ mod tests {
         let http = Http::new().unwrap();
         let phase = &mut |_| ();
         let locations = InstallLocations::default();
-        let app = CraftApp::by_id("photocraft").unwrap();
+        let app = CraftApp::by_id("werdenstekst").unwrap();
         let chosen = Asset { name: "photocraft-0.4.0-windows-x86_64.msi".into(), size: 4, ..Asset::default() };
         let installed = Asset { name: "photocraft-0.5.0-windows-x86_64.msi".into(), size: 5, ..Asset::default() };
         let previous = Release::default();
@@ -5135,7 +5135,7 @@ mod tests {
         let http = Http::new().unwrap();
         let phase = &mut |_| ();
         let locations = InstallLocations::default();
-        let app = CraftApp::by_id("photocraft").unwrap();
+        let app = CraftApp::by_id("werdenstekst").unwrap();
         let release = Release { version: version::parse("0.4.0"), tag: "v0.4.0".into(), ..Release::default() };
         let asset = Asset { name: "photocraft-0.4.0-linux-x86_64.AppImage".into(), ..Asset::default() };
         let installed = Installed {
@@ -5175,7 +5175,7 @@ mod tests {
         let http = Http::new().unwrap();
         let phase = &mut |_| ();
         let locations = InstallLocations::default();
-        let app = CraftApp::by_id("photocraft").unwrap();
+        let app = CraftApp::by_id("werdenstekst").unwrap();
         let release = Release { version: version::parse("99.0.0"), tag: "v99.0.0".into(), ..Release::default() };
         let asset = Asset {
             name: "photocraft-0.4.0-linux-x86_64.AppImage".into(),

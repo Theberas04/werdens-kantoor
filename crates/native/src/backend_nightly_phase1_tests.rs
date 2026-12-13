@@ -11,7 +11,7 @@ fn fixture() -> (tempfile::TempDir, Arc<Shared>, Paths, Platform) {
     (temp, Arc::new(shared), paths, Platform { os: Os::Linux, arch: werdenskantoor_core::Arch::X64 })
 }
 fn app() -> &'static CraftApp {
-    CraftApp::by_id("photocraft").unwrap()
+    CraftApp::by_id("werdenstekst").unwrap()
 }
 fn complete(shared: &Shared, paths: &Paths, platform: Platform, run: u64) {
     let key = nightly_lookup::key(app(), platform);

@@ -288,7 +288,7 @@ mod tests {
     fn a_renamed_repo_is_counted_under_its_other_name_when_the_first_is_gone() {
         let dir = tempfile::tempdir().unwrap();
         let path = dir.path().join("counts.json");
-        let mut app = *werdenskantoor_core::CraftApp::by_id("photocraft").unwrap();
+        let mut app = *werdenskantoor_core::CraftApp::by_id("werdenstekst").unwrap();
         app.former_repo = Some("old-owner/photocraft");
         let list = vec![Counted::of(&app, app.repo.to_string())];
         let old_only = |url: &str| Ok(if url.contains("/old-owner/") { page(1, 6) } else { Fetched::NotFound });
@@ -310,7 +310,7 @@ mod tests {
     #[test]
     fn a_repo_with_no_release_asks_its_other_name_but_unloved_releases_count_as_zero() {
         let dir = tempfile::tempdir().unwrap();
-        let mut app = *werdenskantoor_core::CraftApp::by_id("photocraft").unwrap();
+        let mut app = *werdenskantoor_core::CraftApp::by_id("werdenstekst").unwrap();
         app.former_repo = Some("old-owner/photocraft");
         let list = vec![Counted::of(&app, app.repo.to_string())];
         let shown_for = |name: &str, answer: &dyn Fn(&str) -> Fetched| pass(&dir.path().join(name), &list, NOW, |url| Ok(answer(url)));

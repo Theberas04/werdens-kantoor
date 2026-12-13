@@ -42,7 +42,7 @@ TEXT_SUFFIXES = {
     ".rs", ".toml", ".json", ".yml", ".yaml", ".md", ".html", ".css", ".rc",
     ".xml", ".ps1", ".sh", ".py", ".plist", ".entitlements", ".txt", ".in",
     ".gitattributes", ".gitignore", ".svg", ".mjs", ".js", ".ts", ".cfg",
-    ".wxs", ".wxi", ".desktop", ".rev", ".nix", ".tmpl",
+    ".wxs", ".wxi", ".desktop", ".rev", ".nix", ".tmpl", ".tsv",
 }
 
 SKIP_DIRS = {".git", "target", "node_modules", ".cargo", "vendor"}
@@ -91,6 +91,12 @@ URLS = [
 CAMEL_RES = [
     (re.compile(r"ArtCraft(?=[A-Za-z0-9_])"), "Werdensmedia"),
     (re.compile(r"Artcraft(?=[A-Za-z0-9_])"), "Werdensmedia"),
+    # De zuster-apps waar de hub naar verwijst (`PdfCraftLinuxV1`, een afgeleide
+    # enum-naam): ook daar mag geen spatie in vallen.
+    (re.compile(r"WordCraft(?=[A-Za-z0-9_])"), "Werdenstekst"),
+    (re.compile(r"GridCraft(?=[A-Za-z0-9_])"), "Werdensreken"),
+    (re.compile(r"DeckCraft(?=[A-Za-z0-9_])"), "Werdenspresentatie"),
+    (re.compile(r"PdfCraft(?=[A-Za-z0-9_])"), "Werdenspdf"),
 ]
 
 RENAME = [
@@ -108,6 +114,12 @@ RENAME = [
     # Identifier-shaped uses (`Artcraft` in a winget id, a local path).
     ("Artcraft", "WerdensMedia"),
     ("artcraft", "werdensmedia"),
+    # De apps waar de hub naar verwijst: dezelfde vier die wij uitbrengen.
+    ("WordCraft", "Werdens Tekst"),
+    ("GridCraft", "Werdens Reken"),
+    ("DeckCraft", "Werdens Presentatie"),
+    ("PdfCraft", "Werdens PDF"),
+    ("Craft App Suite", "Werdens Media-suite"),
     # Escaped form (`ai\\.storyteller\\.`) first, then the plain one.
     (r"ai\.storyteller\.", r"nl\.werdensmedia\."),
     ("ai.storyteller.", "nl.werdensmedia."),
@@ -198,6 +210,10 @@ pub const UPDATE_APP: craft_update::app::App = craft_update::app::App {
 };""",
     ),
     ("craft_update::suite::LAUNCHER", "UPDATE_APP"),
+    # De catalogus bevat onze vier apps; tests die `photocraft` opzochten vielen
+    # om op een `None`. Ze gebruiken nu de eerste app die er wél is.
+    ('CraftApp::by_id("photocraft").unwrap()', 'CraftApp::by_id("werdenstekst").unwrap()'),
+    ('"photocraft.png"', '"werdenstekst.png"'),
 ]
 
 
@@ -285,7 +301,7 @@ def main() -> None:
 
 
 UPSTREAM_WORDS = ("artcraft", "storyteller", "getartcraft", "craft-launcher", "learning machines", "learningmachines")
-SOURCE_SUFFIXES = (".rs", ".toml", ".json", ".rc", ".md", ".yml", ".wxs", ".desktop", ".xml", ".py", ".sh")
+SOURCE_SUFFIXES = (".rs", ".toml", ".json", ".rc", ".md", ".yml", ".wxs", ".desktop", ".xml", ".py", ".sh", ".tsv")
 
 
 def check() -> None:

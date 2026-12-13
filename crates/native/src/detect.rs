@@ -174,7 +174,7 @@ fn install_dir_keys(app: &CraftApp) -> Vec<String> {
 }
 
 /// Version from `<app> --version` output. Binaries print the machine id (`photocraft 0.7.0`),
-/// the display name (`SoundCraft 0.5.0`), or a former id (`printcraft 0.2.1` for PdfCraft).
+/// the display name (`SoundCraft 0.5.0`), or a former id (`printcraft 0.2.1` for Werdens PDF).
 #[cfg_attr(not(any(target_os = "linux", target_os = "freebsd")), allow(dead_code))]
 fn parse_cli_version(line: &str, app: &CraftApp) -> Option<version::Version> {
     let line = line.trim();
@@ -867,7 +867,7 @@ mod linux_tests {
     #[test]
     fn renamed_appimage_reports_its_cli_version_and_offers_the_update() {
         use werdenskantoor_core::status::{AppStatus, Latest, status};
-        let app = CraftApp::by_id("photocraft").unwrap();
+        let app = CraftApp::by_id("werdenstekst").unwrap();
         let installed = linux::appimage_install(app, PathBuf::from("/tmp/My Apps/photocraft.appimage"), None, |_, app| {
             parse_cli_version("photocraft 0.7.0 (792616159, 2026-10-11)", app)
         });
@@ -878,7 +878,7 @@ mod linux_tests {
 
     #[test]
     fn known_appimage_versions_skip_the_probe_and_failed_probes_stay_unknown() {
-        let app = CraftApp::by_id("photocraft").unwrap();
+        let app = CraftApp::by_id("werdenstekst").unwrap();
         let known = linux::appimage_install(app, PathBuf::from("photocraft-0.7.0-linux-x86_64.AppImage"), version::parse("0.7.0"), |_, _| {
             panic!("release filename already gives the version")
         });
@@ -938,7 +938,7 @@ mod linux_tests {
 
     #[test]
     fn reads_binary_version_from_cli() {
-        let photo = CraftApp::by_id("photocraft").unwrap();
+        let photo = CraftApp::by_id("werdenstekst").unwrap();
         let temp_dir = tempfile::tempdir().unwrap();
         let bin = temp_dir.path().join("photocraft");
         std::fs::write(&bin, "#!/bin/sh\necho 'photocraft 0.6.0 (0c72d9542, 2026-10-10)'\n").unwrap();
@@ -1176,7 +1176,7 @@ mod tests {
         assert_eq!(v("pdfcraft-0.3.0-rc.1-linux-x86_64.AppImage"), Some(Some("0.3.0-rc.1".into())));
         // Gear Lever's rename, and a plain rename by hand.
         assert_eq!(v("pdfcraft.appimage"), Some(None));
-        assert_eq!(v("PdfCraft.AppImage"), Some(None));
+        assert_eq!(v("Werdens PDF.AppImage"), Some(None));
         for other in [
             "pdfcraft-0.3.0-linux-x86_64.AppImage.zsync",
             "pdfcraft-0.3.0-linux-x86_64.deb",
@@ -1194,20 +1194,20 @@ mod tests {
 
     #[test]
     fn parse_cli_version_accepts_id_display_name_and_former_id() {
-        let photo = CraftApp::by_id("photocraft").unwrap();
+        let photo = CraftApp::by_id("werdenstekst").unwrap();
         let sound = CraftApp::by_id("soundcraft").unwrap();
         let pdf = CraftApp::by_id("pdfcraft").unwrap();
         assert_eq!(parse_cli_version("photocraft 0.7.0 (dev build)", photo).unwrap().to_string(), "0.7.0");
         assert_eq!(parse_cli_version("SoundCraft 0.5.0", sound).unwrap().to_string(), "0.5.0");
         assert_eq!(parse_cli_version("printcraft 0.2.1", pdf).unwrap().to_string(), "0.2.1");
-        assert_eq!(parse_cli_version("PdfCraft 0.6.0", pdf).unwrap().to_string(), "0.6.0");
+        assert_eq!(parse_cli_version("Werdens PDF 0.6.0", pdf).unwrap().to_string(), "0.6.0");
         assert!(strip_cli_prefix("photocraft-cli 1.0.0", "photocraft").is_none());
     }
 
     #[cfg(target_os = "linux")]
     #[test]
     fn finds_appimages_in_every_folder_newest_first() {
-        let app = CraftApp::by_id("photocraft").unwrap();
+        let app = CraftApp::by_id("werdenstekst").unwrap();
         let root = tempfile::tempdir().unwrap();
         let (apps, gear, bin) = (root.path().join("Applications"), root.path().join("AppImages"), root.path().join("bin"));
         for d in [&apps, &gear, &bin] {
@@ -1239,13 +1239,13 @@ mod tests {
     #[test]
     fn pdfcraft_matches_its_former_printcraft_installer_name() {
         let pdf = CraftApp::by_id("pdfcraft").unwrap();
-        assert!(is_installer_entry(pdf, "PrintCraft", LEARNING_MACHINES), "a PrintCraft entry from {LEARNING_MACHINES} should be PdfCraft's");
+        assert!(is_installer_entry(pdf, "PrintCraft", LEARNING_MACHINES), "a PrintCraft entry from {LEARNING_MACHINES} should be Werdens PDF's");
     }
 
     #[test]
     fn pdfcraft_still_matches_its_own_installer_name() {
         let pdf = CraftApp::by_id("pdfcraft").unwrap();
-        assert!(is_installer_entry(pdf, "PdfCraft", LEARNING_MACHINES));
+        assert!(is_installer_entry(pdf, "Werdens PDF", LEARNING_MACHINES));
     }
 
     #[test]
@@ -1273,7 +1273,7 @@ mod tests {
         let roots = roots();
         let mut want = vec![location.join("pdfcraft.exe"), location.join("printcraft.exe")];
         for root in &roots {
-            for dir in ["PdfCraft", "PrintCraft"] {
+            for dir in ["Werdens PDF", "PrintCraft"] {
                 want.push(root.join(dir).join("pdfcraft.exe"));
                 want.push(root.join(dir).join("printcraft.exe"));
             }
@@ -1329,7 +1329,7 @@ mod tests {
         use winreg::enums::{HKEY_CURRENT_USER, HKEY_LOCAL_MACHINE, KEY_WOW64_64KEY};
 
         use crate::install::MsiScope::{PerMachine, PerUser};
-        let stale = || Some(PathBuf::from(r"C:\Program Files\Werdens Media\GridCraft"));
+        let stale = || Some(PathBuf::from(r"C:\Program Files\Werdens Media\Werdens Reken"));
         let kept = |confirmed, hive, flags| windows::registered_root(confirmed, hive, flags, stale()).3;
         assert_eq!(kept(Some(PerUser), HKEY_LOCAL_MACHINE, KEY_WOW64_64KEY), None);
         assert_eq!(kept(Some(PerMachine), HKEY_CURRENT_USER, 0), None);
@@ -1345,7 +1345,7 @@ mod tests {
     fn an_exe_in_the_suite_folder_of_any_root_is_found() {
         let dir = tempfile::tempdir().unwrap();
         let deck = CraftApp::by_id("deckcraft").unwrap();
-        let folder = dir.path().join("Werdens Media").join("DeckCraft");
+        let folder = dir.path().join("Werdens Media").join("Werdens Presentatie");
         std::fs::create_dir_all(&folder).unwrap();
         std::fs::write(folder.join("deckcraft.exe"), "x").unwrap();
         assert_eq!(windows::exe_in_roots(deck, vec![dir.path().to_path_buf()]), Some(folder.join("deckcraft.exe")));
@@ -1373,7 +1373,7 @@ mod tests {
     fn the_copy_with_the_records_version_is_the_one_opened() {
         let v = |s: &str| version::parse(s);
         let old = PathBuf::from(r"D:\Old\deckcraft.exe");
-        let new = PathBuf::from(r"C:\Users\a\AppData\Local\Programs\Werdens Media\DeckCraft\deckcraft.exe");
+        let new = PathBuf::from(r"C:\Users\a\AppData\Local\Programs\Werdens Media\Werdens Presentatie\deckcraft.exe");
         let version_of = |p: &std::path::Path| if p == old { v("0.11.1") } else { v("0.12.0") };
         let both = vec![old.clone(), new.clone()];
         assert_eq!(windows::pick_candidate(both.clone(), v("0.12.0").as_ref(), version_of), Some(new.clone()));
@@ -1391,7 +1391,7 @@ mod tests {
         let dir = tempfile::tempdir().unwrap();
         let deck = CraftApp::by_id("deckcraft").unwrap();
         let (a, b) = (dir.path().join("a"), dir.path().join("b"));
-        let exes: Vec<PathBuf> = [&a, &b].iter().map(|r| r.join("Werdens Media").join("DeckCraft").join("deckcraft.exe")).collect();
+        let exes: Vec<PathBuf> = [&a, &b].iter().map(|r| r.join("Werdens Media").join("Werdens Presentatie").join("deckcraft.exe")).collect();
         for exe in &exes {
             std::fs::create_dir_all(exe.parent().unwrap()).unwrap();
             std::fs::write(exe, "x").unwrap();
@@ -1406,7 +1406,7 @@ mod tests {
         let roots = roots();
         let want: Vec<PathBuf> = roots.iter().map(|root| root.join("Werdens Media").join("Launcher")).collect();
         assert_eq!(suite_folders(&werdenskantoor_core::catalog::LAUNCHER, &roots), want);
-        let photo = CraftApp::by_id("photocraft").unwrap();
+        let photo = CraftApp::by_id("werdenstekst").unwrap();
         assert!(suite_folders(photo, &roots).is_empty());
     }
 
@@ -1416,7 +1416,7 @@ mod tests {
             install_dir_keys(&werdenskantoor_core::catalog::LAUNCHER),
             [r"SOFTWARE\Werdens Kantoor".to_string(), format!(r"SOFTWARE\{LEARNING_MACHINES}\Werdens Kantoor")]
         );
-        let photo = CraftApp::by_id("photocraft").unwrap();
+        let photo = CraftApp::by_id("werdenstekst").unwrap();
         assert_eq!(install_dir_keys(photo), [r"SOFTWARE\PhotoCraft".to_string()]);
     }
 }

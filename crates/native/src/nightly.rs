@@ -673,7 +673,7 @@ mod tests {
 
     #[test]
     fn old_nightly_and_pinned_nightly_settings_cannot_redirect_separately_channelled_stable_updaters() {
-        let photo = CraftApp::by_id("photocraft").unwrap();
+        let photo = CraftApp::by_id("werdenstekst").unwrap();
         let legacy = CraftApp::by_id("solidcraft").unwrap();
         for track in [VersionTrack::Nightly, VersionTrack::Pinned("v1.0.0-nightly.20261120.1.1.gabcdefabcdef".into())] {
             assert!(!ordinary_track_allowed(photo, &track));
@@ -689,7 +689,7 @@ mod tests {
         use super::*;
         use crate::install::SystemKinds;
         use werdenskantoor_core::Arch;
-        let app = CraftApp::by_id("photocraft").unwrap();
+        let app = CraftApp::by_id("werdenstekst").unwrap();
         let platform = Platform { os: Os::Linux, arch: Arch::X64 };
         let adapter = nightly_profile::for_app(app, platform).unwrap();
         let make =
@@ -768,7 +768,7 @@ mod tests {
         use serde_json::json;
         use sha2::{Digest, Sha256};
 
-        let app = CraftApp::by_id("photocraft").unwrap();
+        let app = CraftApp::by_id("werdenstekst").unwrap();
         let platform = Platform { os: Os::Linux, arch: Arch::X64 };
         let tag = "v1.0.0-nightly.20261120.123456.1.gabcdefabcdef";
         let ver = werdenskantoor_core::version::parse(tag).unwrap();
@@ -825,7 +825,7 @@ mod tests {
     fn linux_nightly_helpers_and_appimage_ownership_and_removal_work() {
         use super::*;
         use werdenskantoor_core::Arch;
-        let app = CraftApp::by_id("photocraft").unwrap();
+        let app = CraftApp::by_id("werdenstekst").unwrap();
         let platform = Platform { os: Os::Linux, arch: Arch::X64 };
         let adapter = nightly_profile::for_app(app, platform).unwrap();
         let temp = tempfile::tempdir().unwrap();
@@ -937,7 +937,7 @@ mod tests {
     fn linux_pending_package_op_reconciles_interrupted_installs_and_upgrades() {
         use super::*;
         use werdenskantoor_core::Arch;
-        let app = CraftApp::by_id("photocraft").unwrap();
+        let app = CraftApp::by_id("werdenstekst").unwrap();
         let platform = Platform { os: Os::Linux, arch: Arch::X64 };
         let adapter = nightly_profile::for_app(app, platform).unwrap();
         let temp = tempfile::tempdir().unwrap();
@@ -1022,7 +1022,7 @@ mod tests {
     fn linux_pending_package_op_retries_removals_and_preserves_profile() {
         use super::*;
         use werdenskantoor_core::Arch;
-        let app = CraftApp::by_id("photocraft").unwrap();
+        let app = CraftApp::by_id("werdenstekst").unwrap();
         let platform = Platform { os: Os::Linux, arch: Arch::X64 };
         let adapter = nightly_profile::for_app(app, platform).unwrap();
         let temp = tempfile::tempdir().unwrap();

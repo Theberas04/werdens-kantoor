@@ -1,6 +1,6 @@
 [package]
 name = "werdenskantoor"
-description = "Werdens Kantoor: install, update and open the Craft App Suite"
+description = "Werdens Kantoor: install, update and open the Werdens Media-suite"
 version.workspace = true
 edition.workspace = true
 license.workspace = true

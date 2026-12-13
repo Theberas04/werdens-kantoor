@@ -141,7 +141,7 @@ pub trait Host {
 /// The launcher's pages, switched by the toggle at the start of the toolbar.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub enum Page {
-    /// The Craft App Suite.
+    /// The Werdens Media-suite.
     #[default]
     Apps,
     /// Craft Font Manager (desktop only).
@@ -1501,7 +1501,7 @@ impl LauncherUi {
         }
     }
 
-    /// The Craft App Suite as cards or a table, below the toolbar.
+    /// The Werdens Media-suite as cards or a table, below the toolbar.
     fn apps_page(&mut self, ui: &mut egui::Ui, room: egui::Rect, rail: egui::Rect, header_has_search: bool) {
         let ids = self.visible_ids();
         self.cards_on_screen.clone_from(&ids);

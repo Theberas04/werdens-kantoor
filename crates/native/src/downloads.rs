@@ -379,9 +379,9 @@ mod tests {
             let (turned, turns) = mpsc::channel();
             let queue = &queue;
             let light = scope.spawn(move || queue.turn("lightcraft", &GO, &mut || turned.send(()).unwrap()).map(drop));
-            // Nothing is downloading, yet LightCraft waits for WordCraft, which is above it.
+            // Nothing is downloading, yet LightCraft waits for Werdens Tekst, which is above it.
             turns.recv().unwrap();
-            drop(word.turn(&GO, &mut || panic!("WordCraft is first in line")).unwrap());
+            drop(word.turn(&GO, &mut || panic!("Werdens Tekst is first in line")).unwrap());
             assert_eq!(light.join().unwrap(), Ok(()));
         });
     }
@@ -398,7 +398,7 @@ mod tests {
             let queue = &queue;
             let light = scope.spawn(move || queue.turn("lightcraft", &GO, &mut || turned.send(()).unwrap()).map(drop));
             turns.recv().unwrap();
-            // WordCraft's job failed, or found its download already done.
+            // Werdens Tekst's job failed, or found its download already done.
             drop(word);
             assert_eq!(light.join().unwrap(), Ok(()));
         });

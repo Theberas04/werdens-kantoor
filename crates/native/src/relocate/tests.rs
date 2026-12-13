@@ -39,7 +39,7 @@ fn a_folder_inside_the_downloads_folder_is_told_from_one_beside_it() {
 
 #[test]
 fn only_the_launchers_own_copy_at_the_recorded_place_is_movable() {
-    let app = CraftApp::by_id("photocraft").unwrap();
+    let app = CraftApp::by_id("werdenstekst").unwrap();
     let at = Path::new("apps").join("photocraft").join("photocraft.exe");
     let own = if cfg!(windows) { PackageKind::PortableZip } else { PackageKind::AppImage };
     let location = at.display().to_string();
@@ -120,7 +120,7 @@ mod portable {
     fn fixture() -> (Fixture, &'static CraftApp) {
         let root = tempfile::tempdir().unwrap();
         let base = root.path().canonicalize().unwrap();
-        let app = CraftApp::by_id("photocraft").unwrap();
+        let app = CraftApp::by_id("werdenstekst").unwrap();
         let paths = crate::paths::Paths::under(&base);
         let zip = crate::portable::tests::archive(&base, "app.zip", &[("photocraft.exe", b"program"), ("lib/runtime.dll", b"library")]);
         let record = crate::portable::install(app, &zip, "0.5.0", None, &paths, None, false, &mut |_| Ok(())).unwrap();

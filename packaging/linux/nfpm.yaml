@@ -17,9 +17,9 @@ vendor: Werdens Media
 homepage: https://github.com/Theberas04/werdens-kantoor
 license: MIT OR Apache-2.0
 description: |-
-  Install, update and launch the Craft App Suite.
+  Install, update and launch the Werdens Media-suite.
   Werdens Kantoor lists PhotoCraft, LightCraft, FilmCraft, DesignCraft,
-  VectorCraft, PdfCraft, EffectCraft, WordCraft, DeckCraft, GridCraft, CADCraft,
+  VectorCraft, Werdens PDF, EffectCraft, Werdens Tekst, Werdens Presentatie, Werdens Reken, CADCraft,
   SoundCraft and FigCraft, installs the right build for this computer and keeps
   them up to date from GitHub releases. It can live in the system tray.
 

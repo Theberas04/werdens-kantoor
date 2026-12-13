@@ -17,7 +17,7 @@ with no rows is valid); launchers drop them at their next successful fetch.
 ```toml
 [[announcements]]
 id = "anicraft-launch"            # letters, digits, - _ . (at most 80); never reuse an id
-title = "AniCraft joins the Craft App Suite"
+title = "AniCraft joins the Werdens Media-suite"
 body = "Plain text, no markup."
 link = "https://github.com/Theberas04/werdens-kantoor/" # optional, https only
 published = "2026-11-21T10:00:00Z" # optional; a future date waits until then
@@ -26,7 +26,7 @@ expires = "2026-12-21T00:00:00Z"   # optional; hidden from then on
 [[alerts]]
 id = "security-2026-11"
 title = "Security update"
-body = "Update PdfCraft to 1.4.2."
+body = "Update Werdens PDF to 1.4.2."
 expires = "2026-12-01T00:00:00Z"
 ```
 

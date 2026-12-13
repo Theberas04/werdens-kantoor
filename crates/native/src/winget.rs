@@ -195,7 +195,7 @@ mod tests {
 
     #[test]
     fn downgrade_checks_the_version_then_uninstalls_and_installs_it_without_forcing() {
-        let lines = commands("Werdens Media.PdfCraft", &Operation::Downgrade("0.22.0".into()), Scope::Machine).unwrap_or_default();
+        let lines = commands("Werdens Media.Werdens PDF", &Operation::Downgrade("0.22.0".into()), Scope::Machine).unwrap_or_default();
         let verbs: Vec<_> = lines.iter().filter_map(|l| l.first().map(String::as_str)).collect();
         assert_eq!(verbs, ["show", "uninstall", "install"], "{lines:?}");
         for checked in [&lines[0], &lines[2]] {
@@ -205,7 +205,7 @@ mod tests {
             assert!(!not_install.iter().any(|a| a == "--skip-dependencies" || a == "--accept-package-agreements"), "{lines:?}");
         }
         for line in &lines {
-            assert!(line.windows(2).any(|w| w == ["--id", "Werdens Media.PdfCraft"]) && line.contains(&"--exact".to_owned()));
+            assert!(line.windows(2).any(|w| w == ["--id", "Werdens Media.Werdens PDF"]) && line.contains(&"--exact".to_owned()));
             assert!(!line.iter().any(|a| a == "--force" || a.contains("pin")), "{line:?}");
         }
     }

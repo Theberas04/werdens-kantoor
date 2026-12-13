@@ -2958,7 +2958,7 @@ mod status_tests {
         state.entries.iter_mut().find(|entry| entry.app.id == "gridcraft").unwrap().installed = Some(werdenskantoor_core::Installed {
             version: werdenskantoor_core::version::parse("0.23.1-nightly.20261120.1.1.gace4bfc68195"),
             source: werdenskantoor_core::InstallSource::Launcher,
-            location: "/apps/GridCraft Nightly".into(),
+            location: "/apps/Werdens Reken Nightly".into(),
             package: None,
             externally_managed: false,
             origin: None,
@@ -2971,7 +2971,7 @@ mod status_tests {
         ]);
         let toasts = state.logic(&settings);
         assert_eq!(toasts.len(), 1);
-        assert!(toasts[0].contains("GridCraft"));
+        assert!(toasts[0].contains("Werdens Reken"));
         let grid = state.entries.iter().find(|entry| entry.app.id == "gridcraft").unwrap();
         assert!(NightlyState::entry_visible(grid, true));
 
@@ -3449,8 +3449,8 @@ mod polish_tests {
         harness.get_by_role_and_label(egui::accesskit::Role::DisclosureTriangle, "Check details").focus();
         harness.key_press(egui::Key::Enter);
         harness.run_steps(10);
-        harness.get_by_label(&photo_notice); // GridCraft's matching check reason cannot hide PhotoCraft's refusal.
-        assert!(harness.query_by_label(&grid_notice).is_none(), "GridCraft already shows this reason in its own check details");
+        harness.get_by_label(&photo_notice); // Werdens Reken's matching check reason cannot hide PhotoCraft's refusal.
+        assert!(harness.query_by_label(&grid_notice).is_none(), "Werdens Reken already shows this reason in its own check details");
         harness.get_by_label(why);
         assert!(harness.get_by_role_and_label(egui::accesskit::Role::DisclosureTriangle, "Check details").is_focused());
     }
@@ -3922,7 +3922,7 @@ mod polish_tests {
         harness.run_steps(4);
         harness.get_by_label("PhotoCraft");
         harness.get_by_label("Install");
-        assert!(harness.query_by_label("GridCraft").is_none(), "indeterminate uncatalogued app must be omitted");
+        assert!(harness.query_by_label("Werdens Reken").is_none(), "indeterminate uncatalogued app must be omitted");
         for name in not_listed_names {
             assert!(harness.query_by_label(name).is_none(), "NotListed app {name} must be omitted");
         }

@@ -24,7 +24,7 @@
   "runtime_tint": false,
   "assets": {
     "photocraft": {
-      "output": "photocraft.png",
+      "output": "werdenstekst.png",
       "output_sha256": "7a79aff027f9f95cef0edc0a84ce3791af302b6351ebca4d0e736477e3b3f031",
       "repository": "storytold/photocraft",
       "source_head": "a17acfa7a75e5481823199b8553d3dbd666faec9",

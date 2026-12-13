@@ -209,15 +209,15 @@
     },
     "deckcraft": {
       "default_branch": "main",
-      "display_name": "DeckCraft",
+      "display_name": "Werdens Presentatie",
       "entrypoints": {
         "linux-x86_64": {
           "binary": "deckcraft-bin",
           "entrypoint": "deckcraft"
         },
         "macos-aarch64": {
-          "binary": "DeckCraft Nightly.app/Contents/MacOS/DeckCraft",
-          "entrypoint": "DeckCraft Nightly.app/Contents/MacOS/DeckCraft"
+          "binary": "Werdens Presentatie Nightly.app/Contents/MacOS/Werdens Presentatie",
+          "entrypoint": "Werdens Presentatie Nightly.app/Contents/MacOS/Werdens Presentatie"
         },
         "windows-x86_64": {
           "binary": "deckcraft.exe",
@@ -225,7 +225,7 @@
         }
       },
       "env_prefix": "DECKCRAFT",
-      "note": "DeckCraft nightly-v1 Windows x86_64 GUI ZIP (deckcraft.exe at the archive root), Linux x86_64 GUI tar.gz started through the canonical launcher (deckcraft) with deckcraft-bin beside it, and macOS aarch64 notarized app ZIP (DeckCraft Nightly.app), published together in one release.",
+      "note": "Werdens Presentatie nightly-v1 Windows x86_64 GUI ZIP (deckcraft.exe at the archive root), Linux x86_64 GUI tar.gz started through the canonical launcher (deckcraft) with deckcraft-bin beside it, and macOS aarch64 notarized app ZIP (Werdens Presentatie Nightly.app), published together in one release.",
       "repository": "storytold/deckcraft",
       "targets": [
         {
@@ -534,15 +534,15 @@
     },
     "gridcraft": {
       "default_branch": "main",
-      "display_name": "GridCraft",
+      "display_name": "Werdens Reken",
       "entrypoints": {
         "linux-x86_64": {
           "binary": "gridcraft-bin",
           "entrypoint": "gridcraft"
         },
         "macos-aarch64": {
-          "binary": "GridCraft Nightly.app/Contents/MacOS/GridCraft",
-          "entrypoint": "GridCraft Nightly.app/Contents/MacOS/GridCraft"
+          "binary": "Werdens Reken Nightly.app/Contents/MacOS/Werdens Reken",
+          "entrypoint": "Werdens Reken Nightly.app/Contents/MacOS/Werdens Reken"
         },
         "windows-x86_64": {
           "binary": "gridcraft.exe",
@@ -550,7 +550,7 @@
         }
       },
       "env_prefix": "GRIDCRAFT",
-      "note": "GridCraft nightly-v1 Windows x86_64 GUI ZIP (gridcraft.exe at the archive root), Linux x86_64 GUI tar.gz started through the canonical launcher (gridcraft) with gridcraft-bin beside it, and macOS aarch64 notarized app ZIP (GridCraft Nightly.app), published together in one release.",
+      "note": "Werdens Reken nightly-v1 Windows x86_64 GUI ZIP (gridcraft.exe at the archive root), Linux x86_64 GUI tar.gz started through the canonical launcher (gridcraft) with gridcraft-bin beside it, and macOS aarch64 notarized app ZIP (Werdens Reken Nightly.app), published together in one release.",
       "repository": "storytold/gridcraft",
       "targets": [
         {
@@ -795,15 +795,15 @@
     },
     "pdfcraft": {
       "default_branch": "main",
-      "display_name": "PdfCraft",
+      "display_name": "Werdens PDF",
       "entrypoints": {
         "linux-x86_64": {
           "binary": "pdfcraft-bin",
           "entrypoint": "pdfcraft"
         },
         "macos-aarch64": {
-          "binary": "PdfCraft Nightly.app/Contents/MacOS/PdfCraft",
-          "entrypoint": "PdfCraft Nightly.app/Contents/MacOS/PdfCraft"
+          "binary": "Werdens PDF Nightly.app/Contents/MacOS/Werdens PDF",
+          "entrypoint": "Werdens PDF Nightly.app/Contents/MacOS/Werdens PDF"
         },
         "windows-x86_64": {
           "binary": "pdfcraft.exe",
@@ -811,7 +811,7 @@
         }
       },
       "env_prefix": "PDFCRAFT",
-      "note": "PdfCraft nightly-v1 Windows x86_64 GUI ZIP (pdfcraft.exe at the archive root), Linux x86_64 GUI tar.gz started through the canonical launcher (pdfcraft) with pdfcraft-bin beside it, and macOS aarch64 notarized app ZIP (PdfCraft Nightly.app), published together in one release.",
+      "note": "Werdens PDF nightly-v1 Windows x86_64 GUI ZIP (pdfcraft.exe at the archive root), Linux x86_64 GUI tar.gz started through the canonical launcher (pdfcraft) with pdfcraft-bin beside it, and macOS aarch64 notarized app ZIP (Werdens PDF Nightly.app), published together in one release.",
       "repository": "storytold/pdfcraft",
       "targets": [
         {
@@ -1186,15 +1186,15 @@
     },
     "wordcraft": {
       "default_branch": "main",
-      "display_name": "WordCraft",
+      "display_name": "Werdens Tekst",
       "entrypoints": {
         "linux-x86_64": {
           "binary": "wordcraft-bin",
           "entrypoint": "wordcraft"
         },
         "macos-aarch64": {
-          "binary": "WordCraft Nightly.app/Contents/MacOS/WordCraft",
-          "entrypoint": "WordCraft Nightly.app/Contents/MacOS/WordCraft"
+          "binary": "Werdens Tekst Nightly.app/Contents/MacOS/Werdens Tekst",
+          "entrypoint": "Werdens Tekst Nightly.app/Contents/MacOS/Werdens Tekst"
         },
         "windows-x86_64": {
           "binary": "wordcraft.exe",
@@ -1202,7 +1202,7 @@
         }
       },
       "env_prefix": "WORDCRAFT",
-      "note": "WordCraft nightly-v1 Windows x86_64 GUI ZIP (wordcraft.exe at the archive root), Linux x86_64 GUI tar.gz started through the canonical launcher (wordcraft) with wordcraft-bin beside it, and macOS aarch64 notarized app ZIP (WordCraft Nightly.app), published together in one release.",
+      "note": "Werdens Tekst nightly-v1 Windows x86_64 GUI ZIP (wordcraft.exe at the archive root), Linux x86_64 GUI tar.gz started through the canonical launcher (wordcraft) with wordcraft-bin beside it, and macOS aarch64 notarized app ZIP (Werdens Tekst Nightly.app), published together in one release.",
       "repository": "storytold/wordcraft",
       "targets": [
         {

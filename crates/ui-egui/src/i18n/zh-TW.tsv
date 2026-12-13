@@ -1,13 +1,13 @@
-# Traditional Chinese (Taiwan) catalog for ArtCraft Launcher.
+# Traditional Chinese (Taiwan) catalog for Werdens Kantoor.
 # Format: context<TAB>English source<TAB>translation.
-# Original translations from the English UI. Product and app names (ArtCraft Launcher and its
-# "Launcher" tag, Craft App Suite, PhotoCraft...) stay unchanged.
+# Original translations from the English UI. Product and app names (Werdens Kantoor and its
+# "Launcher" tag, Werdens Media-suite, PhotoCraft...) stay unchanged.
 # Shown with the system's Traditional Chinese font (Noto Sans CJK TC, PingFang TC, Microsoft
 # JhengHei...: see cjk_font.rs). Chinese has one plural form. Placeholders and trailing ellipses
 # are preserved.
 
 	Launcher	Launcher
-	Craft App Suite	Craft App Suite
+	Werdens Media-suite	Werdens Media-suite
 	by {name}	由 {name} 製作
 	Open Source Tools for Creatives, Makers, and Builders	為創作者、自造者與打造者而生的開源工具
 	Settings	設定
@@ -38,8 +38,8 @@
 	Open	開啟
 	Open {version}	開啟 {version}
 	Open {installed} without updating. {latest} stays available.	開啟 {installed}，不更新。{latest} 仍可稍後安裝。
-	{latest} is out, but ArtCraft Launcher can't install it over this copy.	{latest} 已發布，但 ArtCraft Launcher 無法用它取代此副本。
-	ArtCraft Launcher can't install version {version} over this copy.	ArtCraft Launcher 無法用版本 {version} 取代此副本。
+	{latest} is out, but Werdens Kantoor can't install it over this copy.	{latest} 已發布，但 Werdens Kantoor 無法用它取代此副本。
+	Werdens Kantoor can't install version {version} over this copy.	Werdens Kantoor 無法用版本 {version} 取代此副本。
 	Download for {os}	下載 {os} 版
 	Download	下載
 	Coming soon	即將推出
@@ -62,7 +62,7 @@
 	Add desktop shortcut	新增桌面捷徑
 	Uninstall…	解除安裝…
 	All releases	所有版本
-	ArtCraft Launcher {version} is available.	ArtCraft Launcher {version} 已推出。
+	Werdens Kantoor {version} is available.	Werdens Kantoor {version} 已推出。
 	Dismiss	關閉
 	Update and restart	更新並重新啟動
 	A new version is available. Would you like to relaunch with the updated version?	有新版本可以使用。要使用更新後的版本重新啟動嗎？
@@ -73,7 +73,7 @@
 	Released {date}	發行於 {date}
 	Open on GitHub	在 GitHub 上開啟
 	Close	關閉
-	ArtCraft Launcher {version}	ArtCraft Launcher {version}
+	Werdens Kantoor {version}	Werdens Kantoor {version}
 	Only when I ask	僅在我要求時
 	Automatically download and install updates	自動下載並安裝更新
 	Ask for permission once when updating all apps	更新所有應用程式時僅請求一次權限
@@ -86,15 +86,15 @@
 	Updates always use the format an app was installed with.	更新一律沿用應用程式安裝時的格式。
 	Running in the background	在背景執行
 	Keep running in the tray when the window is closed	關閉視窗後仍在系統匣中執行
-	Hide ArtCraft Launcher from the Dock while in the background	在背景執行時從 Dock 隱藏 ArtCraft Launcher
-	ArtCraft Launcher is still running	ArtCraft Launcher 仍在執行
+	Hide Werdens Kantoor from the Dock while in the background	在背景執行時從 Dock 隱藏 Werdens Kantoor
+	Werdens Kantoor is still running	Werdens Kantoor 仍在執行
 	It's in the tray: open it or quit it from the tray icon, or turn this off in the settings.	它位於系統匣中：請從系統匣圖示開啟或結束，或在設定中關閉此功能。
 	Show the window on the current desktop	在目前的桌面顯示視窗
-	Start ArtCraft Launcher when I log in	登入時啟動 ArtCraft Launcher
+	Start Werdens Kantoor when I log in	登入時啟動 Werdens Kantoor
 	Community	社群
-	Questions, ideas and news from the ArtCraft team	來自 ArtCraft 團隊的提問、想法與最新消息
+	Questions, ideas and news from the Werdens Media team	來自 Werdens Media 團隊的提問、想法與最新消息
 	Appearance	外觀
-	Quit ArtCraft Launcher	結束 ArtCraft Launcher
+	Quit Werdens Kantoor	結束 Werdens Kantoor
 	Done	完成
 	Uninstall {name}?	要解除安裝 {name} 嗎？
 	The app will be moved to the Trash. Your documents and settings stay.	應用程式會移到垃圾桶，你的文件與設定會保留。
@@ -132,8 +132,8 @@ month	Dec	12月
 	Installing for {platform}	正在為 {platform} 安裝
 	Downloads for {platform}	{platform} 適用的下載項目
 	No downloads for this system	此系統沒有可下載的項目
-	Join the ArtCraft community on Discord	在 Discord 加入 ArtCraft 社群
-	ArtCraft on {name}	ArtCraft 在 {name}
+	Join the Werdens Media community on Discord	在 Discord 加入 Werdens Media 社群
+	Werdens Media on {name}	Werdens Media 在 {name}
 	Available to install	可安裝
 	Available	可用
 	Installed · up to date	已安裝 · 已是最新版本
@@ -150,7 +150,7 @@ month	Dec	12月
 	Version {version} installed	已安裝版本 {version}
 	Version {latest}	版本 {latest}
 	No release published yet	尚未發行任何版本
-	ArtCraft Launcher	ArtCraft Launcher
+	Werdens Kantoor	Werdens Kantoor
 	App	應用程式
 	Latest	最新
 	Released	發行日期
@@ -170,7 +170,7 @@ month	Dec	12月
 	Downloads the new version, replaces this one and opens it again	下載新版本、取代目前版本並重新開啟
 	Couldn't check for updates: {f}	無法檢查更新：{f}
 	GitHub repository	GitHub 儲存庫
-	ArtCraft	ArtCraft
+	Werdens Media	Werdens Media
 	Update 1 app	更新 1 個應用程式
 	Update all ({count})	全部更新（{count}）
 	⊞  Grid	⊞  網格
@@ -183,7 +183,7 @@ month	Dec	12月
 	Full changelog	完整變更記錄
 	link	連結
 	No apps match	沒有符合的應用程式
-	Open ArtCraft Launcher to update.	開啟 ArtCraft Launcher 以進行更新。
+	Open Werdens Kantoor to update.	開啟 Werdens Kantoor 以進行更新。
 	{name} {v} is available	{name} {v} 已推出
 	{count} updates are available	有 {count} 項更新可用
 	These notes weren't fetched (GitHub's request limit was reached). They're on the release page.	無法擷取這些說明（已達到 GitHub 的請求上限）。請至發行頁面查看。
@@ -214,7 +214,7 @@ filter	Installed	已安裝
 @id	launcher.notes	更新說明
 @id	launcher.dismiss	關閉
 @id	settings.open	設定
-@id	settings.quit	結束 ArtCraft Launcher
+@id	settings.quit	結束 Werdens Kantoor
 @id	view.grid	網格
 @id	view.table	表格
 @id	filter.all	全部
@@ -237,7 +237,7 @@ filter	Installed	已安裝
 @id	linux.preferred_kind	新應用程式安裝格式
 @id	tray.close_to_tray	關閉視窗後繼續在系統匣執行
 @id	tray.show_on_current_desktop	在目前桌面顯示視窗
-@id	tray.login_item	登入時啟動 ArtCraft Launcher
+@id	tray.login_item	登入時啟動 Werdens Kantoor
 @id	appearance.theme	外觀
 	Update	更新
 	New	新
@@ -248,15 +248,15 @@ filter	Installed	已安裝
 	Restore	還原
 	Show in Finder	在 Finder 中顯示
 	Show in Explorer	在檔案總管中顯示
-	Show ArtCraft Launcher	顯示 ArtCraft Launcher
+	Show Werdens Kantoor	顯示 Werdens Kantoor
 	Check for Updates	檢查更新
-	Visit getartcraft.com	前往 getartcraft.com
-	ArtCraft on GitHub	GitHub 上的 ArtCraft
-	Join the ArtCraft Discord	加入 ArtCraft Discord
-@plural	ArtCraft Launcher · {n} update available|ArtCraft Launcher · {n} updates available	ArtCraft Launcher · {n} 個更新可用
+	Visit github.com/Theberas04/werdens-kantoor	前往 github.com/Theberas04/werdens-kantoor
+	Werdens Media on GitHub	GitHub 上的 Werdens Media
+	Join the Werdens Media Discord	加入 Werdens Media Discord
+@plural	Werdens Kantoor · {n} update available|Werdens Kantoor · {n} updates available	Werdens Kantoor · {n} 個更新可用
 @plural	{n} app|{n} apps	{n} 個應用程式
 @plural	{count} download|{count} downloads	下載 {count} 次
-artcraft	AI image and video creation	AI 影像與影片創作
+werdensmedia	AI image and video creation	AI 影像與影片創作
 photocraft	Image editing	影像編輯
 vectorcraft	Vector illustration	向量插畫
 filmcraft	Video editing, color and sound	影片剪輯、調色與音效
@@ -276,7 +276,7 @@ soundcraft	Recording, editing and mixing audio	錄音、剪輯與混音
 loopcraft	Pattern-based music workstation	以樂段編排的音樂工作站
 figcraft	Interface design and prototyping	介面設計與原型製作
 	Show in Files	在檔案管理員中顯示
-	Loading ArtCraft Launcher…	正在載入 ArtCraft Launcher…
+	Loading Werdens Kantoor…	正在載入 Werdens Kantoor…
 	Download cancelled	已取消下載
 	Automatically	自動
 	Checked {ago} · using {sources}	上次檢查：{ago} · 使用 {sources}
@@ -344,7 +344,7 @@ figcraft	Interface design and prototyping	介面設計與原型製作
 	Loading pictures…	正在載入圖片…
 	Pictures couldn't be loaded. Reopen this page to try again.	無法載入圖片。請重新開啟此頁面再試一次。
 @msg	Couldn't open {name}: {e}	無法開啟 {name}：{e}
-@msg	ArtCraft Launcher couldn't start its window on {backend}: {e}	無法在 {backend} 上啟動 ArtCraft Launcher 的視窗：{e}
+@msg	Werdens Kantoor couldn't start its window on {backend}: {e}	無法在 {backend} 上啟動 Werdens Kantoor 的視窗：{e}
 @msg	Download cancelled	已取消下載
 @msg	{name} updated to {version}	{name} 已更新至 {version}
 @msg	{name} installed: {version}	{name} 已安裝：{version}
@@ -368,7 +368,7 @@ figcraft	Interface design and prototyping	介面設計與原型製作
 @msg	couldn't use install folder {path}: {reason}	無法使用安裝資料夾 {path}：{reason}
 @msg	this release has no AppImage for a custom install folder	此版本沒有適用於自訂安裝資料夾的 AppImage
 @msg	custom install folders aren't supported on this system	此系統不支援自訂安裝資料夾
-@msg	{path} already exists and wasn't installed by ArtCraft Launcher	{path} 已存在，且不是由 ArtCraft Launcher 安裝的
+@msg	{path} already exists and wasn't installed by Werdens Kantoor	{path} 已存在，且不是由 Werdens Kantoor 安裝的
 @msg	couldn't move {path} to Trash ({reason}). Remove it in Finder instead.	無法將 {path} 移至垃圾桶（{reason}）。請改在 Finder 中將其移除。
 @msg	Desktop shortcut created for {name}	已為 {name} 建立桌面捷徑
 @msg	Couldn't create the desktop shortcut: {e}	無法建立桌面捷徑：{e}
@@ -634,7 +634,7 @@ stencilcraft	Vinyl, stencil and laser cut studio	卡典西德、模板與雷射�
 	Follow the system or choose a mode.	Follow the system or choose a mode.
 	Launcher color palette.	Launcher color palette.
 	Logo	Logo
-	The ArtCraft logo in the header.	The ArtCraft logo in the header.
+	The Werdens Media logo in the header.	The Werdens Media logo in the header.
 	Wordmark	Wordmark
 	Wordmark, accent A	Wordmark, accent A
 	Accent wordmark	Accent wordmark
@@ -693,7 +693,7 @@ stencilcraft	Vinyl, stencil and laser cut studio	卡典西德、模板與雷射�
 	When you close the window. Open or quit it from the tray icon.	When you close the window. Open or quit it from the tray icon.
 	Open on the current desktop	Open on the current desktop
 	Shows the window on the desktop you are using.	Shows the window on the desktop you are using.
-	Opens ArtCraft Launcher when you sign in.	Opens ArtCraft Launcher when you sign in.
+	Opens Werdens Kantoor when you sign in.	Opens Werdens Kantoor when you sign in.
 	Start with Windows	Start with Windows
 	Start at login	Start at login
 	Only show apps made by the Craft team.	Only show apps made by the Craft team.
@@ -730,7 +730,7 @@ stencilcraft	Vinyl, stencil and laser cut studio	卡典西德、模板與雷射�
 	Full release notes	Full release notes
 	Scales text only. Controls and icons stay the same size.	Scales text only. Controls and icons stay the same size.
 	Sets app icon size on cards in Apps and Nightly.	Sets app icon size on cards in Apps and Nightly.
-	ArtCraft apps only · Community apps keep their own icons	ArtCraft apps only · Community apps keep their own icons
+	Werdens Media apps only · Community apps keep their own icons	Werdens Media apps only · Community apps keep their own icons
 	Custom icon	Custom icon
 	Default icon	Default icon
 	Change	Change

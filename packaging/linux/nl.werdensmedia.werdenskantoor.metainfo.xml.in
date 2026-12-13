@@ -6,14 +6,14 @@
   <metadata_license>CC0-1.0</metadata_license>
   <project_license>MIT OR Apache-2.0</project_license>
   <name>Werdens Kantoor</name>
-  <summary>Install, update and launch the Craft App Suite</summary>
+  <summary>Install, update and launch the Werdens Media-suite</summary>
   <developer id="ai.werdensmedia">
     <name>Werdens Media</name>
   </developer>
   <description>
     <p>
-      Werdens Kantoor lists every app in the Craft App Suite (PhotoCraft, LightCraft, FilmCraft,
-      DesignCraft, VectorCraft, PdfCraft, EffectCraft, WordCraft, DeckCraft, GridCraft, CADCraft,
+      Werdens Kantoor lists every app in the Werdens Media-suite (PhotoCraft, LightCraft, FilmCraft,
+      DesignCraft, VectorCraft, Werdens PDF, EffectCraft, Werdens Tekst, Werdens Presentatie, Werdens Reken, CADCraft,
       SoundCraft and FigCraft), installs the right build for your computer, and keeps them up to date.
     </p>
     <ul>

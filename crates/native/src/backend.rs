@@ -4179,7 +4179,7 @@ mod tests {
             let (gather, seen) = (gather.clone(), seen.clone());
             move || seen.lock().unwrap().push(gather.open())
         });
-        let app = CraftApp::by_id("photocraft").unwrap();
+        let app = CraftApp::by_id("werdenstekst").unwrap();
         let installed = Installed {
             version: version::parse("0.5.0"),
             source: InstallSource::Flatpak,
@@ -4230,7 +4230,7 @@ mod tests {
             let seen = seen.clone();
             move || *seen.lock().unwrap() += 1
         });
-        let app = CraftApp::by_id("photocraft").unwrap();
+        let app = CraftApp::by_id("werdenstekst").unwrap();
         let installed = Installed {
             version: version::parse("0.5.0"),
             source: InstallSource::Flatpak,
@@ -4336,7 +4336,7 @@ mod tests {
     /// asks before going back with nothing to put back, and goes back once the person agreed.
     #[test]
     fn a_withdrawn_installer_copy_goes_back_without_a_way_back_only_once_the_person_agrees() {
-        let app = CraftApp::by_id("photocraft").unwrap();
+        let app = CraftApp::by_id("werdenstekst").unwrap();
         let withdrawn = msi_copy("0.24.0");
         let published = || Ok(vec![tagged("0.23.1"), tagged("0.23.0")]);
         let picked = |fallback: Option<WayBack>| Chosen { tag: "v0.23.1".into(), fallback };
@@ -4384,7 +4384,7 @@ mod tests {
     /// candidate to put back, whether the latest release was picked in the dialog or pinned.
     #[test]
     fn going_back_from_an_installed_release_candidate_puts_the_candidate_back() {
-        let app = CraftApp::by_id("photocraft").unwrap();
+        let app = CraftApp::by_id("werdenstekst").unwrap();
         let rc = msi_copy("0.24.0-rc.1");
         let picked = Chosen { tag: "v0.23.1".into(), fallback: None };
         let back = downgrade_previous(app, &VersionTrack::Stable, &tagged("0.23.1"), Some(&rc), false, Some(&picked), || Ok(published()));
@@ -4404,7 +4404,7 @@ mod tests {
     /// to anything but the latest release stays refused.
     #[test]
     fn a_stuck_installer_copy_goes_back_to_the_latest_release_only_once_the_person_agrees() {
-        let app = CraftApp::by_id("photocraft").unwrap();
+        let app = CraftApp::by_id("werdenstekst").unwrap();
         let stuck = msi_copy("0.24.0");
         let latest = tagged("0.23.1");
         let picked = |fallback: Option<&str>| Chosen { tag: "v0.23.1".into(), fallback: fallback.map(|tag| WayBack::Release(tag.into())) };
@@ -4451,7 +4451,7 @@ mod tests {
         let mut shared = shared();
         // A different registration with the previous version's numbers is still on the machine.
         shared.host = HostDetection::Stub(Arc::new(|_| Some(Installed { package: Some(LEFTOVER.into()), ..msi_copy("0.24.0") })));
-        let app = CraftApp::by_id("photocraft").unwrap();
+        let app = CraftApp::by_id("werdenstekst").unwrap();
         let previous = Release { prerelease: true, ..tagged("0.24.0-rc.1") };
         remember_put_back(app, &shared, &paths, &previous, &install::PutBack { product_code: CREATED.into() });
         let recorded = shared.manifest.lock().unwrap().releases.get(app.id).cloned();
@@ -4468,7 +4468,7 @@ mod tests {
     /// fallback is offered rather than refused.
     #[test]
     fn only_a_record_of_the_copy_itself_decides_what_going_back_may_put_back() {
-        let app = CraftApp::by_id("photocraft").unwrap();
+        let app = CraftApp::by_id("werdenstekst").unwrap();
         let stuck = msi_copy("0.24.0");
         let code = stuck.package.clone().unwrap();
         let record = |tag: &str, version: &str| crate::manifest::InstalledRelease { tag: tag.into(), version: version.into(), package: code.clone() };
@@ -4543,14 +4543,14 @@ mod tests {
     #[test]
     fn an_install_cannot_use_a_stale_release_from_a_different_track() {
         let mut release = Release { tag: "v0.8.0".into(), version: version::parse("v0.8.0"), ..Default::default() };
-        assert!(!release_matches_track(CraftApp::by_id("photocraft").unwrap(), &release, &VersionTrack::Nightly, false));
-        assert!(!release_matches_track(CraftApp::by_id("photocraft").unwrap(), &release, &VersionTrack::Pinned("v0.7.0".into()), false));
-        assert!(release_matches_track(CraftApp::by_id("photocraft").unwrap(), &release, &VersionTrack::Stable, false));
+        assert!(!release_matches_track(CraftApp::by_id("werdenstekst").unwrap(), &release, &VersionTrack::Nightly, false));
+        assert!(!release_matches_track(CraftApp::by_id("werdenstekst").unwrap(), &release, &VersionTrack::Pinned("v0.7.0".into()), false));
+        assert!(release_matches_track(CraftApp::by_id("werdenstekst").unwrap(), &release, &VersionTrack::Stable, false));
         release.tag = "v0.9.0-nightly.20261028".into();
         release.version = version::parse(&release.tag);
         release.prerelease = true;
-        assert!(release_matches_track(CraftApp::by_id("photocraft").unwrap(), &release, &VersionTrack::Nightly, false));
-        assert!(!release_matches_track(CraftApp::by_id("photocraft").unwrap(), &release, &VersionTrack::Stable, false));
+        assert!(release_matches_track(CraftApp::by_id("werdenstekst").unwrap(), &release, &VersionTrack::Nightly, false));
+        assert!(!release_matches_track(CraftApp::by_id("werdenstekst").unwrap(), &release, &VersionTrack::Stable, false));
     }
 
     /// A Nightly is never the Stable track's copy: not for an app with its own Nightly
@@ -4687,7 +4687,7 @@ mod tests {
     fn nightly_track_prefers_a_fresh_catalog_answer_without_requesting_github() {
         let github = CountingGitHub::default();
         let shared = shared();
-        let photo = CraftApp::by_id("photocraft").unwrap();
+        let photo = CraftApp::by_id("werdenstekst").unwrap();
         let tag = "v0.24.0-nightly.20261009.1.1";
         let mut feed = feed();
         feed.apps.get_mut(photo.id).unwrap().nightly = Some(werdenskantoor_core::feed::FeedRelease {
@@ -4823,7 +4823,7 @@ mod tests {
 
     #[test]
     fn a_local_mirror_answers_for_every_app_on_its_own() {
-        let photo = CraftApp::by_id("photocraft").unwrap();
+        let photo = CraftApp::by_id("werdenstekst").unwrap();
         let word = CraftApp::by_id("wordcraft").unwrap();
         let feed = feed().with_mirror("http://127.0.0.1:8787/");
         // Listed: found, even long after the sync.
@@ -4844,7 +4844,7 @@ mod tests {
     fn github_is_only_the_fallback_and_is_asked_rarely() {
         let github = CountingGitHub::default();
         let shared = shared();
-        let photo = CraftApp::by_id("photocraft").unwrap();
+        let photo = CraftApp::by_id("werdenstekst").unwrap();
         let word = CraftApp::by_id("wordcraft").unwrap();
         let feed = feed();
 
@@ -4854,7 +4854,7 @@ mod tests {
         assert_eq!(used, Some(Source::Feed));
         assert_eq!(github.0.load(Ordering::SeqCst), 0);
 
-        // The feed doesn't list WordCraft: GitHub is asked once…
+        // The feed doesn't list Werdens Tekst: GitHub is asked once…
         let (_, _, used) = latest_for(word, Some(&feed), LOADED, &github, &shared, false, false, NOW);
         assert_eq!(used, Some(Source::GitHubApi));
         assert_eq!(github.0.load(Ordering::SeqCst), 1);
@@ -4899,7 +4899,7 @@ mod tests {
             }
             fn save(&self) {}
         }
-        let photo = CraftApp::by_id("photocraft").unwrap();
+        let photo = CraftApp::by_id("werdenstekst").unwrap();
         let (feed, shared) = (feed(), shared());
         let pre = Fallback { trust_feed: false, ..LOADED };
         let github = SavedRc(AtomicUsize::new(0), Mutex::new(Some("v0.6.0-rc.1")));
@@ -4946,7 +4946,7 @@ mod tests {
     /// everything has loaded: checks every 12 minutes ask about an app once in the hour (#713).
     #[test]
     fn with_pre_releases_the_check_plan_keeps_github_to_the_hourly_pace() {
-        let photo = CraftApp::by_id("photocraft").unwrap();
+        let photo = CraftApp::by_id("werdenstekst").unwrap();
         let (feed, plan) = remote_plan(true, (Some(feed()), LOADED));
         assert!(!plan.trust_feed, "the feed can't settle a beta or RC");
         let (github, shared) = (CountedAsks(AtomicUsize::new(0)), shared());
@@ -4960,7 +4960,7 @@ mod tests {
 
     #[test]
     fn signed_channel_aware_plan_uses_rc_and_keeps_it_on_github_failure() {
-        let photo = CraftApp::by_id("photocraft").unwrap();
+        let photo = CraftApp::by_id("werdenstekst").unwrap();
         let catalog = Feed::parse_catalog_toml(
             r#"generated_at = "2026-10-09T13:00:00Z"
 [[apps]]
@@ -4990,7 +4990,7 @@ prerelease = true
     /// on asks again at once, not after the hour.
     #[test]
     fn turning_pre_releases_on_asks_github_again_within_the_hour() {
-        let photo = CraftApp::by_id("photocraft").unwrap();
+        let photo = CraftApp::by_id("werdenstekst").unwrap();
         let (feed, shared) = (feed(), shared());
         let plan = Fallback { trust_feed: false, ..LOADED };
         let github = CountedAsks(AtomicUsize::new(0));
@@ -5190,9 +5190,9 @@ prerelease = true
     #[test]
     fn a_reused_forced_check_keeps_the_users_priority() {
         let shared = shared();
-        assert_eq!(github_priority(CraftApp::by_id("photocraft").unwrap(), &VersionTrack::Stable, &shared, false), Priority::NotInstalled);
+        assert_eq!(github_priority(CraftApp::by_id("werdenstekst").unwrap(), &VersionTrack::Stable, &shared, false), Priority::NotInstalled);
         shared.reusing_forced.store(true, Ordering::SeqCst);
-        assert_eq!(github_priority(CraftApp::by_id("photocraft").unwrap(), &VersionTrack::Stable, &shared, false), Priority::User);
+        assert_eq!(github_priority(CraftApp::by_id("werdenstekst").unwrap(), &VersionTrack::Stable, &shared, false), Priority::User);
     }
 
     /// With pre-releases on, GitHub's turn refused (by the budget, say) with nothing saved leaves
@@ -5212,7 +5212,7 @@ prerelease = true
             }
             fn save(&self) {}
         }
-        let photo = CraftApp::by_id("photocraft").unwrap();
+        let photo = CraftApp::by_id("werdenstekst").unwrap();
         let plan = remote_plan(true, (None, LOADED)).1;
         let (latest, _, used) = latest_for(photo, Some(&feed()), plan, &Refused, &shared(), true, false, NOW);
         assert!(matches!(latest, Some(LatestRelease::Found(ref r)) if r.tag == "v0.6.0"), "{latest:?}");
@@ -5245,7 +5245,7 @@ prerelease = true
                 Some("v0.8.0".into())
             }
         }
-        let photo = CraftApp::by_id("photocraft").unwrap();
+        let photo = CraftApp::by_id("werdenstekst").unwrap();
         let tag = |latest: Option<LatestRelease>| match latest {
             Some(LatestRelease::Found(r)) => r.tag,
             other => format!("{other:?}"),
@@ -5284,7 +5284,7 @@ prerelease = true
                 Some("v0.7.0".into())
             }
         }
-        let photo = CraftApp::by_id("photocraft").unwrap();
+        let photo = CraftApp::by_id("werdenstekst").unwrap();
         let shared = shared();
         // The forced check a minute ago asked GitHub; this press reuses it.
         shared.github_asked.lock().unwrap().insert(asked_key(photo, false), NOW - 60);
@@ -5318,7 +5318,7 @@ prerelease = true
                 self.newest.map(str::to_string)
             }
         }
-        let photo = CraftApp::by_id("photocraft").unwrap();
+        let photo = CraftApp::by_id("werdenstekst").unwrap();
         let feed = feed(); // vouches for PhotoCraft v0.6.0
         let github = |newest| Ahead { newest, asked: AtomicUsize::new(0) };
 
@@ -6596,7 +6596,7 @@ prerelease = true
         let error = claim_restart(&jobs, &restarting, &Stop::default(), Duration::from_millis(300), &mut || {}).unwrap_err();
         assert!(error.contains("PhotoCraft was still installing") && error.contains("cancel it"), "{error}");
         assert!(!restarting.load(Ordering::SeqCst));
-        assert!(restart_blocked(vec!["WordCraft", "FilmCraft"]).contains("FilmCraft, WordCraft were still installing"));
+        assert!(restart_blocked(vec!["Werdens Tekst", "FilmCraft"]).contains("FilmCraft, Werdens Tekst were still installing"));
     }
 
     #[test]

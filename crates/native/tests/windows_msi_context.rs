@@ -11,7 +11,7 @@ use werdenskantoor_native::paths::Paths;
 
 #[test]
 fn uncertain_msi_updates_do_not_download_or_start_an_installer() {
-    let app = CraftApp::by_id("photocraft").unwrap();
+    let app = CraftApp::by_id("werdenstekst").unwrap();
     let release = Release { tag: "99.0.0".into(), version: version::parse("99.0.0"), ..Default::default() };
     // No HTTP request should reach this URL, and it cannot contact a live service if regressed.
     let asset =

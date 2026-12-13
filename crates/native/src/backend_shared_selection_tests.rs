@@ -116,7 +116,7 @@ fn shared_selection_backend_configuration_keeps_legacy_tracks_but_reconciles_eve
 }
 #[test]
 fn shared_selection_mac_admission_follows_the_pinned_nightly_signing_team() {
-    let app = CraftApp::by_id("photocraft").unwrap();
+    let app = CraftApp::by_id("werdenstekst").unwrap();
     let platform = Platform { os: Os::MacOs, arch: Arch::Arm64 };
     assert!(crate::nightly_profile::for_app(app, platform).is_ok(), "known retained copies still have a source-owned validation/management profile");
     let result = crate::nightly_profile::admit_new(app, platform);
@@ -162,7 +162,7 @@ fn shared_selection_unsafe_root_remains_visible_but_never_adopts_or_mutates_alia
 #[test]
 fn shared_selection_a_feed_repo_rename_keeps_the_apps_separate_channel_policy() {
     let feed = Feed::parse(r#"{"repo_renames":[{"old_name":"storytold/photocraft","new_name":"storytold/photocraft-studio"}]}"#).unwrap();
-    let photo = release_query(Some(&feed), CraftApp::by_id("photocraft").unwrap());
+    let photo = release_query(Some(&feed), CraftApp::by_id("werdenstekst").unwrap());
     assert_eq!(photo.repo, "storytold/photocraft-studio");
     assert!(photo.separate_nightly, "the policy follows the app, not the renamed repo string");
     assert!(!release_query(Some(&feed), CraftApp::by_id("solidcraft").unwrap()).separate_nightly);

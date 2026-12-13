@@ -65,7 +65,7 @@ The key words MUST, MUST NOT, SHOULD, SHOULD NOT and MAY are used as in RFC 2119
 
 ## This repository
 
-Werdens Kantoor installs, updates and launches the Craft App Suite and approved community apps. The desktop app is native egui/eframe, and the web build is the same Rust compiled to WebAssembly (trunk, wasm-bindgen). The repository is `Theberas04/werdens-kantoor`; crates, binaries and packages are named `werdenskantoor-*`.
+Werdens Kantoor installs, updates and launches the Werdens Media-suite and approved community apps. The desktop app is native egui/eframe, and the web build is the same Rust compiled to WebAssembly (trunk, wasm-bindgen). The repository is `Theberas04/werdens-kantoor`; crates, binaries and packages are named `werdenskantoor-*`.
 
 - Layout: `crates/core` (pure and wasm-safe: catalog, versions, release parsing, asset choice), `crates/native` (desktop: HTTP, detecting, download, verify, install), `crates/ui-egui` (shared UI), `apps/werdenskantoor` (desktop shell), `apps/werdenskantoor-web` (browser), `xtask/` (`cargo xtask ci | wasm | version | ico | local`), `packaging/`, `assets/`. `core` depends on no other workspace crate; `native` uses `core`; `ui-egui` uses `core`, and `native` only behind `cfg(not(target_arch = "wasm32"))` or a trait the shell implements. Detail: [docs/development.md](docs/development.md).
 - Checks for the crates you changed: `cargo fmt --all --check`, `cargo clippy -p <crate> --all-targets -- -D warnings`, `cargo test -p <crate>`; `cargo xtask wasm` for `core`, `ui-egui` and the web app; `shellcheck packaging/*.sh packaging/*/*.sh packaging/linux/AppRun` and `actionlint` for packaging. `cargo xtask ci` runs fmt, clippy, tests and the wasm check for the whole workspace.

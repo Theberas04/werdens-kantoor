@@ -1,6 +1,6 @@
 # Werdens Kantoor
 
-How Werdens Kantoor installs, updates and launches the Craft App Suite on each platform.
+How Werdens Kantoor installs, updates and launches the Werdens Media-suite on each platform.
 
 ## Announcements
 

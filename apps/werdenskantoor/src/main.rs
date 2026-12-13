@@ -1,4 +1,4 @@
-//! Werdens Kantoor: install, update and open the Craft App Suite.
+//! Werdens Kantoor: install, update and open the Werdens Media-suite.
 //!
 //! The window can close to the tray (menu bar) and keep checking for updates, or quit entirely.
 

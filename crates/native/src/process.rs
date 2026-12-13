@@ -1218,7 +1218,7 @@ mod tests {
             ("Apps [work]/PhotoCraft.app", "Apps [work]/PhotoCraft.app", true),
             ("other/PhotoCraftXapp", "other/PhotoCraft.app", false),
             ("symbols/应用.^$*+?()[]{}|\\.app", "symbols/应用.^$*+?()[]{}|\\.app", true),
-            ("dotless/WordCraft", "dotless/WordCraft", true),
+            ("dotless/Werdens Tekst", "dotless/Werdens Tekst", true),
         ] {
             let actual = format!("{root}/{actual}");
             let requested = format!("{root}/{requested}");
@@ -1232,7 +1232,7 @@ mod tests {
     #[test]
     fn a_process_carrying_the_pattern_is_not_the_app() {
         let root = format!("/tmp/werdenskantoor-process-self-match-{}", std::process::id());
-        for path in ["dotless/WordCraft", "dotted/WordCraft.AppImage"] {
+        for path in ["dotless/Werdens Tekst", "dotted/Werdens Tekst.AppImage"] {
             let path = format!("{root}/{path}");
             let _spawner = RunningProbe::start(&pgrep_pattern(&path));
             assert!(!is_running(Path::new(&path)), "{path}");

@@ -6,7 +6,7 @@ use std::sync::atomic::AtomicUsize;
 
 type Requests = Arc<Mutex<Vec<String>>>;
 fn app() -> &'static CraftApp {
-    CraftApp::by_id("photocraft").unwrap()
+    CraftApp::by_id("werdenstekst").unwrap()
 }
 fn setup() -> (tempfile::TempDir, NativeBackend, Requests) {
     let temp = tempfile::tempdir().unwrap();

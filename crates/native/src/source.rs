@@ -1087,7 +1087,7 @@ mod tests {
     #[test]
     fn a_feed_repo_rename_keeps_photocraft_nightlies_out_of_the_ordinary_lookup_and_cache() {
         // benandez's case: the unsigned feed renames storytold/photocraft; the policy follows the app.
-        let app = werdenskantoor_core::CraftApp::by_id("photocraft").unwrap();
+        let app = werdenskantoor_core::CraftApp::by_id("werdenstekst").unwrap();
         let feed = werdenskantoor_core::feed::Feed::parse(
             r#"{"repo_renames":[{"old_name":"storytold/photocraft","new_name":"storytold/photocraft-studio"}]}"#,
         )
